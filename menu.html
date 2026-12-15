@@ -27,13 +27,13 @@ if (
 
 <link rel="canonical" href="https://gene-seitai.com/menu.html">
 <title>施術内容・料金｜大阪・心斎橋の自律神経専門整体院 gene</title>
-<meta name="description" content="大阪 自律神経専門整体院 geneの施術内容。gene自律神経調整整体では、一人ひとりの状態に合わせて身体全体のバランスから整えていきます。">
+<meta name="description" content="大阪 自律神経専門整体院 geneの施術内容と料金。初回3,300円（税込・約60分）、2回目以降5,500円（税込）。初回の流れとお支払い方法をご案内します。">
 
 <meta property="og:title" content="施術内容・料金｜大阪・心斎橋の自律神経専門整体院 gene">
-<meta property="og:description" content="一人ひとりの状態に合わせて調整するオーダーメイド整体。自律神経の乱れによる不調に対応しています。">
+<meta property="og:description" content="大阪 自律神経専門整体院 geneの施術内容と料金。初回3,300円（税込・約60分）、2回目以降5,500円（税込）。初回の流れとお支払い方法をご案内します。">
 <meta property="og:url" content="https://gene-seitai.com/menu.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="profile_main.webp">
+<meta property="og:image" content="https://gene-seitai.com/assets/img/gene-profile.webp">
 
 <script type="application/ld+json">
 {
@@ -115,19 +115,6 @@ if (
   }
 }
 
-.symptom-list a{
-  display:block;
-  color:rgba(255,255,255,.92);
-  text-decoration:none;
-}
-.symptom-list div.has-link{
-  transition:opacity .25s ease, transform .25s ease, border-color .25s ease;
-}
-.symptom-list div.has-link:hover{
-  opacity:.86;
-  transform:translateY(-1px);
-  border-color:rgba(217,193,126,.32);
-}
 .menu-symptom-grid{
   grid-template-columns:repeat(2,minmax(0,1fr));
 }
@@ -138,7 +125,6 @@ if (
 }
 
 .symptom-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;}
-.symptom-list div{border:1px solid rgba(217,193,126,.18);background:rgba(255,255,255,.02);border-radius:14px;padding:14px 14px 12px;color:rgba(255,255,255,.92);line-height:1.8;}
 .menu-note{margin-top:18px;color:rgba(255,255,255,.76);line-height:1.95;white-space:pre-line;}
 .menu-cta-card{text-align:center;margin-top:24px;}
 .menu-cta-card p{white-space:pre-line;}
@@ -610,12 +596,11 @@ if (
   right:24px;
   top:50%;
   transform:translateY(-50%);
-  color:#d9c17e;
+  color:inherit;
   font-size:2.8rem;
   line-height:1;
   font-weight:300;
-  text-shadow:0 0 16px rgba(217,193,126,.34);
-  transition:transform .25s ease, color .25s ease, text-shadow .25s ease;
+  transition:transform .25s ease;
 }
 .menu-symptom-card:hover{
   opacity:.98;
@@ -626,12 +611,9 @@ if (
 }
 .menu-symptom-card:hover::after{
   transform:translate(5px,-50%);
-  color:#f0dc93;
-  text-shadow:0 0 22px rgba(217,193,126,.54);
 }
 .menu-symptom-title{
   display:block;
-  color:#d9c17e;
   font-size:1.36rem;
   line-height:1.45;
   letter-spacing:.08em;
@@ -641,7 +623,6 @@ if (
 }
 .menu-symptom-text{
   display:block;
-  color:rgba(255,255,255,.86);
   font-size:.98rem;
   line-height:1.85;
   text-align:left;
@@ -800,7 +781,6 @@ if (
 .gene-mobile-extra-links a:visited,
 .gene-mobile-symptom-grid a,
 .gene-mobile-symptom-grid a:visited,
-.symptom-list div.has-link,
 .map-open-btn,
 .case-cta-btn,
 .voice-cta-btn{
@@ -811,22 +791,10 @@ if (
 }
 
 .top-symptom-links a::after,
-.menu-symptom-card::after,
 .gene-mobile-symptom-list a::after,
 .gene-mobile-extra-links a::after,
 .gene-mobile-symptom-grid a::after{
   color:#d9c17e !important;
-}
-
-.symptom-list div.has-link a,
-.symptom-list div.has-link a:visited,
-.menu-symptom-card .menu-symptom-title,
-.menu-symptom-card .menu-symptom-text{
-  color:#d9c17e !important;
-}
-
-.menu-symptom-card .menu-symptom-text{
-  opacity:.86;
 }
 
 .top-symptom-links a:hover,
@@ -1370,11 +1338,95 @@ if (
 <link rel="stylesheet" href="assets/css/gene-text-control.css">
 <link rel="stylesheet" href="assets/css/gene-global-header.css?v=20260722-4">
   <link rel="stylesheet" href="assets/css/gene-mobile-journey-nav.css?v=20260722-2">
+<link rel="stylesheet" href="assets/css/gene-renewal.css?v=20261215-theme">
+<link id="gene-mobile-dark-styles" rel="stylesheet" href="assets/css/gene-mobile-dark.css" media="(max-width: 768px) and (prefers-color-scheme: dark)" blocking="render">
+<script src="assets/js/gene-display-theme.js" blocking="render"></script>
+<link rel="stylesheet" href="assets/css/gene-wide.css?v=20261213-2" media="(min-width: 1440px)">
+<style>
+/* 料金早見表 */
+html body #hero-logo .main-title { margin: 0 0 18px; }
+#hero-logo .menu-fees {
+  width: min(100% - 2 * var(--gene-gutter), 640px);
+  margin: 0 auto 24px;
+  box-sizing: border-box;
+  background: var(--gene-sheet);
+  border: 1px solid var(--gene-card-edge);
+  border-radius: 16px;
+  overflow: hidden;
+  font-family: var(--gene-sans);
+}
+#hero-logo .menu-fees h2 {
+  margin: 0;
+  padding: 14px 8px 0;
+  font: 600 clamp(.94rem, 2vw, 1.1rem)/1.5 var(--gene-sans);
+  color: var(--gene-brand);
+}
+.menu-fees dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 15px 0 18px;
+}
+.menu-fees dl > div + div { border-left: 1px solid var(--gene-border); }
+#hero-logo .menu-fees dt {
+  color: var(--gene-brand) !important;
+  font-weight: 700;
+  font-size: clamp(.88rem, 2vw, 1rem);
+}
+#hero-logo .menu-fees dd { margin: 0; line-height: 1.45; }
+.menu-fees .fee-value {
+  font-size: clamp(1.4rem, 5.9vw, 2rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.menu-fees .fee-value small { font-size: .62em; }
+.menu-fees .fee-time { font-size: clamp(.78rem, 2vw, .94rem); }
+html body #hero-logo .menu-fees a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  color: var(--gene-brand);
+  background: var(--gene-tint);
+  border-top: 1px solid var(--gene-border);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 600;
+}
+#hero-logo .menu-fees a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+html body #hero-logo .menu-fees a:is(:hover, :focus-visible) {
+  background: var(--gene-primary-bg);
+  color: white;
+  outline-offset: -4px;
+}
+/* 料金詳細 */
+html body #index-cards #gene-menu-price :is(.menu-price-title, p) {
+  text-align: left !important;
+  margin-inline: 0 !important;
+  text-wrap: pretty !important;
+  word-break: auto-phrase;
+}
+#gene-menu-price .menu-support-note { border-top-color: var(--gene-border); }
+@media (max-width: 640px) {
+  #gene-menu-price { padding: 0; }
+  html body #gene-menu-price .menu-price-main { font-size: clamp(1rem, 5vw, 1.35rem); }
+}
+
+#index-cards .menu-symptom-links-section .menu-symptom-card {
+  background-color: var(--gene-sheet) !important;
+}
+</style>
 </head>
 
 <body>
 <div class="particles"></div>
-<div id="global-logo-bg" class="fade-start"><img src="assets/img/logo.svg" alt="大阪 自律神経専門整体院 gene ロゴ"></div>
 <button id="hamburger-btn" class="hamburger-btn">≡</button>
 <div id="hamburger-menu" class="hamburger-menu">
   <button class="menu-close-btn">×</button>
@@ -1397,23 +1449,32 @@ if (
 
 <div id="hero-logo" class="hidden">
   <h1 class="main-title">施術内容・料金</h1>
-  <p class="sub-catch">gene自律神経調整整体<br>一人ひとりの状態に合わせて整えるオーダーメイド整体</p>
+  <div class="gene-quick-info menu-fees">
+    <h2>gene 自律神経調整整体</h2>
+    <dl>
+      <div>
+        <dt>初回</dt>
+        <dd class="fee-value">3,300<small>円</small></dd>
+        <dd class="fee-time">税込・約60分</dd>
+      </div>
+      <div>
+        <dt>2回目以降</dt>
+        <dd class="fee-value">5,500<small>円</small></dd>
+        <dd class="fee-time">税込・約30分</dd>
+      </div>
+    </dl>
+    <a href="#gene-menu-price">料金・お支払い方法の詳細</a>
+  </div>
 </div>
 <a href="https://lin.ee/6bBKc67" class="reserve-btn-sub hidden" target="_blank" rel="noopener">空き状況<br>を見る</a>
 
-<section class="menu-hero-card">
+<section id="treatment" class="menu-hero-card">
   <div class="menu-hero-inner">
     <div class="menu-photo-wrap"><img src="assets/img/gene-prone-treatment.webp" alt="gene自律神経調整整体の施術風景" class="menu-main-photo"></div>
     <div class="menu-copy">
-      <h2>メニューは一つ。<br>状態に合わせて内容を調整します。</h2>
-      <p>gene自律神経調整整体では、
-症状名ごとに施術を分けるのではなく、
-今の身体の状態を丁寧に確認しながら、
-一人ひとりに合わせて調整を行います。
-
-めまい、不眠、動悸、耳鳴り、慢性的な疲労感、
-皮膚症状などのお悩みに対しても、
-身体全体のつながりを見ながら整えていきます。</p>
+      <h2>その日の体に合わせた施術</h2>
+      <p>施術メニューは一つです。<br>お話を伺い、呼吸や姿勢、体の緊張を確認してから、<br class="gene-soft-break">その日の状態に合わせて施術します。</p>
+      <p>めまい、不眠、動悸、耳鳴り、長引く疲れ、皮膚の症状など、<br class="gene-soft-break">ご相談のきっかけはさまざまです。<br>気になるところを伺い、体全体の状態を見ていきます。</p>
       <div class="menu-badges"><span>オーダーメイド整体</span><span>身体全体を確認</span><span>強い刺激に頼らない</span></div>
     </div>
   </div>
@@ -1422,14 +1483,10 @@ if (
 <div id="index-cards">
 
   <section class="gene-lifestyle-figure card-hidden" aria-labelledby="gene-lifestyle-title">
-    <h2 class="gene-lifestyle-title" id="gene-lifestyle-title">
-      整体は<span>身体を整えるきっかけ</span>です
-    </h2>
+    <h2 class="gene-lifestyle-title" id="gene-lifestyle-title">整体は、身体を整えるきっかけです</h2>
 
-    <p class="gene-lifestyle-lead">
-      <span class="pc-only">健康な身体は、施術だけで作られるものではありません。<br>睡眠・食事・運動・ストレス<br>管理など、日々の生活習慣が土台になります。<br>geneでは、その土台を大切にしながら、<br>身体が本来の働きを発揮しやすい状態を目指して整体を行います。</span>
-      <span class="sp-only">健康な身体は、施術だけで<br>作られるものではありません。<br><br>睡眠・食事・運動・ストレス<br>管理など、<br>日々の生活習慣が土台になります。<br><br>geneでは、その土台を大切にしながら、<br>身体が本来の働きを発揮しやすい状態を<br>目指して整体を行います。</span>
-    </p>
+    <p class="gene-lifestyle-lead">健康な体は、施術だけで作られるものではありません。<br>睡眠・食事・運動・ストレス管理など、<br class="gene-soft-break">日々の生活習慣が土台になります。</p>
+  <p class="gene-lifestyle-lead">geneでは、その土台を大切にしながら、<br class="gene-soft-break">体が本来の働きを発揮しやすい状態を目指して整体を行います。</p>
 
     <div class="gene-house-diagram">
       <div class="gene-house-roof" aria-hidden="true"></div>
@@ -1449,7 +1506,7 @@ if (
       <div class="gene-habit-grid">
         <div class="gene-habit-card">
           <div class="gene-habit-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M15.5 3C12 4 10 7 10 10.5C10 15 13.5 18.5 18 18.5C19 18.5 20 18.3 21 17.8C19.6 20.3 17 22 14 22C8.5 22 4 17.5 4 12C4 7.3 7.2 3.4 11.5 2.2C12.8 1.9 14.2 1.9 15.5 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
               <circle cx="18.5" cy="6" r="1" fill="currentColor"></circle>
               <circle cx="21" cy="9" r="0.8" fill="currentColor"></circle>
@@ -1461,7 +1518,7 @@ if (
 
         <div class="gene-habit-card">
           <div class="gene-habit-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="12" cy="12" r="6.5" stroke="currentColor" stroke-width="1.8"></circle>
               <line x1="4" y1="5" x2="4" y2="19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
               <line x1="7" y1="5" x2="7" y2="19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
@@ -1474,7 +1531,7 @@ if (
 
         <div class="gene-habit-card">
           <div class="gene-habit-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M3 9V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
               <path d="M6 7V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
               <path d="M18 7V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
@@ -1488,7 +1545,7 @@ if (
 
         <div class="gene-habit-card">
           <div class="gene-habit-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M12 21C11.5 20.5 10.7 19.8 9.6 18.9C5.3 15.4 3 12.9 3 9.7C3 7.1 5 5 7.6 5C9.1 5 10.5 5.7 11.4 6.9L12 7.7L12.6 6.9C13.5 5.7 14.9 5 16.4 5C19 5 21 7.1 21 9.7C21 12.9 18.7 15.4 14.4 18.9C13.3 19.8 12.5 20.5 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
               <path d="M8.5 12L10.2 10L12 14L13.7 11L15.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
@@ -1509,26 +1566,19 @@ if (
     <div class="menu-split reverse centered">
       <div class="menu-split-content">
         <h3>gene自律神経調整整体</h3>
-        <p>当院では、自律神経の働きに関わる身体全体のバランスを確認しながら施術を行っています。
-
-呼吸の浅さ、筋緊張、皮膚の緊張感、循環の状態などを丁寧に見ていき、
-その時の身体にとって負担になりにくい刺激量で整えていきます。
-
-強い刺激や無理な矯正を主とする方法ではなく、
-身体が防御反応を起こしにくい範囲で、自然に整っていける状態を目指します。</p>
+        <p>当院では、自律神経の働きに関わる身体全体のバランスを確認しながら施術を行っています。</p>
+  <p>呼吸の浅さ、筋緊張、皮膚の緊張感、循環の状態などを丁寧に見ていき、その時の身体にとって負担になりにくい刺激量で整えていきます。</p>
+  <p>強い刺激や無理な矯正を主とする方法ではなく、<br class="gene-soft-break">身体が防御反応を起こしにくい範囲で、自然に整っていける状態を目指します。</p>
       </div>
       <div class="menu-split-media"><img src="assets/img/gene-neck-treatment.webp" alt="首・頭部へのアプローチ" class="menu-section-image"></div>
     </div>
   </div>
 
   <div class="info-card card-hidden">
-    <div class="menu-price-wrap">
+    <div class="menu-price-wrap" id="gene-menu-price">
       <div class="menu-price-title">料金</div>
       <p class="menu-price-main">初回 <span class="price-gold">3,300円</span>（税込）</p>
-      <p class="menu-price-sub">はじめての方でも安心してご相談いただけるよう、
-        初回はこの価格でご案内しています。</p>
-      <p class="menu-price-sub">初回は問診・検査を含め、
-        現在の状態を丁寧に確認します。</p>
+      <p class="menu-price-sub">初回は、お話を伺い、検査で今の体の状態を確認します。</p>
       <p class="menu-price-main" style="margin-top:10px;">2回目以降 <span class="price-gold">5,500円</span>（税込）</p>
       <p class="menu-price-sub">お支払い方法：現金・クレジットカード・電子マネー・QR決済に対応しています。</p>
       <p class="menu-price-sub" style="margin-top:10px;">所要時間：初回 約60分 / 2回目以降 約30分</p>
@@ -1541,54 +1591,32 @@ if (
 
   <div class="info-card card-hidden">
     <h3>このようなお悩みの方へ</h3>
-    <p style="white-space: pre-line;">症状名だけで施術内容を分けるのではなく、
-「今どのようなことで困っているか」に合わせて身体の状態を確認していきます。</p>
+    <p style="white-space: pre-line;">症状名だけで施術内容を分けるのではなく、「今どのようなことで困っているか」に合わせて身体の状態を確認していきます。</p>
     <div class="symptom-list">
-      <div class="has-link"><a href="dizziness.html">ふわっとするめまいが続いている</a>
-</div>
-      <div class="has-link"><a href="insomnia.html">寝つきが悪い、途中で何度も目が覚める</a>
-</div>
-      <div class="has-link"><a href="palpitations.html">動悸や不安感が出ることがある</a>
-</div>
-      <div class="has-link"><a href="anxiety-disorder.html">理由の分からない不安や緊張が続いている</a>
-</div>
-      <div class="has-link"><a href="tinnitus.html">耳鳴りが続いて気になっている</a>
-</div>
-      <div class="has-link"><a href="fatigue.html">慢性的に疲れが抜けない</a>
-</div>
-      <div class="has-link"><a href="autonomic.html">検査では異常がないのにしんどい</a>
-</div>
-      <div class="has-link"><a href="atopic.html">アトピー性皮膚炎や皮膚の不調が気になる</a>
-</div>
-      <div class="has-link"><a href="orthostatic-dysregulation.html">立ちくらみや朝の不調が続いている</a>
-</div>
-      <div class="has-link"><a href="ibs.html">下痢や便秘などお腹の不調を繰り返す</a>
-</div>
-      <div class="has-link"><a href="nausea.html">吐き気や胃のむかつきが続いている</a>
-</div>
-      <div class="has-link"><a href="stomach-discomfort.html">胃もたれや胃の不快感が気になっている</a>
-</div>
-      <div class="has-link"><a href="chronic-constipation.html">慢性的な便秘で身体の重さを感じる</a>
-</div>
-      <div class="has-link"><a href="shortness-of-breath.html">息苦しさや呼吸の浅さが気になる</a>
-</div>
-      <div class="has-link"><a href="throat-discomfort.html">喉の詰まり感や違和感が続いている</a>
-</div>
-      <div class="has-link"><a href="autonomic.html">常に身体に力が入っていて抜けにくい</a>
-</div>
+      <a href="dizziness.html">ふわっとするめまいが続いている</a>
+      <a href="insomnia.html">寝つきが悪い、途中で何度も目が覚める</a>
+      <a href="palpitations.html">動悸や不安感が出ることがある</a>
+      <a href="anxiety-disorder.html">理由の分からない不安や緊張が続いている</a>
+      <a href="tinnitus.html">耳鳴りが続いて気になっている</a>
+      <a href="fatigue.html">慢性的に疲れが抜けない</a>
+      <a href="autonomic.html">検査では異常がないのにしんどい</a>
+      <a href="atopic.html">アトピー性皮膚炎や皮膚の不調が気になる</a>
+      <a href="orthostatic-dysregulation.html">立ちくらみや朝の不調が続いている</a>
+      <a href="ibs.html">下痢や便秘などお腹の不調を繰り返す</a>
+      <a href="nausea.html">吐き気や胃のむかつきが続いている</a>
+      <a href="stomach-discomfort.html">胃もたれや胃の不快感が気になっている</a>
+      <a href="chronic-constipation.html">慢性的な便秘で身体の重さを感じる</a>
+      <a href="shortness-of-breath.html">息苦しさや呼吸の浅さが気になる</a>
+      <a href="throat-discomfort.html">喉の詰まり感や違和感が続いている</a>
+      <a href="autonomic.html">常に身体に力が入っていて抜けにくい</a>
     </div>
-    <p class="menu-note">主な対応症状：
-アトピー・皮膚症状、めまい、耳鳴り、パニック障害、不安障害、不眠症、慢性疲労、
-吐き気、胃の不快感、PMS、冷え性、自律神経失調症、足底筋膜炎、顎関節症、腱鞘炎、
-起立性調節障害、過敏性腸症候群、慢性便秘、息苦しさ、喉の違和感など</p>
-    <p class="menu-note">上記以外のお悩みでも、
-自律神経の乱れと関わる可能性がある場合は対応できることがあります。
-まずはお気軽にご相談ください。</p>
+    <p class="menu-note">主な対応症状：アトピー・皮膚症状、めまい、耳鳴り、パニック障害、不安障害、不眠症、慢性疲労、吐き気、胃の不快感、PMS、冷え性、自律神経失調症、足底筋膜炎、顎関節症、腱鞘炎、起立性調節障害、過敏性腸症候群、慢性便秘、息苦しさ、喉の違和感など</p>
+    <p class="menu-note">上記以外のお悩みでも、自律神経の乱れと関わる可能性がある場合は対応できることがあります。<br>まずはお気軽にご相談ください。</p>
   </div>
 
   <section class="info-card card-hidden menu-symptom-links-section" aria-labelledby="menu-symptom-links-title">
     <h3 id="menu-symptom-links-title">症状について</h3>
-    <p class="menu-symptom-links-lead">自律神経の乱れと関わりやすい症状について、状態の考え方をページごとにまとめています。</p>
+    <p class="menu-symptom-links-lead">自律神経の乱れと関わりやすい症状をまとめました。<br>気になる症状のページをご覧ください。</p>
     <div class="menu-symptom-grid" aria-label="症状についてのページ">
       <a href="atopic.html" class="menu-symptom-card">
         <span class="menu-symptom-title">アトピー</span>
@@ -1686,46 +1714,32 @@ if (
       <div class="menu-split-media"><img src="assets/img/gene-counseling-writing.webp" alt="カウンセリング時の様子" class="menu-section-image"></div>
       <div class="menu-split-content">
         <h3>施術の考え方</h3>
-        <p>不調が出ている場所だけを見ても、
-本当の原因がそこにあるとは限りません。
-
-そのため当院では、
-症状が出ている部位だけでなく、
-身体全体のつながりを確認することを大切にしています。
-
-今の状態を丁寧に把握し、
-必要なことを必要な分だけ行う。
-それが、gene自律神経調整整体の基本的な考え方です。</p>
+        <p>不調が出ている場所だけを見ても、<br class="gene-soft-break">本当の原因がそこにあるとは限りません。</p>
+  <p>そのため当院では、症状が出ている部位だけでなく、<br class="gene-soft-break">身体全体のつながりを確認することを大切にしています。</p>
+  <p>今の体の状態を確認し、その方に必要な施術を必要な分だけ行う。<br>これが、gene自律神経調整整体の基本です。</p>
       </div>
     </div>
   </div>
 
   <div class="info-card card-hidden menu-cta-card">
-    <p style="white-space: pre-line;">どの症状として相談すればいいか迷う必要はありません。
-現在の状態を整理するところからでも大丈夫です。</p>
+    <p style="white-space: pre-line;">どの症状として相談すればいいか迷ったときは、<br class="gene-soft-break">今困っていることをお聞かせください。<br>今の状態を整理するところからでもご相談いただけます。</p>
     <a href="https://lin.ee/6bBKc67" class="menu-cta-link gene-cta-two-line" target="_blank" rel="noopener"><span class="gene-cta-two-line__main">まずは相談してみる</span><span class="gene-cta-two-line__sub">LINEでご相談いただけます</span></a>
   </div>
 
   <div class="info-card card-hidden">
     <h3>初めての方へ</h3>
-    <p style="white-space: pre-line;">初めての来院は不安があって当然です。
-
-「何をされるのかわからない」
-「整体は初めてで不安」
-「本当に自分の悩みを相談していいのかわからない」
-
-そのような方こそ、一度ご相談ください。
-
-無理な施術や通院の強制は一切ありません。
-現在の状態を丁寧に確認し、
-今の身体に何が起きているのかを一緒に整理していきます。</p>
+    <p style="white-space: pre-line;">初めての来院では、不安に思うこともあると思います。</p>
+  <p style="white-space: pre-line;">「何をされるのかわからない」「整体は初めてで不安」「本当に自分の悩みを相談していいのかわからない」</p>
+  <p style="white-space: pre-line;">今困っていることから、お聞かせください。</p>
+  <p style="white-space: pre-line;">無理な施術や通院の強制は一切ありません。<br>現在の状態を丁寧に確認し、<br class="gene-soft-break">今の身体に何が起きているのかを一緒に整理していきます。</p>
   </div>
 </div>
 <footer>
   大阪 自律神経専門整体院 gene<br>
   営業時間：11:00〜21:00（不定休）<br>
   ※営業日・営業時間の最新情報は、<a href="https://maps.app.goo.gl/irwV21CuNiJU9jrZ7" target="_blank" rel="noopener noreferrer" style="color:#d9c17e;text-decoration:underline;text-underline-offset:3px;">Googleマップの当院ページ</a>をご確認ください。<br>
-  最終受付：初診 20:00 / 二回目以降 20:30<br>
+  最終のご予約枠：初回20:00／再来20:30<br>
+  当日分のLINE予約受付は18:00まで<br>
   <span class="address"><span class="address-line1">住所：大阪市中央区南船場1-10-12</span><span class="address-line2">ラインビルド南船場703</span></span><br>
   © gene. All Rights Reserved.
 </footer>
@@ -1737,7 +1751,6 @@ window.addEventListener("load", () => {
   const menuHeroCard = document.querySelector(".menu-hero-card");
   const breadcrumb = document.querySelector(".breadcrumb");
   const rsvBtn = document.querySelector(".reserve-btn-sub");
-  const bgLogo = document.getElementById("global-logo-bg");
   const cards = document.querySelectorAll(".card-hidden");
   const hamburgerBtn = document.getElementById("hamburger-btn");
   const pcSideNav = document.querySelector(".gene-pc-side-nav");
@@ -1747,7 +1760,6 @@ window.addEventListener("load", () => {
     if (breadcrumb) breadcrumb.style.opacity = "1";
     if (hamburgerBtn) hamburgerBtn.classList.add("show");
     if (rsvBtn) rsvBtn.classList.add("show");
-    if (bgLogo) bgLogo.classList.add("fade-in");
     if (pcSideNav) pcSideNav.classList.add("show");
     if (heroLogo) heroLogo.classList.add("show");
     if (menuHeroCard) menuHeroCard.classList.add("show");
@@ -1806,74 +1818,11 @@ window.addEventListener("load", () => {
 
 
 
-<script>
-(function () {
-  var params = new URLSearchParams(window.location.search);
 
-  if (params.get("internal") === "true") {
-    localStorage.setItem("internalUser", "true");
-  }
-
-  if (params.get("internal") === "false") {
-    localStorage.removeItem("internalUser");
-  }
-
-
-  function isLocalPreview() {
-    var host = window.location.hostname;
-
-    return (
-      window.location.protocol === "file:" ||
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host === "::1" ||
-      /^192\.168\./.test(host) ||
-      /^10\./.test(host) ||
-      /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(host)
-    );
-  }
-
-  if (isLocalPreview()) {
-    return;
-  }
-
-  var isInternal = localStorage.getItem("internalUser") === "true";
-
-  if (isInternal) {
-    return;
-  }
-
-  var page = window.location.pathname.split("/").pop() || "index.html";
-  var storageKey = page.replace(/[^a-z0-9_-]/gi, "_") + "_notify_last_sent";
-  var now = Date.now();
-  var lastSent = Number(localStorage.getItem(storageKey) || 0);
-  var oneHour = 60 * 60 * 1000;
-
-  if (now - lastSent < oneHour) {
-    return;
-  }
-
-  localStorage.setItem(storageKey, String(now));
-
-  fetch(
-    "https://script.google.com/macros/s/AKfycbyzDrbDgk6Hqkl8n-0PToOPC5oisxZscgAZupO_Gqjm3YLYhvQanuuvtp7leo2RmwLk/exec",
-    {
-      method: "POST",
-      body: JSON.stringify({
-        page: page,
-        url: window.location.href,
-        referrer: document.referrer || "直接アクセス / 不明",
-        userAgent: navigator.userAgent,
-        internal: false
-      })
-    }
-  );
-})();
-</script>
 
 <script src="assets/js/line-click-tracking.js"></script>
 
-<script src="assets/js/gene-global-header.js?v=20260722-4"></script>
-  <script src="assets/js/gene-mobile-journey-nav.js?v=20260722-3"></script>
+<script src="assets/js/gene-global-header.js?v=20261215-theme"></script>
+  <script src="assets/js/gene-mobile-journey-nav.js?v=journey-1"></script>
 </body>
 </html>

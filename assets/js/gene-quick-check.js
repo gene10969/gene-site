@@ -3,7 +3,7 @@
   const questions = [
     { id:"sleep_onset", category:"sleep", text:"寝つきが悪い、または眠りが浅いと感じることがありますか？" },
     { id:"sleep_wakeup", category:"sleep", text:"夜中に目が覚める、朝起きても疲れが残ることがありますか？" },
-    { id:"fatigue", category:"fatigue", text:"慢性的に疲れやすく、休んでも回復しにくいと感じますか？" },
+    { id:"fatigue", category:"fatigue", text:"休んでも疲れが抜けにくいと感じることがありますか？" },
     { id:"morning", category:"fatigue", text:"朝起きるのがつらい、午前中に身体が重いことがありますか？" },
     { id:"stress", category:"stress", text:"気持ちが休まらず、緊張や不安を感じやすいですか？" },
     { id:"irritability", category:"stress", text:"以前よりイライラしやすい、または気分の波を感じますか？" },
@@ -14,141 +14,142 @@
     { id:"breath", category:"breath", text:"呼吸が浅い、深呼吸がしづらい、息苦しさを感じることがありますか？" },
     { id:"palpitation", category:"circulation", text:"動悸、胸のざわつき、手足の冷えを感じることがありますか？" },
     { id:"sensitivity", category:"sensitivity", text:"音・光・においなどに敏感になったと感じることがありますか？" },
-    { id:"weather", category:"sensitivity", text:"天候や気圧、季節の変わり目で体調が変わりやすいですか？" },
-    { id:"skin", category:"skin", text:"皮膚のかゆみ、汗の異常、肌荒れなどが体調と連動していると感じますか？" }
+    { id:"weather", category:"sensitivity", text:"天気や気圧の変化で、体調が変わると感じることがありますか？" },
+    { id:"skin", category:"skin", text:"肌のかゆみや肌荒れ、汗のかき方が気になることがありますか？" }
   ];
 
   const categoryMeta = {
     sleep:{ label:"睡眠", links:[ ["insomnia.html","不眠"], ["fatigue.html","慢性疲労"] ] },
     fatigue:{ label:"疲労", links:[ ["fatigue.html","慢性疲労"], ["orthostatic-dysregulation.html","起立性調節障害"] ] },
-    stress:{ label:"ストレス", links:[ ["panic.html","パニック症状"], ["anxiety-disorder.html","不安障害"] ] },
-    nerve:{ label:"頭・神経", links:[ ["dizziness.html","めまい"], ["headache.html","頭痛"], ["tinnitus.html","耳鳴り"] ] },
-    digestive:{ label:"胃腸", links:[ ["stomach-discomfort.html","胃の不快感"], ["nausea.html","吐き気"], ["ibs.html","過敏性腸症候群"], ["chronic-constipation.html","慢性便秘"] ] },
+    stress:{ label:"緊張・気分", links:[ ["panic.html","パニック症状"], ["anxiety-disorder.html","不安障害"] ] },
+    nerve:{ label:"めまい・頭痛", links:[ ["dizziness.html","めまい"], ["headache.html","頭痛"], ["tinnitus.html","耳鳴り"] ] },
+    digestive:{ label:"お腹の調子", links:[ ["stomach-discomfort.html","胃の不快感"], ["nausea.html","吐き気"], ["ibs.html","過敏性腸症候群"], ["chronic-constipation.html","慢性便秘"] ] },
     breath:{ label:"呼吸", links:[ ["shortness-of-breath.html","息苦しさ"], ["throat-discomfort.html","喉の違和感"] ] },
-    circulation:{ label:"循環", links:[ ["palpitations.html","動悸"], ["coldness.html","冷え性"] ] },
-    sensitivity:{ label:"感覚", links:[ ["autonomic.html","自律神経失調症"], ["dizziness.html","めまい"] ] },
-    skin:{ label:"皮膚", links:[ ["atopic.html","アトピー・皮膚症状"] ] }
+    circulation:{ label:"動悸・冷え", links:[ ["palpitations.html","動悸"], ["coldness.html","冷え性"] ] },
+    sensitivity:{ label:"音・光・天気", links:[ ["autonomic.html","自律神経失調症"], ["dizziness.html","めまい"] ] },
+    skin:{ label:"肌・汗", links:[ ["atopic.html","アトピー・皮膚症状"] ] }
   };
 
-  const optionLabels = ["ほとんどない", "たまにある", "よくある", "かなり当てはまる"];
+  const optionLabels = ["ほとんどない", "たまにある", "よくある", "ほぼ毎日"];
+  const resultDelay = 3000;
   const state = { current:0, answers:{} };
-  const tracking = {
-    started:false,
-    completed:false,
-    lineClicked:false,
-    exitSent:false,
-    resultId:"",
-    sessionId:"GQS-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2,6).toUpperCase(),
-    entryPage:""
-  };
+  const measureCheck = canMeasureCheck();
+  let analyticsFrame;
 
-  function getParam(name){
-    try{ return new URLSearchParams(location.search).get(name) || ""; }catch(e){ return ""; }
-  }
-
-  function currentPage(){
-    return location.pathname.split("/").pop() || "index.html";
-  }
-
-  function sourcePage(){
-    const from = getParam("from");
-    if(from) return from.replace(/[^a-zA-Z0-9_.-]/g, "");
+  function canMeasureCheck(){
+    if(location.origin !== "https://gene-seitai.com") return false;
     try{
-      if(document.referrer){
-        const ref = new URL(document.referrer);
-        if(ref.hostname === location.hostname){
-          return ref.pathname.split("/").pop() || "index.html";
-        }
-      }
-    }catch(e){}
-    return currentPage();
-  }
-
-  function appendLocalLog(name, params){
-    try{
-      const key = "geneQuickCheckFunnelLog";
-      const logs = JSON.parse(localStorage.getItem(key) || "[]");
-      logs.push(Object.assign({
-        event:name,
-        time:new Date().toISOString(),
-        page:currentPage(),
-        source_page:tracking.entryPage || sourcePage(),
-        check_session_id:tracking.sessionId,
-        check_id:tracking.resultId || ""
-      }, params || {}));
-      localStorage.setItem(key, JSON.stringify(logs.slice(-300)));
-    }catch(e){}
-  }
-
-  function baseParams(params){
-    return Object.assign({
-      event_category:"gene_quick_check",
-      check_session_id:tracking.sessionId,
-      source_page:tracking.entryPage || sourcePage(),
-      current_page:currentPage(),
-      check_id:tracking.resultId || ""
-    }, params || {});
-  }
-
-  function trackEvent(name, params){
-    const payload = baseParams(params);
-    appendLocalLog(name, payload);
-    if(typeof gtag === "function"){
-      gtag("event", name, payload);
+      const internal = new URLSearchParams(location.search).get("internal");
+      if(internal === "true") localStorage.setItem("internalUser", "true");
+      if(internal === "false") localStorage.removeItem("internalUser");
+      return localStorage.getItem("internalUser") !== "true";
+    }catch(error){
+      return false;
     }
   }
 
-  function sendExitEvent(name, params){
-    params = params || {};
-    params.transport_type = "beacon";
-    trackEvent(name, params);
-  }
-
-  window.geneQuickCheckTracking = window.geneQuickCheckTracking || {
-    markBooking:function(checkId){
-      tracking.resultId = checkId || tracking.resultId || "manual";
-      trackEvent("quick_check_booking_confirmed", { funnel_stage:"booking_confirmed", event_label:tracking.resultId });
-    },
-    markVisit:function(checkId){
-      tracking.resultId = checkId || tracking.resultId || "manual";
-      trackEvent("quick_check_visit_completed", { funnel_stage:"visit_completed", event_label:tracking.resultId });
-    },
-    markDetail82Complete:function(checkId, totalScore){
-      tracking.resultId = checkId || tracking.resultId || "manual";
-      trackEvent("detail_82_complete", { funnel_stage:"detail_82_complete", event_label:tracking.resultId, detail_total_score:Number(totalScore || 0) });
-    },
-    markRecheckComplete:function(checkId, totalScore){
-      tracking.resultId = checkId || tracking.resultId || "manual";
-      trackEvent("recheck_complete", { funnel_stage:"recheck_complete", event_label:tracking.resultId, recheck_total_score:Number(totalScore || 0) });
-    },
-    exportLocalLog:function(){
-      try{return JSON.parse(localStorage.getItem("geneQuickCheckFunnelLog") || "[]");}catch(e){return [];}
+  function reportCheckEvent(name){
+    if(!measureCheck) return;
+    if(!analyticsFrame){
+      // Keep the tag's automatic event listeners off the check document.
+      const frame = document.createElement("iframe");
+      frame.hidden = true;
+      frame.title = "チェックの利用状況計測";
+      frame.referrerPolicy = "no-referrer";
+      frame.src = "assets/gene-check-analytics.html";
+      analyticsFrame = new Promise(function(resolve){
+        frame.addEventListener("load", function(){ resolve(frame.contentWindow); }, {once:true});
+        document.body.appendChild(frame);
+      });
     }
-  };
+    analyticsFrame.then(function(target){ target.postMessage(name, location.origin); });
+  }
 
   function $(selector){ return document.querySelector(selector); }
   function $all(selector){ return Array.prototype.slice.call(document.querySelectorAll(selector)); }
-  function pad(n){ return String(n).padStart(2,"0"); }
-  function makeId(){
-    const now = new Date();
-    const stamp = String(now.getFullYear()).slice(2) + pad(now.getMonth()+1) + pad(now.getDate());
-    const rand = Math.random().toString(36).slice(2,6).toUpperCase();
-    return "gene-" + stamp + "-" + rand.toLowerCase();
-  }
-  function stars(score, max){
-    const level = Math.max(1, Math.min(5, Math.ceil((score / Math.max(max,1)) * 5)));
-    return "★★★★★".slice(0,level) + "☆☆☆☆☆".slice(0,5-level);
+  function stars(level){
+    return "★".repeat(level) + "☆".repeat(5-level);
   }
   function render(){
     const root = $("[data-gene-check]");
     if(!root) return;
-    tracking.entryPage = sourcePage();
-    trackEvent("quick_check_view", { funnel_stage:"view" });
+    const concern = root.querySelector("#gene-check-concern");
+    Object.keys(categoryMeta).forEach(function(key){
+      concern.add(new Option(categoryMeta[key].label, key));
+    });
+    concern.add(new Option("その他", "other"));
+    const form = root.querySelector("[data-gene-check-form]");
+    const loading = root.querySelector("[data-gene-check-loading]");
+    const submit = root.querySelector("[data-gene-check-submit]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let pending = null;
+    let completed = false;
+    let resultCueFrame = 0;
+    let resultCueAnimation = null;
+    function clearResultCue(){
+      window.cancelAnimationFrame(resultCueFrame);
+      resultCueFrame = 0;
+      if(resultCueAnimation) resultCueAnimation.cancel();
+      resultCueAnimation = null;
+    }
+    function cueResultButton(){
+      clearResultCue();
+      const lessMotion = reducedMotion.matches;
+      submit.scrollIntoView({block:"center", inline:"nearest", behavior:lessMotion ? "instant" : "smooth"});
+      if(lessMotion || typeof submit.animate !== "function") return;
+      const deadline = window.performance.now() + 950;
+      function highlightWhenVisible(now){
+        if(submit.hidden || submit.disabled || pending || completed || reducedMotion.matches) return;
+        const rect = submit.getBoundingClientRect();
+        const nav = document.querySelector(".gene-journey-mobile-nav");
+        const viewport = window.visualViewport;
+        const viewportTop = viewport ? viewport.offsetTop : 0;
+        const viewportBottom = viewport ? viewportTop + viewport.height : window.innerHeight;
+        const navTop = nav && nav.getClientRects().length ? nav.getBoundingClientRect().top : viewportBottom;
+        if(rect.top >= viewportTop + 8 && rect.bottom <= Math.min(navTop, viewportBottom) - 8){
+          resultCueAnimation = submit.animate([
+            {outline:"3px solid transparent", outlineOffset:"2px"},
+            {outline:"3px solid #416757", outlineOffset:"4px"},
+            {outline:"3px solid transparent", outlineOffset:"2px"}
+          ], {duration:650, iterations:2, easing:"ease-in-out"});
+        }else if(now < deadline){
+          resultCueFrame = window.requestAnimationFrame(highlightWhenVisible);
+        }
+      }
+      resultCueFrame = window.requestAnimationFrame(highlightWhenVisible);
+    }
+    const lineLink = root.querySelector("[data-gene-check-line]");
+    const consultation = root.querySelector("#gene-check-consultation");
+    lineLink.href += "?" + encodeURIComponent(consultation.value);
+    lineLink.addEventListener("click", function(){
+      if(completed) reportCheckEvent("quick_check_line_click");
+    });
+    root.querySelectorAll("[data-gene-check-copy]").forEach(function(button){
+      const field = document.getElementById(button.dataset.geneCheckCopy);
+      const status = button.nextElementSibling;
+      button.addEventListener("click", async function(){
+        if(!completed || !field.value) return;
+        try{
+          await navigator.clipboard.writeText(field.value);
+          status.textContent = "コピーしました。";
+        }catch(error){
+          field.focus();
+          field.select();
+          status.textContent = "選択した文面を、端末のコピー操作でコピーしてください。";
+        }
+      });
+    });
+    function revealResult(){
+      completed = true;
+      showResult(root, reducedMotion.matches);
+      reportCheckEvent("quick_check_complete");
+    }
+    loading.style.setProperty("--gene-check-loading-duration", resultDelay + "ms");
     const questionsWrap = root.querySelector("[data-gene-check-questions]");
     questionsWrap.innerHTML = questions.map(function(q, index){
       return '<section class="gene-check-question" data-question-index="'+index+'">' +
         '<p class="gene-check-question__count">質問 '+(index+1)+' / '+questions.length+'</p>' +
-        '<h2>'+q.text+'</h2>' +
+        '<h2 tabindex="-1">'+q.text+'</h2>' +
         '<div class="gene-check-options">' +
           optionLabels.map(function(label, value){
             return '<button type="button" data-answer="'+value+'">'+label+'</button>';
@@ -159,52 +160,89 @@
     update();
     questionsWrap.addEventListener("click", function(e){
       const btn = e.target.closest("[data-answer]");
-      if(!btn) return;
-      if(!tracking.started){
-        tracking.started = true;
-        trackEvent("quick_check_start", { funnel_stage:"start" });
-      }
+      if(!btn || pending || completed || !btn.closest(".gene-check-question.is-active")) return;
       const value = Number(btn.getAttribute("data-answer"));
+      const newlyCompleting = state.current === questions.length - 1 && submit.disabled;
       state.answers[questions[state.current].id] = value;
-      trackEvent("quick_check_answer", {
-        funnel_stage:"answer",
-        question_index:state.current + 1,
-        question_id:questions[state.current].id,
-        question_category:questions[state.current].category,
-        answer_value:value,
-        answered_count:Object.keys(state.answers).length
-      });
-      $all("[data-question-index='"+state.current+"'] [data-answer]").forEach(function(b){ b.classList.remove("is-selected"); });
-      btn.classList.add("is-selected");
       if(state.current < questions.length - 1){
         state.current += 1;
-        update();
-      } else {
-        showResult();
       }
+      update();
+      if(e.detail === 0){
+        const next = state.current === questions.length - 1 && !submit.disabled
+          ? submit
+          : questionsWrap.querySelector(".gene-check-question.is-active h2");
+        if(next) next.focus({preventScroll:newlyCompleting});
+      }
+      if(newlyCompleting && !submit.disabled) cueResultButton();
     });
     const prev = root.querySelector("[data-gene-check-prev]");
-    if(prev){
-      prev.addEventListener("click", function(){
-        if(state.current > 0){ state.current -= 1; update(); }
-      });
-    }
-    const reset = root.querySelector("[data-gene-check-reset]");
-    if(reset){
-      reset.addEventListener("click", function(){
-        trackEvent("quick_check_retry", { event_label: tracking.resultId || "unknown", check_id: tracking.resultId || "" });
-        state.current = 0;
-        state.answers = {};
-        tracking.started = false;
-        tracking.completed = false;
-        tracking.lineClicked = false;
-        tracking.exitSent = false;
-        tracking.resultId = "";
-        root.querySelector("[data-gene-check-result]").classList.remove("is-active");
-        root.querySelector("[data-gene-check-main]").style.display = "block";
+    prev.addEventListener("click", function(e){
+      if(!pending && !completed && state.current > 0){
+        clearResultCue();
+        state.current -= 1;
         update();
-      });
+        const title = questionsWrap.querySelector(".gene-check-question.is-active h2");
+        if(e.detail === 0 && title) title.focus();
+      }
+    });
+
+    function stopWaiting(){
+      if(!pending) return;
+      window.clearTimeout(pending.timer);
+      pending = null;
+      loading.hidden = true;
+      form.hidden = false;
+      update();
     }
+    function finishWaiting(run){
+      if(pending !== run) return;
+      stopWaiting();
+      if(!document.hidden) revealResult();
+    }
+    submit.addEventListener("click", function(){
+      if(submit.disabled || pending || completed || document.hidden) return;
+      clearResultCue();
+      prepareResult(root);
+      if(reducedMotion.matches){
+        revealResult();
+      }else{
+        const run = { timer:0 };
+        pending = run;
+        submit.disabled = true;
+        form.hidden = true;
+        loading.hidden = false;
+        loading.focus();
+        run.timer = window.setTimeout(function(){ finishWaiting(run); }, resultDelay);
+      }
+    });
+    window.addEventListener("pagehide", function(){ clearResultCue(); stopWaiting(); });
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden){ clearResultCue(); stopWaiting(); }
+    });
+    reducedMotion.addEventListener("change", function(e){
+      if(e.matches){
+        clearResultCue();
+        if(pending) finishWaiting(pending);
+      }
+    });
+
+    root.querySelector("[data-gene-check-reset]").addEventListener("click", function(){
+      stopWaiting();
+      state.current = 0;
+      state.answers = {};
+      concern.value = "";
+      completed = false;
+      const resultEl = root.querySelector("[data-gene-check-result]");
+      resultEl.classList.remove("is-active");
+      setQuestionContextHidden(root, false);
+      resultEl.querySelectorAll("details").forEach(function(details){ details.open = false; });
+      resultEl.querySelectorAll('[role="status"]').forEach(function(status){ status.textContent = ""; });
+      resultEl.querySelector("#gene-check-share-text").value = "";
+      root.querySelector("[data-gene-check-main]").style.display = "block";
+      update();
+      concern.focus();
+    });
   }
   function update(){
     const root = $("[data-gene-check]");
@@ -213,301 +251,276 @@
     const active = root.querySelector("[data-question-index='"+state.current+"']");
     if(active) active.classList.add("is-active");
     const q = questions[state.current];
-    if(q && typeof state.answers[q.id] !== "undefined"){
-      const selected = active.querySelector("[data-answer='"+state.answers[q.id]+"']");
-      if(selected) selected.classList.add("is-selected");
+    if(q && active){
+      active.querySelectorAll("[data-answer]").forEach(function(button){
+        button.classList.toggle("is-selected", Number(button.dataset.answer) === state.answers[q.id]);
+      });
     }
-    const progress = root.querySelector("[data-gene-check-progress] span");
-    if(progress) progress.style.width = Math.round((Object.keys(state.answers).length / questions.length) * 100) + "%";
+    const progress = root.querySelector("[data-gene-check-progress]");
+    const answeredCount = Object.keys(state.answers).length;
+    if(progress){
+      progress.setAttribute("aria-valuenow", String(answeredCount));
+      progress.setAttribute("aria-valuetext", answeredCount + "問回答済み、全" + questions.length + "問");
+      const bar = progress.querySelector("span");
+      if(bar) bar.style.width = Math.round((answeredCount / questions.length) * 100) + "%";
+    }
     const prev = root.querySelector("[data-gene-check-prev]");
-    if(prev) prev.disabled = state.current === 0;
+    if(prev) prev.hidden = state.current === 0;
+    const submit = root.querySelector("[data-gene-check-submit]");
+    submit.hidden = state.current !== questions.length - 1;
+    submit.disabled = submit.hidden || answeredCount !== questions.length;
   }
-  function scoreBand(total){
-    if(total <= 10) return "low";
-    if(total <= 18) return "mild";
-    if(total <= 29) return "middle";
-    return "high";
+  // 総合は全15問を同じ重みで集計。項目別の星を足し合わせない。
+  function scoreAnswers(answers, concern){
+    const groups = new Map();
+    let total = 0;
+    questions.forEach(function(q){
+      const value = answers[q.id];
+      total += value;
+      if(!groups.has(q.category)){
+        groups.set(q.category, {key:q.category, score:0, max:0, hits:[]});
+      }
+      const item = groups.get(q.category);
+      item.max += 3;
+      item.score += value;
+      if(value > 0) item.hits.push(q.id);
+    });
+    const ranked = Array.from(groups.values()).filter(item => item.score > 0);
+    ranked.forEach(function(item){
+      item.ratio = item.score / item.max;
+      // 1問の項目は4通り。2問の項目と同じ回答割合には同じ星を付ける。
+      item.level = item.max === 3 ? [0,2,4,5][item.score] : [0,1,2,3,4,4,5][item.score];
+      item.hits.sort((a,b) => answers[b] - answers[a]);
+    });
+    ranked.sort((a,b) => b.ratio - a.ratio ||
+      Number(b.key === concern) - Number(a.key === concern) || b.hits.length - a.hits.length);
+    const top = ranked.slice(0,3);
+    const ties = ranked.slice(3).filter(item => item.ratio === top[2].ratio);
+    return {level:Math.ceil(total * 5 / (questions.length * 3)), top, ties, concern};
   }
 
-  function categoryLevel(item){
-    const ratio = item.ratio || 0;
-    if(ratio < .25) return 1;
-    if(ratio < .45) return 2;
-    if(ratio < .65) return 3;
-    if(ratio < .85) return 4;
-    return 5;
+  const overallComments = [
+    "今回はすべて「ほとんどない」でした。普段の生活で特に困っていなければ、当院にお越しいただく必要はありません。",
+    "この結果だけで、当院に急いでお越しいただく必要はありません。星が少なくても、気になることがあれば、どんなときに困るかを振り返ってみてください。",
+    "この結果だけで、当院に急いでお越しいただく必要はありません。調子のよい日と気になる日の違いを、少し意識してみてください。",
+    "普段の生活で、いちばん困っているのはどんなことですか？　「朝の支度に時間がかかる」など、いつもの様子をLINEでお聞かせください。",
+    "いくつかの不調が重なっているようです。初回は、どんな場面でいちばん困っているかを伺いながら、普段の姿勢や呼吸、眠りについて一緒に確認します。",
+    "いろいろなことが気になると、どこから話せばいいか迷いますよね。初回は、82項目のチェックをもとに、一日の過ごし方と体調の変化を一緒に振り返ります。"
+  ];
+
+  // 選ばれた悩みと、実際に回答のあった別の設問を結び付ける。
+  const prompts = {
+    sleep_onset:"寝つきにくかったり、眠りが浅かったりする",
+    sleep_wakeup:"夜中に目が覚めたり、朝まで疲れが残ったりする",
+    fatigue:"休んでも疲れが抜けにくい",
+    morning:"朝から体が重い",
+    stress:"緊張がなかなかほぐれない",
+    irritability:"気分の波を感じる",
+    dizziness:"ふらついたり、頭がぼんやりしたりする",
+    headache:"頭の重さや首・肩のこりを感じる",
+    stomach:"胃の調子や食欲がいつもと違う",
+    bowel:"お腹の張りや便通が気になる",
+    breath:"呼吸が浅いと感じる",
+    palpitation:"胸のドキドキや手足の冷えが気になる",
+    sensitivity:"音や光、においが気になる",
+    weather:"天気の変化で体調が揺らぐ",
+    skin:"肌の調子や汗のかき方が気になる"
+  };
+
+  function reflection({top, concern}){
+    const primary = concern || (top[0] && top[0].key);
+    const other = top.find(item => item.key !== primary);
+    const topic = primary === "other" ? "いちばんのお悩み" : primary && "「"+categoryMeta[primary].label+"」";
+    if(!other){
+      if(!concern) return "";
+      if(!top.length) return topic+"について、今回の質問では拾いきれなかったことはありますか？　星の数にかかわらず、ご自身が困っていることを大切にしてください。";
+      return topic+"が気になる日と、楽に過ごせた日を一日ずつ思い出してみてください。前の日の過ごし方に違いはありましたか？";
+    }
+    const intro = concern && top[0].key !== concern && concern !== "other"
+      ? "いちばん気になる"+topic+"に加えて、「"+categoryMeta[other.key].label+"」にも目を向けてみましょう。"
+      : "";
+    const observation = prompts[other.hits[0]];
+    if(primary === "sleep"){
+      return (intro || "「睡眠」と「"+categoryMeta[other.key].label+"」を一緒に振り返ってみましょう。") + observation+"日は、前の晩の眠りに何か違いはありましたか？";
+    }
+    const subject = primary === "other" ? "お悩みを感じる日" : topic+"が気になる日";
+    return intro + subject+"と、"+observation+"日は重なりますか？";
   }
 
-  function severityLabelByRatio(score, max){
-    const ratio = Number(score || 0) / Math.max(Number(max || 0), 1);
-    if(ratio < .25) return "軽度";
-    if(ratio < .45) return "やや軽度";
-    if(ratio < .65) return "中程度";
-    if(ratio < .85) return "強め";
-    return "かなり強め";
-  }
+  // 同じ項目のもう一方が0点なら、該当した質問だけを取り上げる。
+  const singleComments = {
+    sleep_onset:"布団に入ってから、なかなか寝つけない夜はありますか？　すっと眠れた日は、寝る前に何をしていたか思い出してみてください。",
+    sleep_wakeup:"夜中に目が覚めた日や、朝すっきり起きられなかった日は、日中の眠気や疲れ方に違いがありますか？",
+    fatigue:"忙しかった日のあとと、ゆっくりできた日のあとで、疲れの残り方に違いはありますか？",
+    morning:"朝、目は覚めても、なかなか体が動かないことはありませんか？　何時ごろから動きやすくなるかも、振り返る手がかりになります。",
+    stress:"一日の用事が終わっても、肩に力が入っていませんか？　最近、ほっとできたのはどんな時間でしたか？",
+    irritability:"気持ちに余裕がなくなったとき、直前まで何をしていましたか？　予定の詰まり方や、休憩を取れたかどうかも振り返ってみてください。",
+    dizziness:"ふらついたり、頭がぼんやりしたりするのは、立ち上がったときですか？　それとも、しばらく動いたあとですか？",
+    headache:"頭や首、肩のあたりが気になるのは、朝起きたときですか？　それとも、長く同じ姿勢で過ごしたあとですか？",
+    stomach:"胃の調子や食欲がいつもと違う日は、食事の前と後でどんな違いがありますか？",
+    bowel:"お腹の張りや便通が気になるのは、朝の出かける前ですか？　それとも、外出中や食後ですか？",
+    sensitivity:"いつもは平気な音や光、においが気になる日はありますか？　人混みを離れたあとにどう感じるかも、振り返ってみてください。",
+    weather:"天気が崩れる前と、雨が降り始めたあとでは、どちらで体調の変化に気づくことが多いですか？"
+  };
 
-  function makeLineMessage(categoryScores, categoryMax){
-    return [
-      "自律神経チェックを行いました。",
-      "相談・予約を希望します。",
-      "",
-      "睡眠：" + severityLabelByRatio(categoryScores.sleep || 0, categoryMax.sleep || 0),
-      "疲労：" + severityLabelByRatio(categoryScores.fatigue || 0, categoryMax.fatigue || 0),
-      "ストレス：" + severityLabelByRatio(categoryScores.stress || 0, categoryMax.stress || 0),
-      "胃腸：" + severityLabelByRatio(categoryScores.digestive || 0, categoryMax.digestive || 0)
-    ].join("\n");
-  }
+  const categoryComments = {
+    sleep:{
+      2:"夜中に目が覚めたあと、もう一度眠りにつくまで時間がかかることはありますか？",
+      3:"「ちゃんと寝たはずなのに、もう疲れている」。そんな朝はありませんか？　寝る時間は同じでも、夜中に目が覚めた回数で、朝のすっきり感は変わりますか？",
+      4:"眠れない日が重なると、翌日の予定まで心配になりますよね。寝つくまでと、夜中に目が覚めたあとでは、どちらが長く感じますか？",
+      5:"夜中に目が覚めて、時計を見るたびに「あと何時間眠れるかな？」と考えていませんか？　少しでもぐっすり眠れた夜は、寝る前にどんなふうに過ごしていましたか？"
+    },
+    fatigue:{
+      2:"いつもと同じように過ごしても、翌朝まで疲れが残る日があるようですね。忙しかった日のあとと、ゆっくりできた日のあとで違いはありますか？",
+      3:"朝、目は覚めても、なかなか体が動かないことはありませんか？　「起きてから出かけるまでがしんどい」など、疲れを感じる時間帯も手がかりになります。",
+      4:"休日にゆっくりしたはずなのに、週の始めから体が重い。そんな日は、仕事のある日と休みの日で、起きる時間や疲れ方がどう違うかを比べてみてください。",
+      5:"買い物から帰ると、荷物を片づける前にひと休みしたくなる。そんな日はありませんか？　少し休むと楽になるか、翌朝まで疲れが残るかも振り返ってみてください。"
+    },
+    stress:{
+      2:"忙しい日がひと段落しても、気持ちがすぐには切り替わらないことがあります。最近、ほっとできたのはどんな時間でしたか？",
+      3:"家に帰っても仕事のことが頭から離れない、ちょっとしたことで気持ちが揺れる。そんな日は、ひと息つく時間を取れていましたか？",
+      4:"気を張る時間が長いと、家に帰っても肩に力が入っていることがあります。ふっと力が抜けるのは、何をしているときですか？",
+      5:"一日の用事が終わっても、気づくと奥歯をかみしめたり、肩に力が入ったりしていませんか？　気持ちの変化を言葉にしにくいときは、体の感覚にも目を向けてみてください。"
+    },
+    nerve:{
+      2:"ふらつきや頭の重さが気になったとき、何をしていましたか？　立ち上がったときや、画面を長く見たあとなど、思い当たる場面はありますか？",
+      3:"「ふわっと足元が揺れる」「夕方になると頭が重い」。人によって、感じ方はさまざまです。最近気になったのは、どんな感覚ですか？",
+      4:"めまいや頭痛が気になって、外出や仕事の予定を変えたことはありますか？　直前に何をしていたかも、振り返る手がかりになります。",
+      5:"「出かけたいけれど、途中でまたふらついたらどうしよう」と迷うことはありませんか？　めまいや頭痛が気になる日には、首や肩のこり方にも違いがありますか？"
+    },
+    digestive:{
+      2:"食後に胃が重くなったり、出かける前にお腹が気になったりすることはありますか？",
+      3:"食事のあとに胃が重い、便秘でお腹が張る。いちばん困るのはどんなときですか？",
+      4:"「外食を楽しめない」「出先でまずトイレを探してしまう」。お腹の調子に合わせて予定を立てることはありますか？",
+      5:"食事や外出のたびに、お腹のことが気になっていませんか？　朝なかなか家を出られない、外で食事を取りづらいなど、普段の生活で困る場面を思い出してみてください。"
+    },
+    breath:{
+      2:"ふとしたときに、呼吸が浅いと感じることがあるようです。最近そう感じたのは、体を動かしたあとですか？　それとも、座っているときですか？",
+      4:"仕事や家事に集中しているとき、肩が上がって、息が浅くなっていることはありませんか？",
+      5:"呼吸のしづらさが気になるのは、一日のうちでどんなときですか？　体を動かしているときと、座っているときで違いはありますか？"
+    },
+    circulation:{
+      2:"ときどき気になるのは、胸がドキドキする感じですか？　それとも、手足の冷えですか？",
+      4:"「布団に入っても足が冷たい」「人前で話すときに胸がドキドキする」。どんな場面がいちばん気になりますか？",
+      5:"手足の冷えや胸のドキドキが気になって、なかなか寝つけない夜はありませんか？　昼間と夜で、気になり方に違いはありますか？"
+    },
+    sensitivity:{
+      2:"いつもは平気な音が気になる日や、雨の前に体が重く感じる日が、ときどきあるかもしれません。最近、そんな日はありましたか？",
+      3:"「明るい店にいると疲れる」「天気が崩れる前に頭が重い」。こんなふうに、どこで何を感じたかが分かると、体調の変化を一緒に振り返りやすくなります。",
+      4:"人混みや明るい場所を避けたり、天気予報を見て予定を変えたりしていませんか？　いつもより楽に過ごせる場所や時間帯はありますか？",
+      5:"「雨の日でもいつもどおりに出かけたい」「にぎやかな場所で友人と食事を楽しみたい」。体調を気にせずにできたらいいなと思うことはありますか？"
+    },
+    skin:{
+      2:"肌の調子や汗のかき方が気になった日の夜は、いつもどおり眠れましたか？",
+      4:"「夜になるとかゆくて眠れない」「汗をかくと肌が気になって、運動をためらう」。肌の調子で、いつもの過ごし方が変わることはありますか？",
+      5:"かゆみで何度も目が覚めたり、汗が気になって外出をためらったりしていませんか？　肌の調子が気になる日と落ち着いている日では、眠りや翌朝の疲れ方に違いがありますか？"
+    }
+  };
 
   function categoryComment(item){
-    const meta = categoryMeta[item.key];
-    const level = categoryLevel(item);
-    const comments = {
-      sleep:[
-        "睡眠の乱れは大きく目立ちません。生活リズムを保てていれば、現時点では過度に心配しすぎなくて大丈夫です。",
-        "睡眠に少し負担が見られます。就寝時間、入浴、スマホ時間などを整えると変化しやすい段階です。",
-        "睡眠の質が落ち始めている可能性があります。回復力や日中の集中力にも影響しやすいため、早めに整えたい状態です。",
-        "睡眠負担が強めです。寝つき・中途覚醒・朝の疲労感が重なる場合、自律神経の切り替えがうまくいっていない可能性があります。",
-        "睡眠の負担がかなり強く出ています。身体が休息モードへ入りにくい状態が続いている可能性があるため、来院時の詳細チェックをおすすめします。"
-      ],
-      fatigue:[
-        "疲労の蓄積は大きく目立ちません。日常生活に支障がなければ、まずは今のペースを保ってください。",
-        "疲労感が少し出ています。睡眠不足や忙しさが続くと強くなりやすい段階です。",
-        "疲労の回復が遅くなっている可能性があります。朝の重だるさや集中力低下が続く場合は注意が必要です。",
-        "疲労負担が強めです。休んでも戻りにくい場合、筋緊張・呼吸・自律神経の負担が重なっていることがあります。",
-        "疲労の負担がかなり強く出ています。慢性化する前に、現在の身体の状態を詳しく確認することをおすすめします。"
-      ],
-      stress:[
-        "ストレス反応は大きく目立ちません。気分や緊張感が安定していれば、現時点では問題の少ない傾向です。",
-        "緊張や不安が少し出やすい傾向です。休息の取り方や呼吸の浅さを見直すと整いやすい段階です。",
-        "ストレス反応が中程度に見られます。気持ちが休まらない状態が続くと、睡眠や胃腸にも波及しやすくなります。",
-        "ストレス負担が強めです。緊張が抜けにくい、動悸、不安感、浅い呼吸がある場合は身体面からの確認も重要です。",
-        "ストレス反応がかなり強く出ています。日常の我慢で押し切るより、身体の緊張・呼吸・睡眠を含めて詳しく確認することをおすすめします。"
-      ],
-      nerve:[
-        "頭・神経系の負担は大きく目立ちません。頭痛やめまいが少なければ、現時点では問題の少ない傾向です。",
-        "頭の重さやふらつきが少し出やすい傾向です。首肩の緊張や疲労の影響を受けている可能性があります。",
-        "頭・神経系の負担が中程度に見られます。めまい、頭痛、ぼーっとする感覚が続く場合は早めの確認が有効です。",
-        "頭・神経系の負担が強めです。首肩の緊張、睡眠不足、ストレス反応が重なると症状が広がりやすくなります。",
-        "頭・神経系の負担がかなり強く出ています。生活に影響が出ている場合は、来院時に詳しく状態確認することをおすすめします。"
-      ],
-      digestive:[
-        "胃腸の負担は大きく目立ちません。食欲や便通が安定していれば、現時点では問題の少ない傾向です。",
-        "胃腸に少し負担が見られます。食事時間、冷え、ストレスで変動しやすい段階です。",
-        "胃腸の負担が中程度に見られます。胃の不快感、吐き気、便通の乱れは自律神経の影響を受けることがあります。",
-        "胃腸負担が強めです。緊張や疲労が続くと、消化機能や腹部の硬さに影響しやすくなります。",
-        "胃腸の負担がかなり強く出ています。長引く場合は、身体全体の緊張や自律神経との関係を詳しく確認することをおすすめします。"
-      ],
-      breath:[
-        "呼吸の負担は大きく目立ちません。息苦しさがなければ、現時点では問題の少ない傾向です。",
-        "呼吸が少し浅くなりやすい傾向です。姿勢や首肩の緊張の影響を受けることがあります。",
-        "呼吸の負担が中程度に見られます。深呼吸しづらい状態は、緊張や自律神経の切り替えに影響しやすいです。",
-        "呼吸負担が強めです。息苦しさ、胸の詰まり、喉の違和感がある場合は身体の緊張も確認したい状態です。",
-        "呼吸の負担がかなり強く出ています。日常生活で不安や息苦しさがある場合は、来院時の詳細チェックをおすすめします。"
-      ],
-      circulation:[
-        "循環の負担は大きく目立ちません。動悸や冷えが少なければ、現時点では問題の少ない傾向です。",
-        "循環に少し負担が見られます。冷えや疲労、睡眠不足で強まりやすい段階です。",
-        "循環の負担が中程度に見られます。動悸、胸のざわつき、冷えは自律神経の影響を受けることがあります。",
-        "循環負担が強めです。緊張や疲労が重なると、心拍や手足の冷えとして感じやすくなります。",
-        "循環の負担がかなり強く出ています。強い動悸や急な症状は医療機関を優先しつつ、慢性的な負担は詳細確認をおすすめします。"
-      ],
-      sensitivity:[
-        "感覚過敏や天候の影響は大きく目立ちません。日常生活に支障がなければ、現時点では問題の少ない傾向です。",
-        "感覚や気候変化の影響を少し受けやすい傾向です。疲労や睡眠不足で強まりやすい段階です。",
-        "感覚・気候変化への負担が中程度に見られます。音、光、気圧で体調が変わる場合は自律神経の調整力を確認したい状態です。",
-        "感覚負担が強めです。刺激に敏感な状態が続くと、外出や睡眠、集中力にも影響しやすくなります。",
-        "感覚・気候変化への負担がかなり強く出ています。生活への影響がある場合は、来院時の詳細チェックをおすすめします。"
-      ],
-      skin:[
-        "皮膚・発汗の負担は大きく目立ちません。肌状態が安定していれば、現時点では問題の少ない傾向です。",
-        "皮膚や汗の状態に少し変化が出やすい傾向です。睡眠やストレスとの関係を見ておくと良い段階です。",
-        "皮膚・発汗の負担が中程度に見られます。かゆみや肌荒れが体調と連動する場合、自律神経や睡眠の影響を受けることがあります。",
-        "皮膚・発汗の負担が強めです。身体の緊張、睡眠、胃腸、ストレス反応と重なっている可能性があります。",
-        "皮膚・発汗の負担がかなり強く出ています。慢性的に続く場合は、来院時に全身状態とあわせて詳しく確認することをおすすめします。"
-      ]
-    };
-    return '<p><strong>'+meta.label+'：'+stars(item.score,item.max)+'</strong><br>'+((comments[item.key] && comments[item.key][level-1]) || '')+'</p>';
+    if(item.max === 6 && item.hits.length === 1) return singleComments[item.hits[0]];
+    return categoryComments[item.key][item.level];
   }
 
-  function overallComment(band, totalScore, topLabels){
-    if(band === "low"){
-      return '<p><strong>総合判定：軽度</strong></p>' +
-        '<p>現時点では強い負担傾向は多くありません。</p>' +
-        '<p>日々の体調は変化するため、気になる変化が出てきた際には、またこちらのチェックをご利用ください。</p>';
-    }
-    if(band === "mild"){
-      return '<p><strong>総合判定：注意</strong></p>' +
-        '<p>一部に負担傾向はありますが、すぐに来院を強くすすめる段階ではありません。ただし、同じ不調が2週間以上続く、以前より回復しにくい、生活の質が落ちている場合は早めの確認が有効です。</p>';
-    }
-    if(band === "middle"){
-      return '<p><strong>総合判定：要注意</strong></p>' +
-        '<p>'+topLabels.join('・')+'を中心に、自律神経に関わる負担が積み重なっている可能性があります。この段階は、まだ我慢できる一方で、放置すると睡眠・胃腸・気分・疲労感など複数の不調へ広がりやすい状態です。</p>' +
-        '<p>現在の状態を整理するために、来院時の82項目詳細チェックをおすすめします。</p>';
-    }
-    return '<p><strong>総合判定：要確認</strong></p>' +
-      '<p>'+topLabels.join('・')+'の負担が強く出ています。身体が休まりにくい状態が続くと、日常生活への影響が大きくなりやすく、自己判断だけで様子を見るよりも現在地を詳しく把握することが大切です。</p>' +
-      '<p>来院時には82項目の詳細チェックで、睡眠・疲労・ストレス・胃腸・呼吸・循環などを総合的に確認します。中程度以上の結果の方には、早めのご相談をおすすめします。</p>';
-  }
-
-  function showResult(){
-    const root = $("[data-gene-check]");
-    if(!root) return;
-    const categoryScores = {};
-    const categoryMax = {};
-    questions.forEach(function(q){
-      categoryScores[q.category] = categoryScores[q.category] || 0;
-      categoryMax[q.category] = categoryMax[q.category] || 0;
-      categoryScores[q.category] += Number(state.answers[q.id] || 0);
-      categoryMax[q.category] += 3;
+  // Keep sentences together when they fit, and allow long sentences to wrap.
+  function resultSentences(text){
+    return text.replace(/([。！？]　?)(?![」』])/g, "$1\n").split("\n").filter(Boolean).map(sentence => {
+      const span = document.createElement("span");
+      span.className = "gene-result-sentence";
+      span.textContent = sentence;
+      return span;
     });
-    const ranked = Object.keys(categoryScores).map(function(key){
-      return { key:key, score:categoryScores[key], max:categoryMax[key], ratio:categoryScores[key] / Math.max(categoryMax[key],1) };
-    }).sort(function(a,b){ return b.ratio - a.ratio; });
-    const top = ranked.slice(0,3);
-    const resultId = makeId();
-    tracking.completed = true;
-    tracking.resultId = resultId;
-    const totalScore = questions.reduce(function(sum,q){ return sum + Number(state.answers[q.id] || 0); }, 0);
-    const result = {
-      id: resultId,
-      sessionId:tracking.sessionId,
-      sourcePage:tracking.entryPage || sourcePage(),
-      createdAt: new Date().toISOString(),
-      answers: state.answers,
-      scores: categoryScores,
-      totalScore: totalScore,
-      scoreBand: scoreBand(totalScore),
-      top: top.map(function(item){ return item.key; }),
-      futureStatus:{
-        lineClicked:false,
-        bookingConfirmed:false,
-        visitCompleted:false,
-        detail82Completed:false,
-        recheckCompleted:false
-      }
-    };
-    try{ localStorage.setItem("geneQuickCheckLatest", JSON.stringify(result)); }catch(e){}
+  }
+
+  function prepareResult(root){
+    const concern = root.querySelector("#gene-check-concern").value;
+    const report = scoreAnswers(state.answers, concern);
+    const {level, top, ties} = report;
+    const result = root.querySelector("[data-gene-check-result]");
+    result.querySelector("[data-gene-check-stars]").textContent = stars(level);
+    result.querySelector("[data-gene-check-total]").textContent = level + " / 5";
+    result.querySelector("[data-gene-check-summary]").replaceChildren(...resultSentences(overallComments[level]));
+    const insight = result.querySelector("[data-gene-check-reflection]");
+    const message = reflection(report);
+    insight.hidden = !message;
+    insight.querySelector("p").replaceChildren(...resultSentences(message || ""));
+    const bars = result.querySelector("[data-gene-check-bars]");
+    bars.hidden = !top.length;
+    bars.innerHTML = top.map(function(item){
+      const label = categoryMeta[item.key].label;
+      return '<div class="gene-check-bar-row">' +
+        '<div class="gene-check-bar-label">'+label+'</div>' +
+        '<div class="gene-check-bar-track" aria-hidden="true"><div class="gene-check-bar-fill" style="width:'+Math.round(item.ratio * 100)+'%"></div></div>' +
+        '<div class="gene-check-bar-stars" role="img" aria-label="5つ星のうち'+item.level+'つ">'+stars(item.level)+'</div>' +
+      '</div>';
+    }).join("");
+    const tieMessage = ties.length ? ties.map(item => categoryMeta[item.key].label).join("、")+"も、3番目の項目と同点です。" : "";
+    const tieNote = result.querySelector("[data-gene-check-ties]");
+    tieNote.hidden = !ties.length;
+    tieNote.replaceChildren(...ties.map((item, index) => {
+      const span = document.createElement("span");
+      span.className = "gene-tie-category";
+      span.textContent = categoryMeta[item.key].label + (index < ties.length - 1 ? "、" : "も、");
+      return span;
+    }));
+    if (ties.length) tieNote.append("3番目の項目と同点です。");
+    const resultText = result.querySelector("[data-gene-check-result-text]");
+    resultText.hidden = !top.length;
+    resultText.replaceChildren(...top.map(item => {
+      const p = document.createElement("p");
+      const label = document.createElement("strong");
+      label.textContent = categoryMeta[item.key].label;
+      p.append(label, document.createElement("br"), ...resultSentences(categoryComment(item)));
+      return p;
+    }));
+    result.querySelectorAll(".gene-check-meaning p, .gene-check-result-note").forEach(p => {
+      p.replaceChildren(...resultSentences(p.textContent));
+    });
+    const selected = concern && (concern === "other" ? "その他" : categoryMeta[concern].label);
+    result.querySelector("#gene-check-share-text").value = [
+      "gene オリジナル15問チェックの結果",
+      "総合の当てはまり度 "+stars(level)+"（"+level+"/5）",
+      selected && "いちばん気になること："+selected,
+      ...top.map(item => categoryMeta[item.key].label+"："+stars(item.level)+"（"+item.level+"/5）"),
+      tieMessage
+    ].filter(Boolean).join("\n");
+    const related = result.querySelector("[data-gene-check-related]");
+    const keys = top.map(item => item.key);
+    if(categoryMeta[concern] && !keys.includes(concern)) keys.unshift(concern);
+    const seen = new Set();
+    const links = keys.flatMap(key => categoryMeta[key].links).filter(function(link){
+      if(seen.has(link[0])) return false;
+      seen.add(link[0]);
+      return true;
+    }).slice(0,5);
+    related.hidden = !links.length;
+    related.innerHTML = links.length ? '<p class="gene-check-related-title">気になる症状について読む</p>' +
+      links.map(link => '<a href="'+link[0]+'">'+link[1]+'</a>').join("") : "";
+  }
+
+  function setQuestionContextHidden(root, hide){
+    root.ownerDocument.querySelectorAll("[data-gene-check-context]").forEach(function(element){
+      element.hidden = hide;
+    });
+  }
+
+  function showResult(root, reducedMotion){
+    setQuestionContextHidden(root, true);
     root.querySelector("[data-gene-check-main]").style.display = "none";
     const resultEl = root.querySelector("[data-gene-check-result]");
     resultEl.classList.add("is-active");
-    const bars = resultEl.querySelector("[data-gene-check-bars]");
-    bars.innerHTML = top.map(function(item){
-      const meta = categoryMeta[item.key];
-      const percent = Math.round(item.ratio * 100);
-      return '<div class="gene-check-bar-row">' +
-        '<div class="gene-check-bar-label">'+meta.label+'</div>' +
-        '<div class="gene-check-bar-track"><div class="gene-check-bar-fill" style="width:'+percent+'%"></div></div>' +
-        '<div class="gene-check-bar-stars">'+stars(item.score,item.max)+'</div>' +
-      '</div>';
-    }).join("");
-    const topLabels = top.map(function(item){ return categoryMeta[item.key].label; });
-    const band = scoreBand(totalScore);
-    const resultText = resultEl.querySelector("[data-gene-check-result-text]");
-    resultText.innerHTML = overallComment(band, totalScore, topLabels) + top.map(categoryComment).join("") +
-      '<p class="gene-check-result-note">※この結果は診断ではありません。強い症状、急な悪化、胸痛、激しいめまい、しびれなどがある場合は医療機関での確認を優先してください。</p>';
-    const lineMessage = makeLineMessage(categoryScores, categoryMax);
-    const lineBtn = resultEl.querySelector("[data-gene-check-line]");
-    if(lineBtn){
-      if(band === "low"){
-        lineBtn.textContent = "気になる場合のみLINEで相談する";
-      }else if(band === "mild"){
-        lineBtn.textContent = "続く不調をLINEで相談する";
-      }else{
-        lineBtn.textContent = "82項目の詳細チェックを相談する";
-      }
-      lineBtn.setAttribute("data-gene-line-message", lineMessage);
-      lineBtn.href = "https://lin.ee/6bBKc67?text=" + encodeURIComponent(lineMessage);
-    }
-    const related = resultEl.querySelector("[data-gene-check-related]");
-    const seen = {};
-    const relatedLinks = top.flatMap(function(item){ return categoryMeta[item.key].links; }).filter(function(link){
-      if(seen[link[0]]) return false;
-      seen[link[0]] = true;
-      return true;
-    }).slice(0,5).map(function(link){ return '<a href="'+link[0]+'">'+link[1]+'</a>'; }).join("");
-    related.innerHTML = relatedLinks ? '<p class="gene-check-related-title">今回の結果に関連する症状ページです</p>' + relatedLinks : "";
-    trackEvent("quick_check_complete", {
-      event_label: resultId,
-      check_id: resultId,
-      top_category_1: top[0] ? top[0].key : "",
-      top_category_2: top[1] ? top[1].key : "",
-      top_category_3: top[2] ? top[2].key : "",
-      total_score: totalScore,
-      score_band: scoreBand(totalScore),
-      sleep_score: categoryScores.sleep || 0,
-      fatigue_score: categoryScores.fatigue || 0,
-      stress_score: categoryScores.stress || 0,
-      nerve_score: categoryScores.nerve || 0,
-      digestive_score: categoryScores.digestive || 0,
-      breath_score: categoryScores.breath || 0,
-      circulation_score: categoryScores.circulation || 0,
-      sensitivity_score: categoryScores.sensitivity || 0,
-      skin_score: categoryScores.skin || 0,
-      funnel_stage:"complete"
-    });
-    window.scrollTo({ top: resultEl.getBoundingClientRect().top + window.pageYOffset - 80, behavior:"smooth" });
-  }
-
-  function setupConversionTracking(){
-    document.addEventListener("click", function(e){
-      const lineLink = e.target.closest("a[href*='lin.ee']");
-      if(!lineLink) return;
-      const isResultLine = !!lineLink.closest("[data-gene-check-result]");
-      if(isResultLine){
-        tracking.lineClicked = true;
-        const lineMessage = lineLink.getAttribute("data-gene-line-message") || "";
-        if(lineMessage && navigator.clipboard && navigator.clipboard.writeText){
-          navigator.clipboard.writeText(lineMessage).catch(function(){});
-        }
-        try{
-          const latest = JSON.parse(localStorage.getItem("geneQuickCheckLatest") || "{}");
-          if(latest && latest.id === tracking.resultId){
-            latest.futureStatus = latest.futureStatus || {};
-            latest.futureStatus.lineClicked = true;
-            latest.futureStatus.lineClickedAt = new Date().toISOString();
-            localStorage.setItem("geneQuickCheckLatest", JSON.stringify(latest));
-          }
-        }catch(e){}
-        trackEvent("quick_check_line_click", {
-          event_label: tracking.resultId || "unknown",
-          check_id: tracking.resultId || "",
-          link_url: lineLink.href,
-          funnel_stage:"line_click"
-        });
-      }else{
-        trackEvent("line_click_from_check_page", { link_url: lineLink.href });
-      }
-    });
-
-    function sendExitStatus(){
-      if(tracking.exitSent) return;
-      if(tracking.completed && !tracking.lineClicked){
-        tracking.exitSent = true;
-        sendExitEvent("quick_check_exit_without_line", {
-          event_label: tracking.resultId || "unknown",
-          check_id: tracking.resultId || "",
-          funnel_stage:"exit_after_result_without_line"
-        });
-      }else if(tracking.started && !tracking.completed){
-        tracking.exitSent = true;
-        sendExitEvent("quick_check_partial_exit", {
-          answered_count: Object.keys(state.answers).length,
-          last_question_index: state.current + 1,
-          last_question_id: questions[state.current] ? questions[state.current].id : "",
-          last_question_category: questions[state.current] ? questions[state.current].category : "",
-          funnel_stage:"partial_exit"
-        });
-      }
-    }
-
-    window.addEventListener("pagehide", sendExitStatus);
-    document.addEventListener("visibilitychange", function(){
-      if(document.visibilityState === "hidden") sendExitStatus();
+    resultEl.querySelector("h2").focus({preventScroll:true});
+    const header = root.ownerDocument.querySelector(".gene-global-header");
+    const headerBottom = header && window.getComputedStyle(header).position === "fixed"
+      ? header.getBoundingClientRect().bottom : 0;
+    const viewportTop = window.visualViewport ? window.visualViewport.offsetTop : 0;
+    const topInset = Math.max(headerBottom, viewportTop, 0) + 16;
+    window.scrollTo({
+      top: Math.max(0, resultEl.getBoundingClientRect().top + window.pageYOffset - topInset),
+      behavior: reducedMotion ? "instant" : "smooth"
     });
   }
 
-  setupConversionTracking();
   if(document.readyState === "loading"){
     document.addEventListener("DOMContentLoaded", render);
   }else{

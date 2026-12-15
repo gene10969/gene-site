@@ -842,9 +842,12 @@ body.symptom-page .dizziness-links{
 <link rel="stylesheet" href="assets/css/gene-text-control.css">
 <link rel="stylesheet" href="assets/css/gene-global-header.css?v=20260722-4">
   <link rel="stylesheet" href="assets/css/gene-mobile-journey-nav.css?v=20260722-2">
+<link rel="stylesheet" href="assets/css/gene-renewal.css?v=20261215-theme">
+<link id="gene-mobile-dark-styles" rel="stylesheet" href="assets/css/gene-mobile-dark.css" media="(max-width: 768px) and (prefers-color-scheme: dark)" blocking="render">
+<script src="assets/js/gene-display-theme.js" blocking="render"></script>
+<link rel="stylesheet" href="assets/css/gene-wide.css?v=20261213-2" media="(min-width: 1440px)">
 </head>
 <body class="subpage symptom-page symptoms-page">
-<div id="global-logo-bg"><img src="assets/img/logo.svg" alt=""></div>
 <a href="https://lin.ee/6bBKc67" class="reserve-btn-sub hidden" target="_blank" rel="noopener">空き状況<br>を見る</a>
 <button id="hamburger-btn" class="hamburger-btn">≡</button>
 <div id="hamburger-menu" class="hamburger-menu">
@@ -867,27 +870,21 @@ body.symptom-page .dizziness-links{
 </nav>
 
 <h1 class="page-title dizziness-fade">症状別に見る</h1>
-<p class="dizziness-lead dizziness-fade">自律神経の乱れと関わりやすい不調を、症状別に確認できるページです。</p>
-<div class="dizziness-intro-card dizziness-fade"><p>同じ症状名でも、背景には睡眠・ストレス・胃腸・呼吸・姿勢・身体の緊張など、複数の負担が重なっていることがあります。<br>
-    <br>
-    気になる項目から、現在の状態に近いページをご確認ください。</p></div>
+<p class="dizziness-lead dizziness-fade">自律神経の乱れと関わりやすい不調をまとめました。<br>気になる症状からご覧ください。</p>
+<div class="dizziness-intro-card dizziness-fade"><p>同じ症状でも、睡眠、ストレス、胃腸の調子、呼吸、姿勢、体の緊張など、<br class="gene-soft-break">いくつかの負担が重なっていることがあります。</p>
+  <p>今の状態に近い項目からお読みください。</p></div>
 <div class="dizziness-links dizziness-fade">
-  <a href="check.html?from=symptoms.html">自律神経チェック</a>
+  <a href="check.html?from=symptoms.html">オリジナル15問チェック</a>
   <a href="atopic.html">アトピー・皮膚症状</a>
   <a href="https://lin.ee/6bBKc67" target="_blank" rel="noopener">LINEで相談する</a>
 </div>
 
 <section class="gene-check-invite dizziness-fade" aria-labelledby="gene-check-invite-title">
-  <h2 id="gene-check-invite-title">現在の状態を確認したい方へ</h2>
-  <p>現在の不調が、<br>
-睡眠・ストレス・胃腸・呼吸など、<br>
-どの負担と重なりやすいかを<br>
-無料・登録なしで簡易的に確認できます。<br><br>
-
-来院時には82項目(3分程度)の詳細チェックを行い、<br>
-現在の状態をより詳しく確認できます。</p>
+  <h2 id="gene-check-invite-title"><span class="gene-check-title-phrase">15問で</span><span class="gene-check-title-phrase">今の状態を振り返る</span></h2>
+  <p><span class="gene-phrase">睡眠やストレス、</span><span class="gene-phrase">胃腸の調子、呼吸など、</span><br class="gene-soft-break"><span class="gene-phrase">今の不調と一緒に</span><span class="gene-phrase">気になっていることを</span><span class="gene-phrase">15問で振り返れます。</span><br>無料で、登録もいりません。</p>
+  <p><span class="gene-phrase">来院時には、</span><span class="gene-phrase">82項目（約3分）のチェックで</span><span class="gene-phrase">今の状態をより詳しく確認します。</span></p>
   <div class="gene-check-invite__actions">
-    <a href="check.html?from=symptoms.html" class="gene-check-btn" onclick="if(typeof gtag==='function'){gtag('event','quick_check_entry_click',{event_category:'gene_quick_check',source_page:location.pathname.split('/').pop()||'index.html'});}">自律神経チェックを行う</a>
+    <a href="check.html?from=symptoms.html" class="gene-check-btn">オリジナル15問チェック</a>
   </div>
 </section>
 
@@ -1016,11 +1013,11 @@ body.symptom-page .dizziness-links{
 
 <section class="symptoms-case-band dizziness-fade" aria-labelledby="symptoms-case-title">
   <h2 id="symptoms-case-title">アトピー・皮膚症状の<span>改善例</span>を見る</h2>
-  <p class="symptoms-case-band__lead">症状ページだけでなく、実際の改善例と経過写真を確認したい方はこちらをご覧ください。写真は経過の一例であり、得られる結果には個人差があります。</p>
+  <p class="symptoms-case-band__lead">改善例ごとに経過写真をご覧いただけます。<br>写真は経過の一例です。<br>変化には個人差があります。</p>
   <div class="symptoms-case-grid" aria-label="アトピー・皮膚症状の改善例一覧">
-    <a href="case1.html" class="symptoms-case-link"><strong>全身にアトピー症状が出ていた方の改善例</strong><span>20代後半男性。顔・首・体正面・足首など、初回から6か月目までの経過。</span><span class="symptoms-case-link__button">改善例を見る</span></a>
-    <a href="case2.html" class="symptoms-case-link"><strong>前腕・体幹・脚まわりにアトピー症状が出ていた方の改善例</strong><span>20代後半男性。前腕・体幹部・脚・足首など、広い範囲の皮膚状態の経過。</span><span class="symptoms-case-link__button">改善例を見る</span></a>
-    <a href="case3.html" class="symptoms-case-link"><strong>腕・足首まわりのアトピー症状の改善例</strong><span>前腕前面・前腕背面・右足首・左足首の変化を確認できます。</span><span class="symptoms-case-link__button">改善例を見る</span></a>
+    <a href="case1.html" class="symptoms-case-link"><strong>全身にアトピー症状が出ていた方の改善例</strong><span>顔・首・体の正面・足首<br>初回・3か月目・6か月目</span><span class="symptoms-case-link__button">改善例を見る</span></a>
+    <a href="case2.html" class="symptoms-case-link"><strong>前腕・体幹・脚まわりにアトピー症状が出ていた方の改善例</strong><span>前腕・体の正面と背面・脚・足首<br>初回・3か月目・6か月目</span><span class="symptoms-case-link__button">改善例を見る</span></a>
+    <a href="case3.html" class="symptoms-case-link"><strong>腕・足首まわりのアトピー症状の改善例</strong><span>前腕の前面と背面・左右の足首<br>初回・3か月目</span><span class="symptoms-case-link__button">改善例を見る</span></a>
   </div>
 </section>
 
@@ -1028,13 +1025,14 @@ body.symptom-page .dizziness-links{
 
 <div class="menu-container">
   <div class="menu-card dizziness-fade">
-    <h2>どのページを見れば良いか迷う方へ</h2>
-    <p>不調が一つに絞れない場合は、最も気になる症状からご確認ください。<br><br>複数の症状が重なっている場合でも、来院時には症状名だけで判断せず、睡眠・呼吸・胃腸・姿勢・生活リズムなどを合わせて確認します。</p>
+    <h2>どのページから読むか迷ったら</h2>
+    <p>不調が一つに絞れないときは、いちばん気になる症状からご覧ください。</p>
+  <p>いくつか症状が重なっているときも、<br class="gene-soft-break">来院時には症状名だけで判断せず、睡眠、呼吸、胃腸の調子、姿勢、生活リズムなどを確認します。</p>
   </div>
 
   <section class="gene-compact-life-card dizziness-fade" aria-labelledby="gene-compact-life-title">
-    <h2 id="gene-compact-life-title">整体は<span>身体を整えるきっかけ</span>です</h2>
-    <p>症状だけを見るのではなく、生活習慣と身体全体の状態を合わせて確認し、整いやすい状態を目指します。</p>
+    <h2 id="gene-compact-life-title"><span>整体は身体を整える</span><span>きっかけです</span></h2>
+    <p>症状に加え、<span>生活習慣と体全体の状態を確認し、</span><br class="gene-soft-break"><span>体が整いやすい</span><span>状態を目指します。</span></p>
 
     <div class="gene-compact-life-flow" aria-label="生活習慣と整体の考え方">
       <div class="gene-compact-life-box">
@@ -1063,17 +1061,18 @@ body.symptom-page .dizziness-links{
     </div>
   </section>
 
-  <div class="menu-card dizziness-fade">
-    <h2 style="text-align:center !important;">ご相談・ご予約はこちら</h2>
-    <p style="text-align:center !important;">現在の状態を整理するところからでも大丈夫です。<br>ご相談・ご予約はLINEから承っています。</p>
-    <p style="text-align:center !important; margin-top:18px;"><a href="https://lin.ee/6bBKc67" class="map-open-btn" target="_blank" rel="noopener">LINEで予約する</a></p>
+  <div class="menu-card dizziness-fade gene-contact-card">
+    <h2>ご相談・ご予約はこちら</h2>
+    <p>今の状態を整理するところからでもご相談いただけます。<br>ご相談・ご予約はLINEから承っています。</p>
+    <a href="https://lin.ee/6bBKc67" class="gene-journey-action gene-journey-action--primary" target="_blank" rel="noopener">LINEで相談・予約する</a>
   </div>
 </div>
 <footer>
   大阪 自律神経専門整体院 gene<br>
   営業時間：11:00〜21:00（不定休）<br>
   ※営業日・営業時間の最新情報は、<a href="https://maps.app.goo.gl/irwV21CuNiJU9jrZ7" target="_blank" rel="noopener noreferrer" style="color:#d9c17e;text-decoration:underline;text-underline-offset:3px;">Googleマップの当院ページ</a>をご確認ください。<br>
-  最終受付：初診 20:00 / 二回目以降 20:30<br>
+  最終のご予約枠：初回20:00／再来20:30<br>
+  当日分のLINE予約受付は18:00まで<br>
   <span class="address"><span class="address-line1">住所：大阪市中央区南船場1-10-12</span><span class="address-line2">ラインビルド南船場703</span></span><br>
   © gene. All Rights Reserved.
 </footer>
@@ -1082,7 +1081,6 @@ body.symptom-page .dizziness-links{
 window.addEventListener("load", () => {
   const breadcrumb = document.querySelector(".breadcrumb, .breadcrumb-fixed");
   const rsvBtn = document.querySelector(".reserve-btn-sub");
-  const bgLogo = document.getElementById("global-logo-bg");
   const hamburgerBtn = document.getElementById("hamburger-btn");
   const pcSideNav = document.querySelector(".gene-pc-side-nav");
   const menuPanel = document.getElementById("hamburger-menu");
@@ -1091,7 +1089,6 @@ window.addEventListener("load", () => {
     if (breadcrumb) breadcrumb.classList.add("show");
     if (hamburgerBtn) hamburgerBtn.classList.add("show");
     if (rsvBtn) rsvBtn.classList.add("show");
-    if (bgLogo) bgLogo.classList.add("fade-in");
     if (pcSideNav) pcSideNav.classList.add("show");
     fadeItems.forEach(el=>{el.classList.add("show");});
   }, 450);
@@ -1115,74 +1112,11 @@ window.addEventListener("load", () => {
 
 
 
-<script>
-(function () {
-  var params = new URLSearchParams(window.location.search);
 
-  if (params.get("internal") === "true") {
-    localStorage.setItem("internalUser", "true");
-  }
-
-  if (params.get("internal") === "false") {
-    localStorage.removeItem("internalUser");
-  }
-
-
-  function isLocalPreview() {
-    var host = window.location.hostname;
-
-    return (
-      window.location.protocol === "file:" ||
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host === "::1" ||
-      /^192\.168\./.test(host) ||
-      /^10\./.test(host) ||
-      /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(host)
-    );
-  }
-
-  if (isLocalPreview()) {
-    return;
-  }
-
-  var isInternal = localStorage.getItem("internalUser") === "true";
-
-  if (isInternal) {
-    return;
-  }
-
-  var page = window.location.pathname.split("/").pop() || "index.html";
-  var storageKey = page.replace(/[^a-z0-9_-]/gi, "_") + "_notify_last_sent";
-  var now = Date.now();
-  var lastSent = Number(localStorage.getItem(storageKey) || 0);
-  var oneHour = 60 * 60 * 1000;
-
-  if (now - lastSent < oneHour) {
-    return;
-  }
-
-  localStorage.setItem(storageKey, String(now));
-
-  fetch(
-    "https://script.google.com/macros/s/AKfycbyzDrbDgk6Hqkl8n-0PToOPC5oisxZscgAZupO_Gqjm3YLYhvQanuuvtp7leo2RmwLk/exec",
-    {
-      method: "POST",
-      body: JSON.stringify({
-        page: page,
-        url: window.location.href,
-        referrer: document.referrer || "直接アクセス / 不明",
-        userAgent: navigator.userAgent,
-        internal: false
-      })
-    }
-  );
-})();
-</script>
 
 <script src="assets/js/line-click-tracking.js"></script>
 
-<script src="assets/js/gene-global-header.js?v=20260722-4"></script>
-  <script src="assets/js/gene-mobile-journey-nav.js?v=20260722-3"></script>
+<script src="assets/js/gene-global-header.js?v=20261215-theme"></script>
+  <script src="assets/js/gene-mobile-journey-nav.js?v=journey-1"></script>
 </body>
 </html>

@@ -179,6 +179,59 @@
   font-family:inherit;
   cursor:pointer;
 }
+.gene-check-nav [data-gene-check-submit] {
+  min-height: 44px;
+  font-weight: 700;
+}
+.gene-check-nav [data-gene-check-submit]:enabled {
+  --gene-control-bg: var(--gene-brand);
+  --gene-control-border: var(--gene-brand);
+  color: var(--gene-primary-ink) !important;
+}
+.gene-check-nav [data-gene-check-submit]:enabled:is(:hover, :focus-visible) {
+  --gene-control-bg: var(--gene-ink);
+  --gene-control-border: var(--gene-ink);
+}
+.gene-check-nav [data-gene-check-submit]:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.gene-check-loading {
+  padding: clamp(20px, 4vw, 48px) 0;
+  text-align: center;
+}
+.gene-check-loading p {
+  max-width: 33em;
+  margin: 0 auto;
+  line-height: 1.8;
+  text-wrap: balance;
+}
+.gene-check-loading__line {
+  max-width: 22rem;
+  height: 3px;
+  margin: 18px auto 24px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--gene-tint);
+}
+.gene-check-loading__line::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gene-primary-bg);
+  transform-origin: left;
+  animation: gene-check-loading var(--gene-check-loading-duration) linear both;
+}
+@keyframes gene-check-loading {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gene-check-loading__line::before { animation: none; }
+}
+[data-gene-check-context][hidden]{display:none !important;}
+
 .gene-check-result{
   display:none;
 }
@@ -211,7 +264,7 @@
 }
 .gene-check-bar-row{
   display:grid;
-  grid-template-columns:112px 1fr 72px;
+  grid-template-columns:minmax(7em, auto) 1fr max-content;
   gap:12px;
   align-items:center;
 }
@@ -267,9 +320,63 @@
 }
 .gene-check-result-actions{
   display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:20px;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  max-width:22rem;
+  margin:20px auto 0;
+}
+.gene-check-result-actions [data-gene-check-line]{
+  box-sizing:border-box;
+  width:100%;
+  min-height:52px;
+  text-align:center;
+}
+.gene-check-action-details{
+  box-sizing:border-box;
+  width:100%;
+  padding-inline:12px;
+  color:var(--gene-ink);
+  font-size:.9rem;
+  line-height:1.65;
+}
+.gene-check-action-details summary{
+  padding-block:10px;
+  cursor:pointer;
+}
+.gene-check-action-details label{
+  display:block;
+  margin-bottom:4px;
+}
+.gene-check-action-details textarea{
+  box-sizing:border-box;
+  width:100%;
+  padding:10px;
+  border:1px solid var(--gene-secondary-border);
+  border-radius:8px;
+  background:var(--gene-sheet);
+  color:var(--gene-ink);
+  font:inherit;
+  resize:vertical;
+}
+.gene-check-action-details [role="status"]{
+  margin:0;
+}
+.gene-check-retry{
+  min-height:44px;
+  padding:8px 12px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--gene-muted);
+  font:inherit;
+  font-size:.88rem;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  cursor:pointer;
+}
+.gene-check-retry:is(:hover, :focus-visible){
+  color:var(--gene-ink);
 }
 @media (max-width:640px){
   .gene-check-invite{width:92%;padding:22px 18px;border-radius:20px;}
@@ -277,10 +384,10 @@
   .gene-check-page-wrap{width:92%;margin-bottom:64px;}
   .gene-check-card{padding:24px 18px;border-radius:20px;}
   .gene-check-lead{text-align:center;font-size:.92rem;line-height:1.9;}
-  .gene-check-bar-row{grid-template-columns:88px 1fr;gap:8px 10px;}
+  .gene-check-bar-row{grid-template-columns:min(6rem, 48%) 1fr;gap:8px 10px;}
   .gene-check-bar-stars{grid-column:2 / 3;}
   .gene-check-result-text{padding:18px;line-height:1.9;}
-  .gene-check-result-actions,.gene-check-invite__actions{display:grid;grid-template-columns:1fr;}
+  .gene-check-invite__actions{display:grid;grid-template-columns:1fr;}
   .gene-check-btn{width:100%;box-sizing:border-box;}
 }
 
@@ -572,4 +679,119 @@
     background:rgba(217,193,126,.08);
     font-size:.84rem;
   }
+}
+
+/* 15問チェックの回答と振り返り */
+.gene-check-card [hidden] { display:none !important; }
+.gene-check-concern {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:20px;
+}
+.gene-check-concern small {
+  display:inline-block;
+  padding:1px 8px;
+  border-radius:6px;
+  background:var(--gene-tint);
+  color:var(--gene-brand);
+}
+.gene-check-concern select {
+  flex:0 1 18rem;
+  min-width:0;
+  min-height:46px;
+  font:inherit;
+  font-size:max(1rem,16px);
+  padding:6px 12px;
+  color:var(--gene-brand);
+  border:1px solid var(--gene-secondary-border);
+  border-radius:12px;
+  background:var(--gene-sheet);
+}
+.gene-check-concern select:focus-visible {
+  outline:3px solid var(--gene-action-focus);
+  outline-offset:3px;
+}
+.gene-check-result > h2:focus:not(:focus-visible) { outline:none; }
+.gene-check-overview {
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  gap:clamp(16px,3vw,36px);
+  padding:clamp(16px,3vw,26px);
+  border:1px solid var(--gene-border);
+  background:var(--gene-tint);
+  border-radius:18px;
+}
+.gene-check-rating {
+  text-align:center;
+  color:var(--gene-brand);
+  line-height:1.6;
+}
+.gene-check-rating > div {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:0 12px;
+}
+.gene-check-rating [data-gene-check-stars] {
+  font:clamp(1.4rem,2.4vw,1.9rem)/1.5 var(--gene-sans);
+  letter-spacing:.05em;
+  white-space:nowrap;
+}
+.gene-check-rating b { white-space:nowrap; }
+.gene-check-overview p, .gene-check-reflection p, .gene-check-meaning p {
+  margin:0;
+  line-height:1.85;
+  text-align:left;
+  word-break:auto-phrase;
+}
+.gene-check-meaning {
+  margin:4px 0 12px;
+  color:var(--gene-muted);
+  font-size:.92rem;
+}
+.gene-check-meaning summary {
+  cursor:pointer;
+  width:fit-content;
+  line-height:2;
+  padding:8px 0;
+  color:var(--gene-brand);
+}
+.gene-check-meaning p + p { margin-top:8px; }
+.gene-check-reflection {
+  margin:12px 0 24px;
+  border-left:3px solid var(--gene-primary-bg);
+  padding-left:clamp(12px,2vw,20px);
+}
+.gene-check-reflection h3 {
+  margin:0 0 .4em;
+  font-size:1.16rem;
+  font-weight:600;
+  line-height:1.6;
+  color:var(--gene-brand);
+  word-break:auto-phrase;
+}
+.gene-check-result .gene-check-bar-stars { font-size:1rem; }
+.gene-check-result .gene-check-ties {
+  margin:-8px 0 14px;
+  font-size:.9rem;
+  color:var(--gene-muted);
+}
+.gene-check-result .gene-check-result-note {
+  color:var(--gene-muted);
+  margin:18px 0;
+}
+.gene-check-result .gene-check-related { padding:14px 16px; }
+@media(max-width:700px) {
+  .gene-check-overview { grid-template-columns:1fr; gap:10px; }
+  .gene-check-concern select { flex-grow:1; }
+}
+@media(max-width:640px) {
+  .gene-check-result .gene-check-bar-row { grid-template-columns:1fr auto; gap:5px; }
+  .gene-check-result .gene-check-bar-track { grid-column:1/-1; grid-row:2; height:6px; }
+  .gene-check-result .gene-check-bar-stars { grid-row:1; }
 }

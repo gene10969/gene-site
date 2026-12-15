@@ -1,27 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>
-if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://www.googletagmanager.com/gtag/js?id=G-8KPJ55NQMT";
-  document.head.appendChild(script);
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  (function(){
-const params=new URLSearchParams(location.search);
-if(params.get('internal')==='true'){localStorage.setItem('internalUser','true');}
-if(params.get('internal')==='false'){localStorage.removeItem('internalUser');}
-const isInternal=localStorage.getItem('internalUser')==='true';
-if(!isInternal){
-gtag('config','G-8KPJ55NQMT');
-}
-})();
-}
-</script>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; connect-src 'self'">
 <meta name="format-detection" content="telephone=no,email=no,address=no">
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -36,16 +18,16 @@ el.setAttribute('spellcheck','false');
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://gene-seitai.com/check.html">
-<title>初めての方へ | 当院オリジナルの自律神経チェック | 大阪 自律神経専門整体院 gene</title>
-<meta name="description" content="大阪 自律神経専門整体院 gene の当院オリジナル自律神経チェック。初めての方に、睡眠・疲労・ストレス・胃腸・めまいなど現在の状態を簡易的に確認していただけます。">
-<meta property="og:title" content="初めての方へ | 当院オリジナルの自律神経チェック | 大阪 自律神経専門整体院 gene">
-<meta property="og:description" content="睡眠・疲労・ストレス・胃腸・めまいなど、現在の状態を簡易的に確認できます。">
+<title>オリジナル15問チェック | 大阪 自律神経専門整体院 gene</title>
+<meta name="description" content="大阪 自律神経専門整体院 geneのオリジナル15問チェック。睡眠・疲れ・ストレス・胃腸など、日々の不調を振り返るための無料チェックです。医療上の診断ではありません。">
+<meta property="og:title" content="オリジナル15問チェック | 大阪 自律神経専門整体院 gene">
+<meta property="og:description" content="大阪 自律神経専門整体院 geneのオリジナル15問チェック。睡眠・疲れ・ストレス・胃腸など、日々の不調を振り返るための無料チェックです。医療上の診断ではありません。">
 <meta property="og:url" content="https://gene-seitai.com/check.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gene-seitai.com/assets/img/gene-profile.webp">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/css/gene-first-view.css">
-<link rel="stylesheet" href="assets/css/gene-quick-check.css">
+<link rel="stylesheet" href="assets/css/gene-quick-check.css?v=12034e3a0bd9">
 <style>
 body.quick-check-page .page-title,
 body.quick-check-page .gene-check-page-wrap,
@@ -128,45 +110,10 @@ body.quick-check-page footer{position:relative;z-index:1;}
 @media (max-width:768px){.breadcrumb-fixed{display:none!important}.reserve-btn-sub,.hamburger-btn{display:none!important}body{padding-bottom:calc(76px + env(safe-area-inset-bottom));}}
 
 
-/* gene CTA wording refinement */
-.gene-cta-two-line{
-  display:inline-flex !important;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-  text-align:center;
-  line-height:1.35;
-}
-
-.gene-cta-two-line__main{
-  display:block;
-  font-weight:700;
-  line-height:1.35;
-  letter-spacing:.05em;
-}
-
-.gene-cta-two-line__sub{
-  display:block;
-  font-size:.78rem;
-  font-weight:500;
-  line-height:1.45;
-  letter-spacing:.03em;
-  opacity:.86;
-}
-
 .reserve-btn-sub{
   line-height:1.38;
   text-align:center;
 }
-
-@media (max-width:640px){
-  .gene-cta-two-line__sub{
-    font-size:.72rem;
-  }
-}
-
-
 
 /* reserve button color match */
 .reserve-btn-sub,
@@ -207,9 +154,12 @@ body.quick-check-page footer{position:relative;z-index:1;}
 <link rel="stylesheet" href="assets/css/gene-text-control.css">
 <link rel="stylesheet" href="assets/css/gene-global-header.css?v=20260722-4">
   <link rel="stylesheet" href="assets/css/gene-mobile-journey-nav.css?v=20260722-2">
+<link rel="stylesheet" href="assets/css/gene-renewal.css?v=20261215-theme">
+<link id="gene-mobile-dark-styles" rel="stylesheet" href="assets/css/gene-mobile-dark.css" media="(max-width: 768px) and (prefers-color-scheme: dark)" blocking="render">
+<script src="assets/js/gene-display-theme.js" blocking="render"></script>
+<link rel="stylesheet" href="assets/css/gene-wide.css?v=20261213-2" media="(min-width: 1440px)">
 </head>
 <body class="subpage quick-check-page">
-<div id="global-logo-bg"><img src="assets/img/logo.svg" alt=""></div>
 <a href="https://lin.ee/6bBKc67" class="reserve-btn-sub" target="_blank" rel="noopener">空き状況<br>を見る</a>
 <button id="hamburger-btn" class="hamburger-btn">≡</button>
 <div id="hamburger-menu" class="hamburger-menu">
@@ -231,37 +181,91 @@ body.quick-check-page footer{position:relative;z-index:1;}
   <a href="voice.html">院内・改善写真</a>
 </nav>
 
-<h1 class="page-title">初めての方へ</h1>
+<h1 class="page-title" data-gene-check-context>オリジナル15問チェック</h1>
 <div class="gene-check-page-wrap" data-gene-check>
-  <p class="gene-check-lead">現在の不調が、<br>睡眠・ストレス・胃腸・呼吸など、<br>どの負担と重なりやすいかを<br>無料・登録なしで簡易的に確認できます。<br><br>来院時には82項目(3分程度)の詳細チェックを行い、<br>現在の状態をより詳しく確認できます。</p>
+  <p class="gene-check-lead" data-gene-check-context>ここ2週間の体調を振り返り、いちばん近い答えを選んでください。<br>無料で、登録は不要です。</p>
   <div class="gene-check-card" data-gene-check-main>
-    <div class="gene-check-progress" data-gene-check-progress><span></span></div>
-    <div data-gene-check-questions></div>
-    <div class="gene-check-nav">
-      <button type="button" data-gene-check-prev>前の項目へ</button>
+    <div data-gene-check-form>
+      <div class="gene-check-concern">
+        <label for="gene-check-concern">いちばん気になる状態はどれですか？ <small>任意</small></label>
+        <select id="gene-check-concern" autocomplete="off">
+          <option value="">選ばずに進む</option>
+        </select>
+      </div>
+      <div class="gene-check-progress" data-gene-check-progress role="progressbar" aria-label="オリジナル15問チェックの回答数" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><span></span></div>
+      <div data-gene-check-questions></div>
+      <div class="gene-check-nav">
+        <button type="button" data-gene-check-prev hidden>前の質問へ</button>
+        <button type="button" data-gene-check-submit hidden disabled>結果を見る</button>
+      </div>
     </div>
+    <section class="gene-check-loading" data-gene-check-loading aria-labelledby="gene-check-loading-title" tabindex="-1" hidden>
+      <p id="gene-check-loading-title">あなたの回答から、今の不調の傾向を確認しています</p>
+      <div class="gene-check-loading__line" aria-hidden="true"></div>
+    </section>
   </div>
   <div class="gene-check-card gene-check-result" data-gene-check-result>
-    <h2>チェック結果</h2>
+    <h2 tabindex="-1">あなたのチェック結果</h2>
+    <section class="gene-check-overview" aria-label="総合の当てはまり度">
+      <div class="gene-check-rating">
+        <strong>総合の当てはまり度</strong>
+        <div><span data-gene-check-stars aria-hidden="true"></span> <b data-gene-check-total></b></div>
+      </div>
+      <p data-gene-check-summary></p>
+    </section>
+    <details class="gene-check-meaning">
+      <summary>星の見方</summary>
+      <p>総合の星は、15問全体でどのくらい当てはまったかを表します。項目別の星は、それぞれの質問への回答から計算しています。気になることの選択は点数に含みません。</p>
+      <p>総合の星が少なくても、一つの悩みが日常生活に響くことがあります。星の数では、症状の重さや緊急性は判断できません。</p>
+    </details>
+    <section class="gene-check-reflection" data-gene-check-reflection hidden>
+      <h3>暮らしを振り返るヒント</h3>
+      <p></p>
+    </section>
     <div class="gene-check-bars" data-gene-check-bars></div>
+    <p class="gene-check-ties" data-gene-check-ties hidden></p>
     <div class="gene-check-result-text" data-gene-check-result-text></div>
+    <p class="gene-check-result-note">このチェックは診断ではありません。急に強い症状が出たときは、LINEの返信を待たずに救急受診を優先してください。</p>
     <div class="gene-check-related" data-gene-check-related aria-label="関連する症状ページ"></div>
     <div class="gene-check-result-actions">
-      <a href="https://lin.ee/6bBKc67" class="gene-check-btn gene-cta-two-line" target="_blank" rel="noopener" data-gene-check-line><span class="gene-cta-two-line__main">まずは相談してみる</span><span class="gene-cta-two-line__sub">LINEでご相談いただけます</span></a>
-      <button type="button" class="gene-check-btn gene-check-btn--ghost" data-gene-check-reset>もう一度チェックする</button>
+      <a href="https://line.me/R/oaMessage/%40489ydobv/" class="gene-check-btn" target="_blank" rel="noopener noreferrer" data-gene-check-line>LINEで相談する</a>
+      <details class="gene-check-action-details">
+        <summary>結果をコピー</summary>
+        <p>共有する内容を確認してから、LINEなどに貼り付けられます。</p>
+        <label for="gene-check-share-text">コピーする結果</label>
+        <textarea id="gene-check-share-text" rows="7" readonly></textarea>
+        <button type="button" class="gene-check-retry" data-gene-check-copy="gene-check-share-text">表示した結果をコピー</button>
+        <p role="status"></p>
+      </details>
+      <details class="gene-check-action-details">
+        <summary>LINEが開かない・文面が入らない場合</summary>
+        <p>友だち追加後にトークを開き、<br class="gene-soft-break">必要に応じて相談文を貼り付けてください。</p>
+        <p>PCでLINEが開かない場合は、<br class="gene-soft-break">友だち追加画面のQRコードをスマホで読み取れます。</p>
+        <ul>
+          <li><a href="https://lin.ee/6bBKc67" target="_blank" rel="noopener noreferrer">geneを友だち追加</a></li>
+          <li><a href="https://line.me/R/oaMessage/%40489ydobv/" target="_blank" rel="noopener noreferrer">geneのトークを開く</a></li>
+        </ul>
+        <label for="gene-check-consultation">相談文</label>
+        <textarea id="gene-check-consultation" rows="3" readonly>15問チェックを受けました。結果について相談したいです。</textarea>
+        <button type="button" class="gene-check-retry" data-gene-check-copy="gene-check-consultation">相談文をコピー</button>
+        <p role="status"></p>
+      </details>
+      <button type="button" class="gene-check-retry" data-gene-check-reset>もう一度チェックする</button>
     </div>
   </div>
+  <p class="gene-check-lead" data-gene-check-context>来院時には、82項目（約3分）のチェックで今の状態をより詳しく確認します。</p>
 </div>
 <footer>
   大阪 自律神経専門整体院 gene<br>
   営業時間：11:00〜21:00（不定休）<br>
   ※営業日・営業時間の最新情報は、<a href="https://maps.app.goo.gl/irwV21CuNiJU9jrZ7" target="_blank" rel="noopener noreferrer" style="color:#d9c17e;text-decoration:underline;text-underline-offset:3px;">Googleマップの当院ページ</a>をご確認ください。<br>
-  最終受付：初診 20:00 / 二回目以降 20:30<br>
+  最終のご予約枠：初回20:00／再来20:30<br>
+  当日分のLINE予約受付は18:00まで<br>
   <span class="address"><span class="address-line1">住所：大阪市中央区南船場1-10-12</span><span class="address-line2">ラインビルド南船場703</span></span><br>
   © gene. All Rights Reserved.
 </footer>
   
-<script src="assets/js/gene-quick-check.js"></script>
+<script src="assets/js/gene-quick-check.js?v=20261213-1"></script>
 
 <script>
 (function(){
@@ -302,80 +306,7 @@ window.addEventListener("load", function(){
 
 
 
-<script>
-(function () {
-  var currentPath = window.location.pathname.replace(/\/+$/, "");
-  var isCheckPage = currentPath === "/check.html" || currentPath.endsWith("/check.html");
-
-  if (!isCheckPage) {
-    return;
-  }
-
-  var params = new URLSearchParams(window.location.search);
-
-  if (params.get("internal") === "true") {
-    localStorage.setItem("internalUser", "true");
-  }
-
-  if (params.get("internal") === "false") {
-    localStorage.removeItem("internalUser");
-  }
-
-
-  function isLocalPreview() {
-    var host = window.location.hostname;
-
-    return (
-      window.location.protocol === "file:" ||
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host === "::1" ||
-      /^192\.168\./.test(host) ||
-      /^10\./.test(host) ||
-      /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(host)
-    );
-  }
-
-  if (isLocalPreview()) {
-    return;
-  }
-
-  var isInternal = localStorage.getItem("internalUser") === "true";
-
-  if (isInternal) {
-    return;
-  }
-
-  var storageKey = "check_page_notify_last_sent";
-  var now = Date.now();
-  var lastSent = Number(localStorage.getItem(storageKey) || 0);
-  var oneHour = 60 * 60 * 1000;
-
-  if (now - lastSent < oneHour) {
-    return;
-  }
-
-  localStorage.setItem(storageKey, String(now));
-
-  fetch(
-    "https://script.google.com/macros/s/AKfycbyzDrbDgk6Hqkl8n-0PToOPC5oisxZscgAZupO_Gqjm3YLYhvQanuuvtp7leo2RmwLk/exec",
-    {
-      method: "POST",
-      body: JSON.stringify({
-        page: "check.html",
-        url: window.location.href,
-        referrer: document.referrer || "直接アクセス / 不明",
-        userAgent: navigator.userAgent,
-        internal: false
-      })
-    }
-  );
-})();
-</script>
-
-<script src="assets/js/line-click-tracking.js"></script>
-
-<script src="assets/js/gene-global-header.js?v=20260722-4"></script>
-  <script src="assets/js/gene-mobile-journey-nav.js?v=20260722-3"></script>
+<script src="assets/js/gene-global-header.js?v=20261215-theme"></script>
+  <script src="assets/js/gene-mobile-journey-nav.js?v=journey-1"></script>
 </body>
 </html>

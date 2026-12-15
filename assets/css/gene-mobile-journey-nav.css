@@ -33,8 +33,14 @@
     scroll-padding-top:16px;
   }
 
-  body{
-    padding-bottom:calc(78px + env(safe-area-inset-bottom));
+  html.gene-journey-nav-ready{
+    --gene-journey-nav-height:calc(68px + env(safe-area-inset-bottom));
+    --gene-journey-content-end:calc(var(--gene-journey-nav-height) + 10px);
+    scroll-padding-block-end:var(--gene-journey-content-end);
+  }
+
+  html.gene-journey-nav-ready body{
+    padding-block-end:var(--gene-journey-content-end);
   }
 
   /* 旧固定UIはスマホでも非表示 */
@@ -96,11 +102,12 @@
   }
 
   .gene-journey-mobile-nav small{
-    overflow:hidden;
     max-width:100%;
-    text-overflow:ellipsis;
-    white-space:nowrap;
+    overflow-wrap:anywhere;
+    text-align:center;
+    text-wrap:balance;
     font-size:.68rem;
+    line-height:1.2;
     letter-spacing:.025em;
   }
 
@@ -133,10 +140,10 @@
     position:fixed;
     left:0;
     right:0;
-    bottom:calc(68px + env(safe-area-inset-bottom));
+    bottom:var(--gene-journey-nav-height);
     z-index:1850;
     display:block !important;
-    max-height:min(73vh,680px);
+    max-height:min(73vh,680px,calc(100dvh - var(--gene-journey-nav-height)));
     overflow:auto;
     padding:20px 16px 18px;
     border-top:1px solid var(--gene-line,rgba(217,193,126,.34));
@@ -289,7 +296,7 @@
   }
 
   #to-top-btn{
-    bottom:calc(83px + env(safe-area-inset-bottom)) !important;
+    bottom:calc(var(--gene-journey-nav-height, 68px + env(safe-area-inset-bottom)) + 15px) !important;
   }
 }
 

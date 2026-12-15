@@ -1,0 +1,56 @@
+/* Chronological notes and representative photos on the three case pages. */
+.case-progress {
+  display: grid;
+  gap: var(--gene-card-grid-gap);
+  margin-block: 24px;
+}
+
+.case-progress-stage {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+  padding: clamp(14px, 2.4vw, 26px);
+  border: 1px solid var(--gene-border);
+  border-radius: 12px;
+  background: var(--gene-sheet);
+}
+
+.case-analysis .case-progress-stage h3 {
+  margin: 0 0 10px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.case-analysis .case-progress-copy > :last-child {
+  margin-block-end: 0;
+}
+
+.case-progress-photo {
+  min-width: 0;
+  width: 100%;
+  max-width: 280px;
+  margin: 0;
+  justify-self: center;
+  text-align: center;
+}
+
+.case-progress-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.case-progress-photo figcaption {
+  margin-top: 8px;
+  font-size: .86rem;
+}
+
+@media (min-width: 769px) {
+  .case-progress-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(34%, 280px));
+    gap: clamp(16px, 2.4vw, 32px);
+    align-items: center;
+  }
+}

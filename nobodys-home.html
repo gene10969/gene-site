@@ -542,15 +542,16 @@ if (
 <link rel="stylesheet" href="assets/css/gene-text-control.css">
 <link rel="stylesheet" href="assets/css/gene-global-header.css?v=20260722-4">
   <link rel="stylesheet" href="assets/css/gene-mobile-journey-nav.css?v=20260722-2">
+<link rel="stylesheet" href="assets/css/gene-renewal.css?v=20261215-theme">
+<link id="gene-mobile-dark-styles" rel="stylesheet" href="assets/css/gene-mobile-dark.css" media="(max-width: 768px) and (prefers-color-scheme: dark)" blocking="render">
+<script src="assets/js/gene-display-theme.js" blocking="render"></script>
+<link rel="stylesheet" href="assets/css/gene-wide.css?v=20261213-2" media="(min-width: 1440px)">
 </head>
 
 <body>
 
 <div class="particles"></div>
 
-<div id="global-logo-bg" class="fade-start">
-  <img src="assets/img/logo.svg" alt="大阪 自律神経専門整体院 gene ロゴ">
-</div>
 <button id="hamburger-btn" class="hamburger-btn">≡</button>
 
 <div id="hamburger-menu" class="hamburger-menu">
@@ -592,10 +593,7 @@ if (
       <h1 class="secret-room-title-image">
   <img src="assets/img/nobodys-home-title.webp" alt="Nobody's Home">
 </h1>
-<p>
-普段は整体のことばかり書いていますが、
-このページでは少しだけ私自身のことを書いてみようと思います。
-</p>
+<p>普段は整体の話が多いので、ここでは私自身のことを少し書いてみます。</p>
 
 <p>
 このページは検索にも出ませんし、
@@ -607,10 +605,7 @@ if (
 もしくはクリックした時にだけ辿りつけます。
 </p>
 
-<p>
-偶然見つけてしまったあなたも、
-良ければ最後までお付き合いください。
-</p>
+<p>たまたま見つけた方も、よければ最後までお付き合いください。</p>
     </div>
   </div>
 </section>
@@ -700,7 +695,7 @@ geneを開業して今に至ります。
 挑戦し続ける姿勢や楽曲に込められたメッセージに何度も励まされてきました。
 </p>
 
-    <p class="secret-note">この下は私のライブ参戦歴です。興味のある方だけどうぞ。</p>
+    <p class="secret-note">この下は私のライブ参戦歴です。<br>興味のある方だけどうぞ。</p>
 
     <details class="secret-details" id="oor-live-history">
       <summary>ONE OK ROCK ライブ参戦歴を見る</summary>
@@ -752,11 +747,9 @@ Pay money To my Pain、coldrain、UVERworld、MY FIRST STORYなどもよく聴�
     <h2>私が好きな作品</h2>
     <div class="secret-divider"></div>
 
-    <p>映画やドラマ、アニメ、マンガも好きなので、休みの日にまとめて観ることもあります。
-
-この下は代表的な好きな作品です。
-
-興味のある方だけどうぞ。</p>
+    <p>映画やドラマ、アニメ、マンガも好きなので、<br class="gene-soft-break">休みの日にまとめて観ることもあります。</p>
+  <p>この下は代表的な好きな作品です。</p>
+  <p>興味のある方だけどうぞ。</p>
 
     <details class="secret-details" id="favorite-works">
       <summary>代表的な好きな作品を見る</summary>
@@ -842,7 +835,7 @@ ONE OK ROCKの話でも整体の話でも気軽に声をかけてくださいね
 ご予約・ご来院の際に<br class="sp-only-br">
 「Nobody's Homeを見ました」<br class="sp-only-br">
 とお伝えいただけた方には、
-感謝の気持ちとして料金を500円割引させていただきます。
+<span class="gene-sentence">感謝の気持ちとして料金を500円割引<span class="gene-keep">させていただきます。</span></span>
 </p>
 
 <p>（初回の方限定となります）</p>
@@ -859,7 +852,8 @@ ONE OK ROCKの話でも整体の話でも気軽に声をかけてくださいね
   大阪 自律神経専門整体院 gene<br>
   営業時間：11:00〜21:00（不定休）<br>
   ※営業日・営業時間の最新情報は、<a href="https://maps.app.goo.gl/irwV21CuNiJU9jrZ7" target="_blank" rel="noopener noreferrer" style="color:#d9c17e;text-decoration:underline;text-underline-offset:3px;">Googleマップの当院ページ</a>をご確認ください。<br>
-  最終受付：初診 20:00 / 二回目以降 20:30<br>
+  最終のご予約枠：初回20:00／再来20:30<br>
+  当日分のLINE予約受付は18:00まで<br>
 
   <span class="address">
     <span class="address-line1">住所：大阪市中央区南船場1-10-12</span>
@@ -873,7 +867,6 @@ ONE OK ROCKの話でも整体の話でも気軽に声をかけてくださいね
 window.addEventListener("load", function(){
   const hero = document.getElementById("hero-logo");
   const rsvBtn = document.querySelector(".reserve-btn-sub");
-  const bgLogo = document.getElementById("global-logo-bg");
   const hamburgerBtn = document.getElementById("hamburger-btn");
   const menuPanel = document.getElementById("hamburger-menu");
   const pcSideNav = document.querySelector(".gene-pc-side-nav");
@@ -883,7 +876,6 @@ window.addEventListener("load", function(){
   setTimeout(function(){
     if (hamburgerBtn) hamburgerBtn.classList.add("show");
     if (rsvBtn) rsvBtn.classList.add("show");
-    if (bgLogo) bgLogo.classList.add("fade-in");
     if (pcSideNav) pcSideNav.classList.add("show");
   }, 350);
 
@@ -988,82 +980,13 @@ window.addEventListener("load", function(){
 })();
 </script>
 
-<script>
-(function () {
-  var currentPath = window.location.pathname.replace(/\/+$/, "");
-  var isNobodyHomePage = currentPath === "/nobodys-home.html" || currentPath.endsWith("/nobodys-home.html");
 
-  if (!isNobodyHomePage) {
-    return;
-  }
-
-  var params = new URLSearchParams(window.location.search);
-
-  if (params.get("internal") === "true") {
-    localStorage.setItem("internalUser", "true");
-  }
-
-  if (params.get("internal") === "false") {
-    localStorage.removeItem("internalUser");
-  }
-
-
-  function isLocalPreview() {
-    var host = window.location.hostname;
-
-    return (
-      window.location.protocol === "file:" ||
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host === "::1" ||
-      /^192\.168\./.test(host) ||
-      /^10\./.test(host) ||
-      /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(host)
-    );
-  }
-
-  if (isLocalPreview()) {
-    return;
-  }
-
-  var isInternal = localStorage.getItem("internalUser") === "true";
-
-  if (isInternal) {
-    return;
-  }
-
-  var storageKey = "nobodys_home_notify_last_sent";
-  var now = Date.now();
-  var lastSent = Number(localStorage.getItem(storageKey) || 0);
-  var oneHour = 60 * 60 * 1000;
-
-  if (now - lastSent < oneHour) {
-    return;
-  }
-
-  localStorage.setItem(storageKey, String(now));
-
-  fetch(
-    "https://script.google.com/macros/s/AKfycbyzDrbDgk6Hqkl8n-0PToOPC5oisxZscgAZupO_Gqjm3YLYhvQanuuvtp7leo2RmwLk/exec",
-    {
-      method: "POST",
-      body: JSON.stringify({
-        page: "nobodys-home.html",
-        url: window.location.href,
-        referrer: document.referrer || "直接アクセス / 不明",
-        userAgent: navigator.userAgent,
-        internal: false
-      })
-    }
-  );
-})();
-</script>
   
 
 <script src="assets/js/line-click-tracking.js"></script>
 
-<script src="assets/js/gene-global-header.js?v=20260722-4"></script>
-  <script src="assets/js/gene-mobile-journey-nav.js?v=20260722-3"></script>
+<script src="assets/js/gene-global-header.js?v=20261215-theme"></script>
+  <script src="assets/js/gene-mobile-journey-nav.js?v=journey-1"></script>
 </body>
 </html>
 

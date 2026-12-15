@@ -1,0 +1,109 @@
+/* Loaded at 1440px and above. Set type and measure independently of the card width. */
+html body,
+html body.symptom-page {
+  --gene-content-width: 1140px;
+  --gene-card-padding: clamp(32px, 2vw, 40px);
+  --gene-reading-size: clamp(1.125rem, 1.05vw, 1.25rem);
+}
+
+html body.symptom-page :is(.dizziness-lead, .dizziness-intro-card p, .gene-symptom-visit p,
+  .menu-card p, .gene-symptom-points li, .gene-medical-safety-note p,
+  .symptoms-card__text, .symptoms-case-band__lead, .symptoms-note-card),
+html body :is(#hero-logo.gene-home-hero .sub-catch, .gene-quick-info p,
+  .menu-copy p, .gene-check-invite > p:not(.gene-check-invite__eyebrow),
+  #index-cards .card-content p:not(.gene-first-visit-price), #index-cards .info-card > p:not(.gene-check-invite__eyebrow),
+  #index-cards .top-lead, #index-cards .menu-split-content p, #index-cards .menu-price-sub,
+  #index-cards .menu-support-note p, .gene-lifestyle-lead, .gene-content-accordion__body p,
+  .access-station-lead, .access-guide-lead, .access-hours-note, .access-hours-item dd, .access-line-booking p,
+  .voice-intro-head p, .voice-cta-text, .case-detail-head > p, .case-intro-text p, .case-analysis p, .case-summary-list dd,
+  .case-consult-card p, .case-cta p, .case-part-note, .case-note,
+  .secret-hero-copy p, .secret-page .secret-card p,
+  .gene-check-page-wrap .gene-check-lead, .gene-check-result-text p, .gene-check-options button) {
+  font-size: var(--gene-reading-size) !important;
+  line-height: 1.85 !important;
+}
+html body.symptom-page :is(.dizziness-intro-card, .menu-card:not(:last-child),
+  .gene-content-accordion__body, .gene-medical-safety-note) > p,
+html body :is(.gene-content-accordion__body, .case-intro-text, .gene-check-result-text) > p,
+html body #index-cards :is(.menu-split-content, .card-content) > p:not(.gene-first-visit-price) {
+  max-width: min(100%, 52em) !important;
+  text-wrap: pretty !important;
+}
+html body .gene-wide-clause {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+html body .gene-content-accordion summary h2 { font-size: 1.4rem !important; }
+html body .gene-content-accordion > summary { padding-left: var(--gene-card-padding); }
+html body .gene-content-accordion__body { padding-inline: var(--gene-card-padding); }
+
+/* First-visit details on wide screens. */
+html body .gene-symptom-visit {
+  padding: var(--gene-card-padding);
+}
+html body .gene-symptom-visit > :is(h2, p) {
+  margin-inline: 0 !important;
+}
+html body .gene-symptom-visit > h2 {
+  font-size: 1.8rem !important;
+  font-weight: 500;
+}
+html body .gene-symptom-visit__actions {
+  gap: 12px;
+}
+
+html body .gene-symptom-visit__actions > a {
+  font-size: 1rem;
+  min-height: 56px;
+  box-sizing: border-box;
+}
+
+html body.symptom-page .gene-symptom-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 2rem;
+}
+html body.symptom-page .gene-symptom-points li + li { margin-top: 0; }
+html body.symptoms-page .symptoms-card__name { font-size: 1.3rem; }
+
+/* Keep the question and choices close together within the wider panel. */
+html body .gene-check-card { padding: var(--gene-card-padding); }
+html body .gene-check-card > [data-gene-check-form] {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+html body .gene-check-result-text p { margin-inline: auto; }
+
+
+/* Match short labels to the narrower columns inside the cards. */
+html body #index-cards .top-copy > h2 {
+  font-size: 1.875rem !important;
+  line-height: 1.6;
+}
+html body :is(.gene-home-room-caption, .gene-home-contact-note, .gene-home-booking-note,
+  .gene-home-check, .access-guide-item figcaption, .access-station-text small) {
+  font-size: 1rem !important;
+}
+html body #gene-first-visit-flow .gene-first-visit-intro :is(h3, p) {
+  text-align: left !important;
+}
+html body #index-cards #gene-first-visit-flow .gene-cvr-flow-card p {
+  font-size: 1.125rem !important;
+  text-wrap: balance !important;
+}
+html body #index-cards #gene-first-visit-flow .gene-cvr-flow-card strong {
+  font-size: 1.15rem !important;
+}
+html body #gene-menu-price .menu-price-title {
+  font: 500 1.8rem/1.6 var(--gene-serif);
+}
+html body #gene-menu-price .menu-price-main {
+  font-size: 1.5rem !important;
+}
+html body #gene-menu-price .menu-price-main + .menu-price-sub {
+  margin-top: 8px;
+}
+html body #index-cards :is(.menu-symptom-text, .symptom-list > a) {
+  font-size: 1.125rem !important;
+}

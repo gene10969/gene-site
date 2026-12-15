@@ -1,0 +1,42 @@
+@media (max-width: 768px) {
+  :root {
+    color-scheme: dark;
+    --gene-paper: #252823;
+    --gene-sheet: #30342d;
+    --gene-tint: #393e35;
+    --gene-ink: #f3efe5;
+    --gene-muted: #cbcfc3;
+    --gene-brand: #b8d8c4;
+    --gene-card-edge: #72766b;
+    --gene-border: var(--gene-card-edge);
+    --gene-secondary-border: var(--gene-card-edge);
+    --gene-secondary-hover: var(--gene-tint);
+    --gene-action-focus: var(--gene-brand);
+    --gene-supplement-accent: var(--gene-brand);
+  }
+
+  html body :is(p, li, dd, footer, .gene-quick-info)
+    a:not([class], [href^="https://lin.ee/"], [href^="https://line.me/"]) {
+    color: var(--gene-brand) !important;
+  }
+
+  html body #index-cards .top-access-card
+    :is(.gene-cvr-station-card .gene-cvr-station-text strong, .top-access-item dt, .gene-cvr-station-icon) {
+    color: var(--gene-brand) !important;
+  }
+
+  html body #index-cards .top-access-card .gene-cvr-station-icon {
+    background: var(--gene-tint) !important;
+    border-color: var(--gene-border) !important;
+  }
+
+  html body :is(#index-cards .gene-index-accordion, .gene-content-accordion) > summary::before,
+  html body :is(#index-cards .gene-index-accordion, .gene-content-accordion) > summary::after,
+  .gene-check-loading__line::before {
+    background: var(--gene-brand);
+  }
+
+  html body .gene-check-nav [data-gene-check-submit]:enabled {
+    color: var(--gene-paper) !important;
+  }
+}

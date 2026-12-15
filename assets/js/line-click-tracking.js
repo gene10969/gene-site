@@ -1,4 +1,6 @@
 (function(){
+  // The check page has its own two-event measurement and never sends link URLs.
+  if (document.querySelector("[data-gene-check]")) return;
   if (window.__geneLineClickTrackingReady) return;
   window.__geneLineClickTrackingReady = true;
 
@@ -81,10 +83,6 @@
       return "atopic_page_line_link";
     }
 
-    if(page === "check"){
-      return "quick_check_line_link";
-    }
-
     return "unknown_line_link";
   }
 
@@ -135,7 +133,7 @@
     if(!target || !target.closest) return;
 
     var link = target.closest("a[href]");
-    if(!link) return;
+    if(!link || link.closest("[data-gene-check-result]")) return;
 
     sendLineClickEvent(link);
   }, true);

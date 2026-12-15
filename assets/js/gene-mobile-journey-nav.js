@@ -4,8 +4,7 @@
   if(document.querySelector(".gene-journey-mobile-nav")) return;
 
   const LINE_URL="https://lin.ee/6bBKc67";
-  const HOME_URL=location.hostname.endsWith("github.io") ? "index.html" : "/";
-  const INDEX_HASH=function(hash){ return HOME_URL + hash; };
+  const HOME_URL=location.protocol==="file:" || location.hostname.endsWith("github.io") ? "index.html" : "/";
   const sourcePage=location.pathname.split("/").pop() || "index.html";
 
   const symptomGroups=[
@@ -55,14 +54,26 @@
   nav.setAttribute("aria-label","スマホ下部固定メニュー");
   nav.innerHTML=
     '<a href="'+HOME_URL+'"><span aria-hidden="true">⌂</span><small>ホーム</small></a>'+
-    '<button type="button" data-drawer-view="symptoms" aria-controls="gene-journey-drawer" aria-expanded="false"><span aria-hidden="true">＋</span><small>お悩み</small></button>'+
-    '<a href="menu.html"><span aria-hidden="true">◇</span><small>施術料金</small></a>'+
-    '<button type="button" data-drawer-view="other" aria-controls="gene-journey-drawer" aria-expanded="false"><span aria-hidden="true">•••</span><small>その他</small></button>'+
-    '<a href="'+LINE_URL+'" class="gene-mobile-line" target="_blank" rel="noopener"><span aria-hidden="true">↗</span><small>LINE</small></a>';
+    '<button type="button" aria-controls="gene-journey-drawer" aria-expanded="false"><span aria-hidden="true">＋</span><small>症状</small></button>'+
+    '<a href="menu.html"><span aria-hidden="true">◇</span><small>料金</small></a>'+
+    '<a href="access.html"><span aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><small>アクセス</small></a>'+
+    '<a href="'+LINE_URL+'" class="gene-mobile-line" target="_blank" rel="noopener"><span aria-hidden="true">↗</span><small>LINE<wbr>相談</small></a>';
 
   document.body.appendChild(backdrop);
   document.body.appendChild(drawer);
   document.body.appendChild(nav);
+
+  const root=document.documentElement;
+  root.classList.add("gene-journey-nav-ready");
+  function updateNavHeight(){
+    if(nav.offsetHeight){
+      root.style.setProperty("--gene-journey-nav-height", nav.offsetHeight+"px");
+    }
+  }
+  updateNavHeight();
+  if("ResizeObserver" in window){
+    new ResizeObserver(updateNavHeight).observe(nav,{box:"border-box"});
+  }
 
   const symptomLinks=symptomGroups.map(function(group){
     const links=group.links.map(function(item){
@@ -71,83 +82,69 @@
     return '<section class="gene-drawer-symptom-group"><h3>'+group.title+'</h3><div class="gene-drawer-symptom-links">'+links+'</div></section>';
   }).join("");
 
-  const views={
-    symptoms:
-      '<div class="gene-drawer-heading"><div><h2>症状から探す</h2></div><button type="button" class="gene-drawer-close" aria-label="閉じる">×</button></div>'+
-      '<div class="gene-drawer-symptom-list">'+symptomLinks+'</div>'+
-      '<a href="symptoms.html" class="gene-drawer-all-link">症状別ページをすべて見る</a>',
-    other:
-      '<div class="gene-drawer-heading"><div><h2>その他のご案内</h2></div><button type="button" class="gene-drawer-close" aria-label="閉じる">×</button></div>'+
-      '<div class="gene-drawer-other-list">'+
-      '<a href="'+INDEX_HASH('#gene-first-time')+'">初めての方へ<span>›</span></a>'+
-      '<a href="check.html?from='+encodeURIComponent(sourcePage)+'">15問の簡易チェック<span>›</span></a>'+
-      '<a href="voice.html">院内・改善写真<span>›</span></a>'+
-      '<a href="faq.html">よくある質問<span>›</span></a>'+
-      '<a href="access.html">アクセス・営業時間<span>›</span></a></div>'
-  };
+  const trigger=nav.querySelector('button[aria-controls="gene-journey-drawer"]');
+  const view="symptoms";
+  drawer.setAttribute("aria-labelledby","gene-drawer-title");
+  drawer.innerHTML=
+    '<div class="gene-drawer-heading"><div><h2 id="gene-drawer-title">症状から探す</h2></div><button type="button" class="gene-drawer-close" aria-label="閉じる">×</button></div>'+
+    '<div class="gene-drawer-symptom-list">'+symptomLinks+'</div>'+
+    '<a href="symptoms.html" class="gene-drawer-all-link">症状別ページをすべて見る</a>';
 
-  let lastTrigger=null;
+  let closeTimer;
+  const close=drawer.querySelector(".gene-drawer-close");
 
   function closeDrawer(restoreFocus){
     drawer.classList.remove("is-open");
     backdrop.classList.remove("is-open");
     document.body.classList.remove("gene-drawer-open");
-    nav.querySelectorAll('button[aria-expanded]').forEach(function(button){
-      button.setAttribute("aria-expanded","false");
-    });
-    window.setTimeout(function(){
+    trigger.setAttribute("aria-expanded","false");
+    clearTimeout(closeTimer);
+    closeTimer=window.setTimeout(function(){
       drawer.hidden=true;
       backdrop.hidden=true;
     },240);
-    if(restoreFocus!==false && lastTrigger) lastTrigger.focus({preventScroll:true});
+    if(restoreFocus!==false) trigger.focus({preventScroll:true});
   }
 
-  function openDrawer(view,trigger){
-    lastTrigger=trigger;
-    drawer.innerHTML=views[view];
+  function openDrawer(){
+    clearTimeout(closeTimer);
     drawer.hidden=false;
     backdrop.hidden=false;
     window.requestAnimationFrame(function(){
+      if(trigger.getAttribute("aria-expanded")!=="true") return;
       drawer.classList.add("is-open");
       backdrop.classList.add("is-open");
     });
     document.body.classList.add("gene-drawer-open");
-    nav.querySelectorAll('button[aria-expanded]').forEach(function(button){
-      button.setAttribute("aria-expanded",button===trigger ? "true" : "false");
-    });
-    const close=drawer.querySelector(".gene-drawer-close");
-    if(close) close.addEventListener("click",closeDrawer);
-    drawer.querySelectorAll("a").forEach(function(link){
-      link.addEventListener("click",function(event){
-        const href=link.getAttribute("href");
-        track("mobile_drawer_link_click",{
-          drawer_view:view,
-          link_text:String(link.textContent||"").replace(/\s+/g," ").trim(),
-          link_url:link.getAttribute("href")
-        });
-        if(!href || link.target==="_blank") {
-          closeDrawer(false);
-          return;
-        }
-        event.preventDefault();
-        const destination=link.href;
-        closeDrawer(false);
-        window.setTimeout(function(){window.location.assign(destination);},30);
-      });
-    });
+    trigger.setAttribute("aria-expanded","true");
+    drawer.scrollTop=0;
     track("mobile_drawer_open",{drawer_view:view});
-    if(close) close.focus({preventScroll:true});
+    close.focus({preventScroll:true});
   }
 
-  nav.querySelectorAll("button[data-drawer-view]").forEach(function(button){
-    button.addEventListener("click",function(){
-      const view=button.dataset.drawerView;
-      if(!drawer.hidden && button.getAttribute("aria-expanded")==="true") closeDrawer();
-      else openDrawer(view,button);
+  trigger.addEventListener("click",function(){
+    if(trigger.getAttribute("aria-expanded")==="true") closeDrawer();
+    else openDrawer();
+  });
+  close.addEventListener("click",closeDrawer);
+  drawer.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click",function(){
+      track("mobile_drawer_link_click",{
+        drawer_view:view,
+        link_text:link.textContent.trim(),
+        link_url:link.getAttribute("href")
+      });
+      closeDrawer(false);
     });
   });
 
   nav.querySelectorAll("a").forEach(function(link){
+    const destination=new URL(link.href);
+    if(destination.origin===location.origin &&
+       (destination.pathname===location.pathname ||
+        sourcePage==="index.html" && link.getAttribute("href")===HOME_URL)){
+      link.setAttribute("aria-current","page");
+    }
     link.addEventListener("click",function(){
       track("journey_mobile_nav_click",{
         link_text:String(link.textContent||"").replace(/\s+/g," ").trim(),

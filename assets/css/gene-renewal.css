@@ -1,0 +1,2095 @@
+/* Shared typography and colours for the clinic site. */
+:root {
+  color-scheme: light;
+  --gene-paper: #f3efe5;
+  --gene-sheet: #fffefa;
+  --gene-tint: #f0e8da;
+  --gene-ink: #222c26;
+  --gene-muted: #4e5b50;
+  --gene-brand: #235b54;
+  --gene-border: #d9d1c2;
+  --gene-card-edge: #80897e;
+  --gene-primary-bg: #416757;
+  --gene-primary-hover: #355648;
+  --gene-primary-ink: #fff;
+  --gene-secondary-bg: var(--gene-sheet);
+  --gene-secondary-hover: var(--gene-paper);
+  --gene-secondary-border: #8a8377;
+  --gene-secondary-ink: var(--gene-ink);
+  --gene-action-focus: var(--gene-primary-bg);
+  --gene-supplement-accent: #9B513D;
+  --gene-gutter: clamp(20px, 4.5vw, 58px);
+  --gene-content-width: 1040px;
+  --gene-card-padding: clamp(18px, 3.5vw, 36px);
+  --gene-card-stack-gap: clamp(22px, 2.6vw, 36px);
+  --gene-card-grid-gap: clamp(12px, 1.4vw, 16px);
+  --gene-heading-spacing: clamp(.035em, .12vw, .05em);
+  --gene-serif: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  --gene-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
+}
+
+html, body {
+  background: var(--gene-paper) !important;
+  color: var(--gene-ink);
+  font-family: var(--gene-sans);
+  line-height: 1.85;
+}
+
+body :is(h1, h2, h3, h4) {
+  font-family: var(--gene-serif);
+  letter-spacing: var(--gene-heading-spacing);
+  color: var(--gene-ink);
+}
+body :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--gene-action-focus);
+  outline-offset: 3px;
+}
+
+#opening-ring, #global-logo-bg, .particles { display: none !important; }
+
+.gene-global-header {
+  opacity: 1;
+  transform: none;
+  background: var(--gene-paper);
+  border-color: var(--gene-border);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.gene-global-header__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--gene-ink);
+  text-decoration: none;
+}
+.gene-global-header__wordmark {
+  font: 400 clamp(32px, 4vw, 49px)/.95 Georgia, "Times New Roman", "Liberation Serif", serif;
+  letter-spacing: .025em;
+}
+.gene-global-header .gene-global-header__clinic-name {
+  color: var(--gene-ink);
+  font: 500 .7rem/1.3 var(--gene-serif);
+  letter-spacing: .045em;
+}
+.gene-global-header__toggle { display: none; }
+.gene-global-header .gene-global-header__nav a {
+  color: var(--gene-secondary-ink);
+  font-family: var(--gene-sans);
+  letter-spacing: 0;
+}
+.gene-global-header .gene-global-header__nav a::after { background: var(--gene-secondary-ink); }
+.gene-global-header .gene-global-header__nav .gene-global-header__line {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+html body .gene-journey-mobile-nav {
+  background: var(--gene-sheet) !important;
+  border-color: var(--gene-border) !important;
+  box-shadow: 0 -6px 18px #222c2610 !important;
+}
+html body .gene-journey-mobile-nav :is(a, button) {
+  color: var(--gene-secondary-ink) !important;
+  border-radius: 8px;
+}
+html body .gene-journey-mobile-nav .gene-mobile-line {
+  box-shadow: none !important;
+}
+html body .gene-journey-mobile-nav :is(a, button) > small { color: inherit !important; }
+html body .gene-journey-mobile-nav :is(button[aria-expanded="true"], a[aria-current="page"]) {
+  background: var(--gene-secondary-hover) !important;
+}
+html body .gene-journey-mobile-nav :is(a, button):is(:hover, :focus-visible) > small {
+  text-decoration: underline;
+}
+
+@media (min-width: 1051px) {
+  .gene-global-header__group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+  .gene-global-header__group-toggle {
+    display: grid;
+    place-items: center;
+    min-inline-size: 32px;
+    min-block-size: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--gene-ink);
+    cursor: pointer;
+  }
+  .gene-global-header__group-toggle:is(:hover, [aria-expanded="true"]) {
+    background: var(--gene-tint);
+  }
+  .gene-global-header__group-toggle:focus-visible {
+    outline: 2px solid var(--gene-action-focus);
+    outline-offset: -2px;
+  }
+  .gene-global-header__group-links {
+    display: grid;
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    min-inline-size: max-content;
+    padding: 6px 12px;
+    border: 1px solid var(--gene-border);
+    border-radius: 8px;
+    background: var(--gene-sheet);
+    box-shadow: 0 10px 24px #222c261a;
+  }
+  .gene-global-header__group-toggle[aria-expanded="false"] + .gene-global-header__group-links {
+    display: none;
+  }
+  .gene-global-header .gene-global-header__group-links a { justify-content: start; }
+}
+
+@media (min-width: 1051px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gene-global-header__label {
+    display: block;
+    overflow: hidden;
+  }
+
+  .gene-global-header__label-track {
+    position: relative;
+    display: block;
+  }
+
+  .gene-global-header__wordmark .gene-global-header__label {
+    margin-block-end: -.12em;
+  }
+
+  .gene-global-header__wordmark .gene-global-header__label-track {
+    padding-block-end: .12em;
+  }
+
+  .gene-global-header__label-copy {
+    position: absolute;
+    inset: 100% auto auto 0;
+  }
+
+  .gene-global-header__label-copy::before { content: attr(data-label); }
+
+  .gene-global-header__brand:hover .gene-global-header__label-track,
+  .gene-global-header__nav a:hover .gene-global-header__label-track {
+    animation: gene-header-label-slide .3s ease both;
+  }
+
+  .gene-global-header__nav .gene-global-header__line:hover .gene-global-header__label-track {
+    animation-duration: .2s;
+  }
+
+  @keyframes gene-header-label-slide {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100%); }
+  }
+}
+
+@media (max-width: 1050px) {
+  .gene-global-header { justify-content: space-between; }
+  .gene-global-header__toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--gene-ink);
+    cursor: pointer;
+  }
+  .gene-global-header__toggle span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -7px currentColor, 0 7px currentColor;
+  }
+  .gene-global-header__nav,
+  .gene-global-header__group-toggle { display: none; }
+  .gene-global-header__group,
+  #gene-nav-first { display: contents; }
+  .gene-global-header__group-links:not(#gene-nav-first),
+  #gene-nav-first > a:first-child { display: none; }
+  .gene-global-header__toggle[aria-expanded="true"] + .gene-global-header__nav {
+    position: absolute;
+    display: grid;
+    z-index: 1;
+    gap: 4px;
+    top: 100%;
+    inset-inline: 0;
+    max-height: calc(100dvh - var(--gene-global-header-height) - 18px);
+    overflow-y: auto;
+    padding: 12px var(--gene-gutter) 18px;
+    background: var(--gene-sheet);
+    border-block: 1px solid var(--gene-border);
+    box-shadow: 0 10px 24px #222c261a;
+  }
+  .gene-global-header .gene-global-header__nav a {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    min-height: 44px;
+    padding-inline: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    white-space: normal;
+    font-size: .92rem;
+  }
+  .gene-global-header .gene-global-header__nav a[aria-current="page"] { background: var(--gene-tint); }
+}
+
+@media (max-width: 768px) {
+  .gene-global-header {
+    position: relative;
+    z-index: 30;
+    box-sizing: border-box;
+    display: flex;
+    min-height: 80px;
+    padding: 17px var(--gene-gutter) 15px;
+    align-items: center;
+  }
+  .gene-global-header__wordmark { font-size: 43px; }
+  .gene-global-header__toggle[aria-expanded="true"] + .gene-global-header__nav {
+    max-height: calc(100dvh - 80px - var(--gene-journey-nav-height, 68px + env(safe-area-inset-bottom)));
+  }
+}
+
+/* On narrow screens, the price and consultation action precede the photo. */
+html body #hero-logo.gene-home-hero {
+  display: grid !important;
+  grid-template-areas: "intro" "contact" "photo";
+  gap: 0;
+  margin: 0 auto !important;
+  padding: 18px 0 30px !important;
+  width: 100%;
+  max-width: 1260px;
+  text-align: left;
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+.gene-home-intro {
+  grid-area: intro;
+  padding: 0 var(--gene-gutter) 22px;
+}
+.gene-home-location {
+  margin: 0 0 15px;
+  padding-left: 11px;
+  border-left: 3px solid var(--gene-brand);
+  color: var(--gene-brand);
+  font: 600 clamp(.8rem, 2.7vw, .98rem)/1.5 var(--gene-sans);
+}
+.gene-home-clinic {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.gene-home-intro #gene-home-title {
+  margin: 0 0 15px;
+  color: var(--gene-ink);
+  font-size: clamp(1.4rem, 7.7vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.46;
+  letter-spacing: .02em;
+}
+html body #hero-logo.gene-home-hero .sub-catch {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 40em;
+  color: var(--gene-ink) !important;
+  font: 500 clamp(.86rem, 3.6vw, 1rem)/1.8 var(--gene-sans) !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+}
+.gene-home-room-figure {
+  grid-area: photo;
+  min-width: 0;
+  margin: 0;
+}
+.gene-home-room-frame {
+  overflow: hidden;
+  border: 1px solid var(--gene-secondary-border);
+  border-radius: 10px;
+}
+.gene-home-room {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 320px;
+  object-fit: cover;
+  object-position: 50% 53%;
+}
+@keyframes gene-room-open {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes gene-room-settle {
+  from { transform: scale(1.1); }
+  to { transform: scale(1); }
+}
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  .gene-home-room-frame[data-reveal="waiting"] { clip-path: inset(0 100% 0 0); }
+  .gene-home-room-frame[data-reveal="visible"] {
+    animation: gene-room-open 1.5s cubic-bezier(.55,0,.18,1);
+  }
+  .gene-home-room-frame[data-reveal="visible"] .gene-home-room {
+    animation: gene-room-settle 5s cubic-bezier(.2,.55,.3,1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gene-home-arrow,
+  .gene-mobile-line > span[aria-hidden="true"] {
+    transition: transform .42s cubic-bezier(.22,.7,.25,1);
+  }
+  .gene-home-line:focus-visible .gene-home-arrow,
+  .gene-mobile-line:focus-visible > span[aria-hidden="true"] {
+    transform: translate(5px,-4px);
+  }
+  @media (hover: hover) {
+    .gene-home-line:hover .gene-home-arrow,
+    .gene-mobile-line:hover > span[aria-hidden="true"] {
+      transform: translate(5px,-4px);
+    }
+  }
+}
+.gene-home-room-caption {
+  margin: 8px 0 0;
+  padding-inline: 4px;
+  font: 400 clamp(.83rem, 1.25vw, .92rem)/1.7 var(--gene-sans);
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+.gene-home-contact {
+  grid-area: contact;
+  padding: 19px var(--gene-gutter) 0;
+  text-align: center;
+}
+.gene-home-price {
+  margin: 0 0 13px;
+  color: var(--gene-ink);
+  font: 600 clamp(1rem, 5vw, 1.35rem)/1.5 var(--gene-serif);
+}
+.gene-home-price strong { font-size: 1.42em; }
+.gene-home-price small { font-size: .66em; }
+.gene-home-price .gene-home-duration {
+  font: 600 .85rem/1.5 var(--gene-sans);
+  white-space: nowrap;
+}
+.gene-home-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-height: 58px;
+  max-width: 426px;
+  margin-inline: auto;
+  padding: 0 15px 0 36px;
+  border-radius: 10px;
+  font: 700 1.05rem/1.5 var(--gene-sans);
+  letter-spacing: .03em;
+  text-decoration: none;
+}
+.gene-home-arrow { font-size: 1.1rem; }
+.gene-home-contact-note {
+  margin: 8px 0 0;
+  font-size: .82rem;
+  line-height: 1.6;
+  position: relative;
+}
+.gene-home-contact-note::before {
+  content: "";
+  position: absolute;
+  margin-block-start: .62em;
+  margin-inline-start: -.72em;
+  inline-size: .36em;
+  block-size: .36em;
+  border-radius: 50%;
+  background: var(--gene-supplement-accent);
+}
+.gene-home-booking-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: .75em;
+  margin: 6px 0 0;
+  font-size: .79rem;
+  line-height: 1.6;
+}
+.gene-home-booking-note a {
+  padding-block: 2px;
+  font-weight: 600;
+}
+.gene-home-choices {
+  max-width: 426px;
+  margin: 16px auto 0;
+}
+.gene-home-choice-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.gene-home-choice-links a,
+.gene-journey-action {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 8px;
+  font: 700 .86rem/1.5 var(--gene-sans);
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.gene-home-check {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: .7em;
+  margin: 6px 0 0;
+  font-size: .79rem;
+  line-height: 1.6;
+}
+.gene-home-check a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .gene-home-room-figure {
+    width: calc(100% - 24px);
+    margin-inline: auto;
+    margin-block-start: 18px;
+  }
+}
+
+@media (max-width: 599px) {
+  html body #hero-logo.gene-home-hero { padding-top: 14px !important; }
+  .gene-home-intro { padding-bottom: 16px; }
+  .gene-home-location { margin-bottom: 11px; }
+  .gene-home-intro #gene-home-title { margin-bottom: 10px; }
+  .gene-home-room { aspect-ratio: 9 / 4; }
+  .gene-home-contact { padding-top: 14px; }
+  .gene-home-choices { margin-top: 12px; }
+}
+
+@media (min-width: 600px) and (max-width: 768px) {
+  .gene-home-intro #gene-home-title { font-size: 2.3rem; }
+  .gene-home-room { max-height: 238px; }
+}
+
+@media (max-width: 420px) and (max-height: 680px) {
+  html body #hero-logo.gene-home-hero { padding-top: 10px !important; }
+  .gene-home-intro { padding-bottom: 10px; }
+  .gene-home-intro #gene-home-title { line-height: 1.36; }
+  html body #hero-logo.gene-home-hero .sub-catch { line-height: 1.65 !important; }
+  .gene-home-contact { padding-top: 8px; }
+  .gene-home-price { margin-bottom: 10px; }
+}
+
+@media (min-width: 769px) {
+  html body #hero-logo.gene-home-hero {
+    box-sizing: border-box;
+    grid-template-areas: "intro photo" "contact photo";
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    align-items: center;
+    gap: 0 clamp(28px, 4vw, 68px);
+    padding: clamp(44px, 6vw, 86px) var(--gene-gutter) clamp(46px, 5vw, 72px) !important;
+  }
+  .gene-home-intro {
+    align-self: end;
+    padding: 0 0 20px;
+  }
+  .gene-home-intro #gene-home-title {
+    font-size: clamp(1.9rem, 3.25vw, 3.25rem);
+    line-height: 1.4;
+  }
+  .gene-home-location { margin-bottom: 24px; }
+  .gene-home-room-figure { align-self: start; }
+  .gene-home-room-frame { border-radius: 12px; }
+  .gene-home-room {
+    max-height: 470px;
+    aspect-ratio: 6 / 5;
+  }
+  .gene-home-contact {
+    align-self: start;
+    padding: 0;
+    text-align: left;
+  }
+  .gene-home-line { margin-inline: 0; text-align: center; }
+  .gene-home-booking-note { justify-content: flex-start; }
+  .gene-home-choices { margin-inline: 0; }
+  .gene-home-check { justify-content: flex-start; }
+}
+
+.gene-first-visit-actions,
+.gene-symptom-visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.gene-first-visit-actions,
+.gene-symptom-visit__actions { justify-content: center; }
+.gene-first-visit-intro {
+  display: grid;
+  gap: clamp(14px, 3vw, 28px);
+  align-items: center;
+  margin-block-end: clamp(20px, 3vw, 30px);
+}
+.gene-first-visit-intro .gene-first-visit-actions { justify-content: flex-start; }
+.gene-first-visit-image { margin: 0; overflow: clip; border-radius: 10px; }
+.gene-first-visit-image img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--gene-border);
+  border-radius: 10px;
+}
+@media (min-width: 769px) {
+  .gene-first-visit-intro { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+}
+
+.access-hours-content {
+  display: grid;
+  gap: var(--gene-card-grid-gap);
+  margin-top: var(--gene-card-grid-gap);
+}
+.access-hours-content > :is(.access-hours-summary, .access-hours-list, .access-line-booking, .access-hours-note) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0 !important;
+}
+.access-line-booking {
+  padding-top: 18px;
+  border-top: 1px solid var(--gene-border);
+  text-align: left;
+}
+.access-line-booking h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.06rem, 3vw, 1.25rem);
+  line-height: 1.55;
+}
+.access-line-booking p {
+  margin: 0;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+.access-line-booking p + p { margin-top: 10px; }
+.gene-journey-action { padding-inline: 16px; }
+.gene-contact-card {
+  text-align: center;
+}
+html body .gene-contact-card :is(h2, h3, p) {
+  text-align: center !important;
+}
+.gene-contact-card p {
+  max-width: 39em;
+  margin-inline: auto;
+}
+.gene-contact-card .gene-journey-action {
+  display: inline-flex;
+  margin-top: 14px;
+}
+.gene-symptom-visit {
+  box-sizing: border-box;
+  width: 90%;
+  max-width: 760px;
+  margin: 0 auto 14px;
+  padding: clamp(16px, 3.5vw, 24px);
+  border: 1px solid var(--gene-border);
+  border-radius: 10px;
+  background: var(--gene-tint);
+}
+html body.symptom-page .gene-symptom-visit > :is(h2, p) {
+  text-align: center;
+}
+.gene-symptom-visit h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  line-height: 1.5;
+}
+.gene-symptom-visit p {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.75;
+}
+.gene-symptom-visit .gene-first-visit-price { margin-top: 8px; }
+.gene-first-visit-price strong { white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .gene-first-visit-actions,
+  .gene-symptom-visit__actions { flex-direction: column; }
+  .gene-symptom-visit__actions { align-items: center; }
+  .gene-symptom-visit__actions > a { width: min(100%, 20rem); }
+}
+
+/* Editorial rhythm shared across information, symptom and case pages. */
+html body :is(#hero-logo, .page-title, .top-hero-card, .menu-hero-card, .info-card, .dizziness-fade,
+  .faq-fade, .voice-fade, .case-fade, .card-hidden, .secret-hero-card, .secret-card, .gene-check-invite,
+  .quick-check-page :is(.gene-check-lead, .gene-check-card, footer)) {
+  opacity: 1 !important;
+  visibility: visible;
+  transform: none !important;
+  transition: none;
+}
+
+html body :is(.page-title, #hero-logo:not(.gene-home-hero)) {
+  color: var(--gene-ink);
+  padding-top: clamp(25px, 4.8vw, 68px) !important;
+  margin-top: 0 !important;
+}
+html body #hero-logo:not(.gene-home-hero) .sub-catch {
+  max-width: min(36em, calc(100% - var(--gene-gutter) * 2));
+  margin-inline: auto !important;
+  text-wrap: balance;
+}
+html body :is(.page-title, .main-title, .voice-page-title, .case-detail-wrap h1) {
+  color: var(--gene-ink) !important;
+  font-family: var(--gene-serif) !important;
+  font-size: clamp(1.65rem, 5.8vw, 2.9rem) !important;
+  font-weight: 700;
+  line-height: 1.4 !important;
+  letter-spacing: var(--gene-heading-spacing) !important;
+  text-wrap: balance;
+}
+
+html body :is(#index-cards, .menu-container, .dizziness-intro-card, .gene-symptom-visit,
+  .gene-check-invite, .atopic-case1-compare, .symptoms-overview, .symptoms-case-band,
+  .symptoms-note-card, .menu-hero-card, .top-hero-card, .gene-check-page-wrap, .voice-wrap,
+  .case-detail-wrap, .secret-hero-card, .secret-page, body > .dizziness-links) {
+  box-sizing: border-box;
+  max-width: var(--gene-content-width) !important;
+  width: calc(100% - var(--gene-gutter) * 2) !important;
+  margin-inline: auto !important;
+}
+html body :is(#index-cards, .voice-wrap, .case-detail-wrap, .secret-hero-card, .secret-page) {
+  padding-inline: 0 !important;
+}
+
+/* Card stacks share the outer edges and use one gap between adjacent cards. */
+html body :is(#index-cards, .menu-container, .symptoms-overview, .voice-wrap,
+  .case-detail-wrap, .secret-page) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gene-card-stack-gap);
+}
+html body :is(#index-cards, .menu-container, .symptoms-overview, .voice-wrap,
+  .case-detail-wrap, .secret-page) > :is(.top-hero-card, .info-card, .menu-card,
+  .gene-lifestyle-figure, .gene-check-invite, .gene-compact-life-card, .gene-medical-safety-note,
+  .atopic-case-direct, .symptoms-category, .voice-intro-section, .case, .voice-cta,
+  .case-detail-head, .case-analysis, .case-consult-card, .case-block, .case-navigation,
+  .case-cta, .secret-card) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+html body > :is(.dizziness-intro-card, .dizziness-links, .gene-symptom-visit,
+  .atopic-case1-compare, .gene-check-invite, .symptoms-overview, .symptoms-case-band,
+  .symptoms-note-card, .menu-hero-card, .secret-hero-card) {
+  margin-block-end: var(--gene-card-stack-gap) !important;
+}
+html body > :is(.gene-check-invite, .symptoms-note-card) + .menu-container {
+  margin-block-start: 0 !important;
+}
+html body > .menu-container:has(+ .gene-check-invite) {
+  margin-block-end: var(--gene-card-stack-gap);
+}
+
+/* Cards in the same row stretch together. Grid columns keep their own breakpoints. */
+html body :is(#index-cards .gene-cvr-problem-points, .gene-cvr-reason-grid, .gene-cvr-safety-grid,
+  .gene-cvr-env-grid, .gene-cvr-flow-grid, .gene-cvr-access-visual, .top-access-grid,
+  .gene-habit-grid, .gene-compact-life-flow, .gene-compact-habits, .top-symptom-nav,
+  .top-symptom-group .top-symptom-links, .top-case-links, .faq-preview-list,
+  .symptom-list, .menu-symptom-grid, .symptoms-card-grid,
+  .symptoms-case-grid, .access-station-visual, .access-guide-grid, .access-hours-list,
+  .atopic-case1-compare__grid, .atopic-case-direct__grid, .case-summary-list,
+  .voice-intro-grid, .gene-check-options) {
+  gap: var(--gene-card-grid-gap) !important;
+  align-items: stretch;
+}
+.top-symptom-group .top-symptom-links a {
+  height: 100%;
+}
+.gene-cvr-access-visual {
+  margin-bottom: var(--gene-card-grid-gap);
+}
+.gene-cvr-access-visual + .top-access-grid {
+  margin-top: 0;
+}
+@media (min-width: 769px) {
+  .gene-compact-life-flow {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+}
+html body .voice-wrap,
+html body.subpage .case-detail-wrap {
+  margin-top: 0 !important;
+  padding: clamp(23px, 4vw, 54px) 0 64px !important;
+}
+html body .voice-wrap .voice-intro-section {
+  padding: 0 0 24px !important;
+}
+html body :is(.voice-intro-head, .case-detail-head) {
+  padding-top: 0 !important;
+}
+html body .menu-container {
+  margin-top: clamp(18px, 2.9vw, 34px);
+}
+html body :is(.info-card, .menu-card, .dizziness-intro-card, .gene-check-invite, .gene-check-card,
+  .top-hero-inner, .menu-hero-inner, .gene-lifestyle-figure, .gene-compact-life-card,
+  .symptoms-category, .symptoms-case-band, .symptoms-note-card, .atopic-case1-compare,
+  .voice-intro-card, .case, .case-analysis, .case-cta, .case-consult-card, .secret-hero-inner,
+  .secret-card, .secret-details) {
+  color: var(--gene-ink);
+  background: var(--gene-sheet) !important;
+  border-color: var(--gene-border) !important;
+  border-radius: 12px;
+  box-shadow: none !important;
+}
+html body :is(.info-card, .menu-card, .dizziness-intro-card, .gene-check-invite,
+  .symptoms-category, .symptoms-case-band, .case, .case-analysis, .case-cta) {
+  padding: var(--gene-card-padding);
+}
+html body .menu-container > .menu-card:not(details) {
+  padding-inline: var(--gene-card-padding) !important;
+}
+html body :is(.gene-check-invite, .gene-guide-card, .symptoms-case-band, .case-cta) {
+  background: var(--gene-tint) !important;
+}
+html body :is(.gene-check-invite, .info-card, .menu-card, .dizziness-intro-card,
+  .gene-compact-life-card, .symptoms-category) {
+  scroll-margin-bottom: 86px;
+}
+html body :is(.info-card, .menu-card, .top-copy, .menu-copy, .dizziness-intro-card, .gene-compact-life-card,
+  .gene-check-card, .gene-check-invite, .symptoms-category, .symptoms-case-band,
+  .voice-wrap, .case-detail-wrap, .case, .secret-page) :is(h2, h3, h4),
+html body .voice-intro-head .voice-page-title-sub + h2 {
+  color: var(--gene-ink) !important;
+  font-family: var(--gene-serif) !important;
+  letter-spacing: var(--gene-heading-spacing) !important;
+}
+html body :is(h1, h2, h3, h4) > span { color: inherit !important; }
+html body :is(p, li, dd, dt, figcaption, .sub-catch) {
+  color: var(--gene-ink) !important;
+  text-shadow: none !important;
+}
+html body :is(.info-card, .menu-card, .dizziness-intro-card, .gene-check-invite,
+  .case-detail-wrap, .case-analysis) :is(p, li, dd) {
+  letter-spacing: .016em !important;
+  line-height: 1.85 !important;
+}
+html body :is(.top-badges span, .menu-badges span, .faq-preview-item,
+  .top-symptom-group, .top-access-item, .top-atopic-focus, .top-atopic-focus__points li,
+  .gene-cvr-problem-points li, .gene-cvr-reason-card, .gene-cvr-safety-card,
+  .gene-cvr-env-item, .gene-cvr-flow-card, .gene-cvr-station-card,
+  .gene-habit-card, .gene-treatment-bar, .gene-compact-life-box, .gene-compact-habits span,
+  .access-hours-summary, .access-hours-item, .access-station-item, .access-guide-item,
+  .case-summary-list div, .case-analysis-point, .gene-check-related) {
+  background: var(--gene-tint) !important;
+  color: var(--gene-ink) !important;
+  border-color: var(--gene-border) !important;
+  border-radius: 9px;
+  box-shadow: none !important;
+}
+html body :is(.gene-cvr-icon, .gene-cvr-step, .gene-cvr-reason-number, .gene-cvr-station-icon,
+  .gene-habit-icon, .access-hours-icon, .access-station-icon, .top-case-number, .top-case-action) {
+  background: var(--gene-sheet) !important;
+  color: var(--gene-brand) !important;
+  border-color: var(--gene-border) !important;
+  box-shadow: none !important;
+}
+html body :is(.gene-house-head, .gene-foundation-bar) {
+  background: var(--gene-tint) !important;
+  color: var(--gene-ink) !important;
+  border-color: var(--gene-border) !important;
+  box-shadow: none !important;
+}
+html body :is(.gene-house-diagram, .gene-compact-life-card, .top-access-item, .access-hours-summary,
+  .access-hours-item, .access-station-item, .access-guide-item, .case-summary-list,
+  .case-analysis-point, .top-atopic-focus, .gene-cvr-section, .menu-price-wrap) :is(strong, b, span, small):not(.gene-cta-two-line *) {
+  color: inherit;
+}
+html body :is(.price-gold, .top-name, .top-role, .menu-hero-inner strong, .gene-compact-life-card strong,
+  .gene-guide-catch, .gene-check-eyebrow, .gene-check-kicker, .gene-check-step, .gene-check-bar-label,
+  .gene-check-bar-stars, .symptoms-card__name, .case-step, .secret-divider) {
+  color: var(--gene-brand) !important;
+  text-shadow: none !important;
+}
+
+html body :is(.top-cta-link, .menu-cta-link, .map-open-btn, .voice-cta-btn, .case-cta-btn,
+  .atopic-case1-compare__line, .gene-check-btn, .faq-preview-button, .secret-back-link) {
+  border-radius: 8px;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-family: var(--gene-sans);
+}
+html body a.gene-cta-two-line[href*="lin.ee"]:any-link {
+  box-sizing: border-box;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 10px 18px;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font: 700 .9rem/1.4 var(--gene-sans);
+}
+html body a.gene-cta-two-line[href*="lin.ee"] :is(.gene-cta-two-line__main, .gene-cta-two-line__sub) {
+  letter-spacing: .015em;
+}
+html body :is(.gene-check-btn--ghost, .dizziness-links a, .symptoms-card, .symptoms-case-link,
+  .voice-case-detail-link a, .case-detail-links a, .case-navigation a, .top-symptom-links a,
+  .top-case-link, .top-symptom-all-link, .top-access-link, .menu-symptom-card,
+  .top-atopic-focus__btn, .gene-check-related a, .symptom-list > a,
+  .atopic-case1-compare__actions a:not([href*="lin.ee"])) {
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+.symptom-list > a {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--gene-border);
+  font: 500 .9rem/1.65 var(--gene-sans);
+  line-break: strict;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.symptom-list > a::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+html body .case-detail-links a { padding: 8px 14px; }
+
+html body :is(.gene-index-accordion, .gene-content-accordion) > summary {
+  color: var(--gene-ink) !important;
+  background: var(--gene-sheet) !important;
+  border-color: var(--gene-border) !important;
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+html body :is(.gene-index-accordion, .gene-content-accordion) > summary:is(:hover, :focus-visible) {
+  background: var(--gene-tint) !important;
+}
+html body :is(#index-cards .gene-index-accordion, .gene-content-accordion) > summary::before,
+html body :is(#index-cards .gene-index-accordion, .gene-content-accordion) > summary::after {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--gene-primary-bg);
+}
+html body :is(.symptoms-card, .symptoms-case-link)::before {
+  display: none;
+}
+
+html body :is(.menu-hero-card, .top-hero-card) { padding-inline: 0 !important; }
+html body :is(.menu-hero-inner, .top-hero-inner) {
+  gap: clamp(18px, 4vw, 42px);
+  padding: clamp(14px, 3vw, 30px);
+}
+html body :is(.menu-hero-inner, .top-hero-inner, .voice-intro-card, .access-guide-item) img {
+  border-color: var(--gene-border);
+  box-shadow: none;
+}
+html body :is(.menu-hero-inner, .top-hero-inner) :is(.top-main-photo, .menu-main-photo),
+html body :is(.voice-intro-card, .access-guide-item) img {
+  border-radius: 8px;
+}
+html body .gene-hero-stage {
+  background: var(--gene-tint);
+  border-radius: 8px;
+  border-color: var(--gene-border);
+  box-shadow: none;
+}
+html body :is(.gene-hero-caption, .gene-hero-case-label) {
+  color: #fff !important;
+  border-color: transparent;
+  font-family: var(--gene-sans);
+}
+html body .gene-hero-caption {
+  gap: 2px;
+  padding: 8px 12px;
+  background: #21352fd9;
+  font-size: .83rem;
+  line-height: 1.4;
+  letter-spacing: .02em;
+}
+html body .gene-hero-slide--case .gene-hero-caption {
+  padding: 5px 10px;
+  background: linear-gradient(rgba(18, 30, 26, .47), rgba(18, 30, 26, .70));
+  text-shadow: 0 1px 2px #101914;
+}
+.gene-hero-case-note {
+  display: block;
+  visibility: hidden;
+  margin: 5px 0 0;
+  color: var(--gene-muted) !important;
+  font: 400 .75rem/1.5 var(--gene-sans);
+  text-align: center;
+}
+.gene-hero-case-note span {
+  display: inline-block;
+  max-width: 100%;
+}
+.gene-hero-stage:has(.gene-hero-slide--case.is-active) + .gene-hero-case-note {
+  visibility: visible;
+}
+.gene-hero-case-note + .gene-hero-controls { margin-top: 4px; }
+.gene-hero-case-item:first-child { border-color: var(--gene-border); }
+html body .gene-hero-case-label {
+  background: #21352fd9;
+}
+html body :is(.gene-hero-arrow, .gene-hero-dot) {
+  box-shadow: none;
+  font-family: var(--gene-sans);
+}
+html body .gene-hero-dot[aria-pressed="true"] {
+  background: var(--gene-secondary-ink);
+  border-color: var(--gene-secondary-ink);
+}
+
+html body :is(.gene-drawer-heading, .gene-journey-drawer) {
+  color: var(--gene-ink) !important;
+  background: var(--gene-sheet) !important;
+  border-color: var(--gene-border) !important;
+}
+html body .gene-journey-drawer { box-shadow: 0 -10px 25px #222c2626; }
+html body :is(.gene-drawer-heading, .gene-journey-drawer) :is(h2, h3) {
+  color: var(--gene-brand) !important;
+  border-color: var(--gene-border) !important;
+}
+html body :is(.gene-drawer-symptom-links a, .gene-drawer-other-list a, .gene-drawer-all-link) {
+  border-radius: 8px;
+}
+
+html body .gene-check-invite::before { display: none; }
+html body .gene-check-result-text {
+  color: var(--gene-ink) !important;
+  background: var(--gene-sheet) !important;
+  border-color: var(--gene-border) !important;
+}
+html body :is(.gene-check-progress, .gene-check-bar-track, .case-swiper .swiper-scrollbar) {
+  background: var(--gene-tint) !important;
+}
+html body :is(.gene-check-progress > span, .gene-check-bar-fill, .case-swiper .swiper-scrollbar-drag) {
+  background: var(--gene-brand) !important;
+}
+html body :is(.swiper-button-prev, .swiper-button-next, .swiper-pagination-bullet-active) {
+  --swiper-theme-color: var(--gene-brand);
+}
+
+html body footer {
+  box-sizing: border-box;
+  color: var(--gene-muted) !important;
+  background: var(--gene-tint) !important;
+  border-top: 1px solid var(--gene-border);
+  padding: 32px var(--gene-gutter) 36px;
+  font-family: var(--gene-sans);
+}
+html body #to-top-btn {
+  color: var(--gene-secondary-ink);
+  background: var(--gene-secondary-bg);
+  border: 1px solid var(--gene-brand);
+  border-radius: 8px;
+  box-shadow: none;
+}
+html body #to-top-btn:is(:hover, :focus-visible) {
+  background: var(--gene-secondary-hover);
+  border-color: var(--gene-secondary-ink);
+}
+
+html body .gene-guide-card {
+  margin-bottom: clamp(26px, 5vw, 54px) !important;
+  text-align: left;
+}
+html body .gene-guide-card #gene-udl-top-title {
+  color: var(--gene-ink) !important;
+  text-align: left !important;
+  margin-inline: 0;
+}
+html body .gene-guide-card :is(.gene-guide-catch, .gene-guide-copy, .gene-guide-lead) {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  text-align: left !important;
+}
+html body .gene-guide-title-accent {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  text-shadow: none;
+}
+html body .gene-guide-title-accent::after { display: none; }
+html body .gene-guide-option {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  box-shadow: none !important;
+  text-align: left;
+}
+html body .gene-guide-option :is(strong, small) {
+  color: inherit !important;
+  text-align: left;
+  text-shadow: none;
+}
+@media (max-width: 768px) {
+  html body .gene-guide-card #gene-udl-top-title > span {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: normal;
+  }
+  html body :is(.info-card, .menu-card, .gene-check-invite, .case-analysis) {
+    border-radius: 10px;
+  }
+  html body .gene-global-header .gene-global-header__nav a[aria-current="page"] {
+    color: var(--gene-secondary-ink);
+    background: var(--gene-secondary-hover);
+  }
+}
+
+@media (min-width: 1051px) {
+  .gene-global-header {
+    padding-inline: max(24px, calc((100vw - 1144px) / 2));
+  }
+  .gene-global-header .gene-global-header__nav a { font-size: .82rem; }
+}
+
+html body :is(.dizziness-intro-card, .case-intro-text) p {
+  max-width: 44em;
+  margin-inline: auto;
+  text-align: left;
+}
+html body :is(.dizziness-intro-card, .case-intro-text) > p:first-child { margin-top: 0; }
+html body :is(.dizziness-intro-card, .case-intro-text) > p:last-child { margin-bottom: 0; }
+
+html body.voice-page .case-swiper .swiper-slide span,
+html body .gene-brand-text,
+html body :is(.faq-preview-item strong, .top-case-body strong, .menu-price-title,
+  .gene-check-question__count, .case-swiper .swiper-slide > span) {
+  color: var(--gene-brand) !important;
+}
+html body :is(.gene-cvr-station-text, #index-cards .gene-cvr-problem-points li, .top-case-body,
+  .symptoms-case-link) :is(strong, small, span):not(.symptoms-case-link__button),
+html body.symptoms-page .symptoms-note-card,
+html body #index-cards .gene-cvr-readable-copy p {
+  color: var(--gene-ink) !important;
+}
+html body :is(.atopic-case1-compare, .atopic-case-direct, .gene-lifestyle-figure) :is(h2, h3) {
+  color: var(--gene-ink) !important;
+  font-family: var(--gene-serif) !important;
+}
+html body .gene-lifestyle-figure {
+  font-family: var(--gene-sans);
+}
+html body .voice-intro-head p {
+  font-family: var(--gene-sans) !important;
+  font-size: clamp(.92rem, 2.6vw, 1rem) !important;
+  line-height: 1.85 !important;
+  letter-spacing: .016em !important;
+}
+html body :is(.atopic-case-direct, .atopic-case1-compare__item) {
+  background: var(--gene-sheet) !important;
+  border-color: var(--gene-border) !important;
+  box-shadow: none !important;
+}
+html body .atopic-case-direct__card { box-shadow: none !important; }
+html body :is(.atopic-case1-compare__photo, .atopic-case-direct__photo) > span {
+  color: #fff !important;
+  background: #21352fed;
+}
+
+/* Secondary controls retain their existing geometry and use the same quiet surface. */
+html body :is(a[href], button, summary):is(:hover, :focus-visible, .is-selected, [aria-pressed="true"]) {
+  --gene-control-bg: var(--gene-secondary-hover);
+  --gene-control-border: var(--gene-secondary-ink);
+}
+html body :is(.gene-home-choice-links a, .gene-journey-action, .gene-check-btn,
+  .gene-check-option, .gene-check-options button, .gene-check-nav button, .gene-check-related a,
+  .gene-drawer-symptom-links a, .gene-drawer-other-list a, .gene-drawer-all-link, .gene-drawer-close,
+  .dizziness-links a, .case-detail-links a, .case-navigation a, .top-symptom-links a,
+  .symptoms-card, .symptoms-case-link, .voice-case-detail-link a, .top-case-link,
+  .top-symptom-all-link, .top-access-link, .menu-symptom-card, .top-atopic-focus__btn,
+  .symptom-list > a, .atopic-case1-compare__actions a, .atopic-case-direct__card,
+  .map-open-btn, .faq-preview-button, .secret-back-link, .gene-guide-option,
+  .gene-hero-arrow, .gene-hero-dot:not([aria-pressed="true"])) {
+  color: var(--gene-secondary-ink) !important;
+  background: var(--gene-control-bg, var(--gene-secondary-bg)) !important;
+  border-color: var(--gene-control-border, var(--gene-secondary-border)) !important;
+}
+html body :is(.gene-index-accordion, .gene-content-accordion, .secret-details) > summary {
+  color: var(--gene-secondary-ink) !important;
+  border-color: var(--gene-control-border, var(--gene-secondary-border)) !important;
+  background: var(--gene-control-bg, var(--gene-secondary-bg)) !important;
+}
+html body .case-detail-links a:not([href^="https://lin.ee/"], [href^="https://line.me/"]) {
+  border-bottom-color: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--gene-control-border, var(--gene-secondary-border)) !important;
+}
+html body :is(.case-detail-links a, .gene-check-btn, .voice-case-detail-link a,
+  .top-symptom-links a):is(:hover, :focus-visible) {
+  opacity: 1;
+}
+html body :is(.menu-symptom-title, .menu-symptom-text, .symptoms-card__name, .symptoms-case-link strong) {
+  color: var(--gene-secondary-ink) !important;
+}
+html body a :is(.top-case-action, .atopic-case-direct__more, .symptoms-case-link__button) {
+  color: var(--gene-secondary-ink) !important;
+  background: var(--gene-secondary-bg) !important;
+  border-color: var(--gene-secondary-border) !important;
+  box-shadow: none !important;
+}
+
+/* Inline links remain identifiable without their colour. */
+html body :is(p, li, dd, footer) a:not([class], [href^="https://lin.ee/"], [href^="https://line.me/"]) {
+  color: var(--gene-secondary-ink) !important;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+html body :is(p, li, dd, footer) a:not([class]):is(:hover, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
+
+/* The LINE destination defines the primary role, including dynamically created links. */
+html body a:is([href^="https://lin.ee/"], [href^="https://line.me/"]):any-link {
+  color: var(--gene-primary-ink) !important;
+  background: var(--gene-primary-bg) !important;
+  border-color: var(--gene-primary-bg) !important;
+  text-decoration: none;
+}
+html body a:is([href^="https://lin.ee/"], [href^="https://line.me/"]):any-link:is(:hover, :focus-visible) {
+  color: var(--gene-primary-ink) !important;
+  background: var(--gene-primary-hover) !important;
+  border-color: var(--gene-primary-hover) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+html body a[href]:is([href^="https://lin.ee/"], [href^="https://line.me/"]):any-link :is(span, small) {
+  color: var(--gene-primary-ink) !important;
+}
+html body a:is([href^="https://lin.ee/"], [href^="https://line.me/"]) :is(.gene-cta-two-line__sub, .nav-text) {
+  opacity: 1;
+}
+
+/* Wrap the edited copy at the available width and use margins between paragraphs. */
+html body #hero-logo.gene-home-hero .sub-catch + .sub-catch {
+  margin-top: 8px !important;
+}
+html body :is(.gene-home-intro .sub-catch, .gene-guide-copy > p, .top-copy .top-lead,
+  .menu-copy > p, .menu-price-wrap .menu-price-sub, .dizziness-page .dizziness-lead,
+  .dizziness-page .dizziness-intro-card > p, .dizziness-page .gene-check-invite > p) {
+  white-space: normal !important;
+  text-wrap: balance !important;
+  line-break: strict !important;
+  word-break: auto-phrase !important;
+}
+html body .gene-guide-card #gene-udl-top-title {
+  margin-inline: 0 !important;
+}
+html body .top-copy > h2 > span:not(.gene-wide-clause) {
+  display: inline-block;
+  max-width: 100%;
+  word-break: auto-phrase;
+}
+html body :is(.top-copy .top-lead, .menu-copy > p) + p {
+  margin-top: 12px;
+}
+html body .dizziness-page .gene-check-invite > p {
+  max-width: 32em !important;
+  text-align: left !important;
+}
+html body .dizziness-page .gene-check-invite > p + p {
+  margin-top: 12px;
+}
+
+/* Reading text follows the available width. HTML line breaks still separate lists. */
+html body :is(.menu-container, #index-cards, .case-detail-wrap, .voice-wrap, .secret-page,
+  .dizziness-intro-card, .menu-hero-card, .top-hero-card, .gene-check-page-wrap) p {
+  white-space: normal !important;
+  line-break: strict !important;
+  text-wrap: pretty !important;
+}
+html body.symptom-page:not(.symptoms-page) h1.page-title + .dizziness-lead {
+  text-align: center;
+}
+
+html body :is(.page-title, .dizziness-lead, .gene-check-invite > h2,
+  .gene-content-accordion > summary h2, .case-detail-head > h1, .voice-page-title, .gene-lifestyle-title) {
+  line-break: strict !important;
+  word-break: auto-phrase !important;
+  text-wrap: balance !important;
+}
+html body :is(.dizziness-intro-card > p, .gene-check-invite > p:not(.gene-check-invite__eyebrow),
+  .access-station-lead, .access-guide-lead, .gene-check-page-wrap > .gene-check-lead, .case-intro-text > p) {
+  text-wrap: balance !important;
+  word-break: auto-phrase !important;
+}
+html body .gene-check-invite > p:not(.gene-check-invite__eyebrow),
+html body .gene-check-page-wrap > .gene-check-lead {
+  max-width: min(100%, 36em) !important;
+  margin-inline: auto !important;
+  text-align: left !important;
+}
+html body .gene-check-page-wrap > .gene-check-lead {
+  margin-bottom: 16px;
+}
+html body :is(.gene-check-invite, .dizziness-intro-card, .gene-content-accordion__body) > p + p,
+html body .gene-lifestyle-lead + .gene-lifestyle-lead {
+  margin-top: 12px !important;
+}
+html body .case-part-note + .case-part-note {
+  margin-top: 14px;
+}
+
+html body .gene-check-invite .gene-check-title-phrase {
+  display: inline-block;
+  max-width: 100%;
+  word-break: auto-phrase;
+}
+
+html body :is(.symptoms-page .symptoms-card__text, .menu-symptom-card .menu-symptom-text) {
+  line-break: strict !important;
+  word-break: auto-phrase !important;
+  text-wrap: balance !important;
+}
+
+.gene-quick-info {
+  margin-block: 12px 0;
+  line-height: 1.65;
+}
+.gene-quick-info p { margin: 0 0 8px; }
+.gene-quick-info--access { margin-block: 8px 16px; }
+.gene-quick-info a {
+  color: var(--gene-brand);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#gene-menu-price { scroll-margin-top: 105px; }
+
+html body .gene-check-page-wrap > .gene-check-lead:last-child {
+  margin-block-start: var(--gene-card-grid-gap);
+}
+
+html body :is(.gene-check-invite, .gene-guide-card, .symptoms-case-band, .case-cta, .top-atopic-focus) {
+  background: var(--gene-sheet) !important;
+}
+html body :is(#index-cards .top-badges span, .menu-hero-inner .menu-badges span,
+  .voice-intro-grid .voice-intro-card, .menu-symptom-grid .menu-symptom-card,
+  .symptoms-card-grid .symptoms-card, .case .case-summary-box, .gene-check-card .gene-check-related) {
+  background: var(--gene-tint) !important;
+  border-color: var(--gene-border) !important;
+}
+
+/* Keep the home atopic feature on the outer-card layer. */
+html body #index-cards .top-atopic-focus {
+  background: var(--gene-sheet) !important;
+  border-color: var(--gene-border) !important;
+}
+html body #index-cards .top-atopic-focus::before {
+  border-color: transparent;
+}
+html body #index-cards .top-atopic-focus__points li {
+  background: var(--gene-tint) !important;
+  border-color: var(--gene-border) !important;
+}
+
+/* Cards wait invisibly just outside the reading area. No JS, no hiding. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-gene-reveal-waiting]:not(:focus-within) {
+    filter: opacity(0) !important;
+    transition: none !important;
+    pointer-events: none;
+  }
+}
+
+
+/* Shared health diagrams */
+html body :is(#index-cards, .menu-container) .gene-wheel-scene {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  overflow-anchor: none;
+}
+html body :is(#index-cards, .menu-container) .gene-wheel-stage {
+  position: absolute;
+  inset: 0 0 auto;
+  min-width: 0;
+  z-index: 2;
+}
+html body :is(#index-cards, .menu-container) .gene-wheel-stage > :is(.info-card, .gene-lifestyle-figure, .gene-compact-life-card) {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  max-height: var(--gene-wheel-card-max, 70vh);
+  margin: 0 !important;
+  overflow: hidden !important;
+  transition: none !important;
+}
+.gene-wheel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  margin-bottom: 6px;
+  padding-inline: 3px;
+  color: var(--gene-muted);
+  font-size: .8rem;
+}
+.gene-wheel-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gene-wheel-buttons span {
+  min-width: 4em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.gene-wheel-controls button {
+  padding: 4px 10px;
+  border: 1px solid var(--gene-secondary-border);
+  border-radius: 8px;
+  background: var(--gene-sheet);
+  color: var(--gene-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.gene-wheel-controls button:disabled { opacity: .5; cursor: default; }
+.gene-wheel-controls button:enabled:hover { background: var(--gene-tint); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-gene-wheel-part] {
+    filter: opacity(0) !important;
+    translate: 0 32px;
+    transition: none !important;
+  }
+  [data-gene-wheel-part][data-gene-wheel-visible] {
+    filter: opacity(1) !important;
+    translate: 0 0;
+    transition: filter .55s ease-out, translate .55s cubic-bezier(.215,.61,.355,1) !important;
+  }
+  [data-gene-wheel-instant] [data-gene-wheel-part] {
+    transition: none !important;
+  }
+}
+
+
+/* Keep the frame and its surrounding paper at a fixed viewport position. */
+html body :is(#index-cards, .menu-container) .gene-wheel-stage[data-gene-wheel-pinned] {
+  position: fixed;
+  inset: var(--gene-wheel-top, 84px) auto auto var(--gene-wheel-left, 0px);
+  width: var(--gene-wheel-width, 100%);
+}
+html body :is(#index-cards, .menu-container) .gene-wheel-stage[data-gene-wheel-pinned]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--gene-paper);
+  z-index: -1;
+  pointer-events: none;
+}
+html body :is(#index-cards, .menu-container) .gene-wheel-stage[data-gene-wheel-finished] {
+  top: var(--gene-wheel-range, 0px);
+}
+
+@media (min-width:1051px) {
+  .gene-global-header__nav { gap: 12px; }
+  .gene-global-header__group-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+  .gene-global-header__group:last-of-type .gene-global-header__group-links { inset-inline: auto 0; }
+  .gene-global-header__group-links { max-height: calc(100dvh - 80px); overflow: auto; }
+  .gene-global-header__group-links a { padding-inline: 8px; }
+  .gene-global-header__group-links a:hover { background: var(--gene-tint); }
+}
+@media (min-width:1051px) and (max-width:1160px) {
+  .gene-global-header__group-toggle { min-inline-size: 24px; }
+  .gene-global-header__nav { gap: 5px; }
+}
+html body #gene-first-visit-flow .gene-cvr-flow-grid {
+  gap: 18px;
+  align-items: stretch;
+}
+html body #gene-first-visit-flow .gene-cvr-flow-card {
+  padding: 22px 14px;
+  overflow: visible !important;
+  border-radius: 10px;
+  text-align: center;
+}
+html body #gene-first-visit-flow .gene-cvr-step {
+  background: var(--gene-sheet) !important;
+  border: 1px solid var(--gene-border);
+  border-radius: 99px;
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+}
+html body #gene-first-visit-flow .gene-cvr-flow-card :is(strong,p) {
+  text-align: center !important;
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+html body #gene-first-visit-flow .gene-cvr-flow-card:not(:last-child)::after {
+  color: #ceb475;
+  right: -15px;
+}
+@media (max-width:900px) {
+  html body #gene-first-visit-flow .gene-cvr-flow-grid { grid-template-columns: 1fr !important; }
+  html body #gene-first-visit-flow .gene-cvr-flow-card:not(:last-child)::after {
+    content: "";
+    display: block;
+    width: 7px;
+    height: 7px;
+    border: solid #ab8953;
+    border-width: 0 1.5px 1.5px 0;
+    inset: auto auto -12px 50% !important;
+    transform: translateX(-50%) rotate(45deg) !important;
+  }
+}
+
+/* Keep the diagram in reading order and reserve each item's space during reveal. */
+html body [aria-labelledby="gene-lifestyle-title"] .gene-house-diagram {
+  border: 0;
+  padding-top: 46px;
+  margin-top: 12px;
+}
+html body [aria-labelledby="gene-lifestyle-title"] .gene-house-roof {
+  width: 22px;
+  height: 17px;
+  top: 12px;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  background: var(--gene-brand);
+  border: none;
+  filter: none;
+}
+html body [aria-labelledby="gene-lifestyle-title"] .gene-house-head {
+  border: 1px solid var(--gene-border);
+  border-radius: 10px;
+  padding-block: 12px;
+  margin-bottom: 14px;
+}
+html body [aria-labelledby="gene-lifestyle-title"] .gene-house-arrow { color: var(--gene-brand); }
+@media (max-width: 768px) {
+  html body .gene-compact-life-card .gene-compact-life-arrow { color: var(--gene-brand); }
+}
+html body [aria-labelledby="gene-lifestyle-title"] .gene-habit-card strong { text-wrap: balance; }
+html body :is(.gene-first-visit-intro,.gene-home-contact,.gene-home-intro,.gene-symptom-visit,.gene-check-invite) p {
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+@media (max-width:768px) {
+  html body #to-top-btn { display: none !important; }
+  html body #gene-first-visit-flow .gene-cvr-lead { text-wrap: balance; }
+}
+html body .faq-preview-button { box-sizing: border-box; text-align: center; }
+html body .case-swiper:not(.swiper-initialized) :is(.swiper-button-prev,.swiper-button-next) { display: none; }
+html body .case-swiper.swiper-initialized:has(.swiper-button-next:not(.swiper-button-lock)) {
+  padding-bottom: 68px !important;
+}
+html body .case-swiper :is(.swiper-button-prev,.swiper-button-next) {
+  top: auto;
+  bottom: 16px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--gene-border);
+  border-radius: 50%;
+  background: var(--gene-sheet);
+  color: var(--gene-brand);
+  --swiper-navigation-size: 16px;
+}
+html body .case-swiper .swiper-button-prev { left: calc(50% - 52px); }
+html body .case-swiper .swiper-button-next { right: calc(50% - 52px); }
+html body .case-swiper .swiper-scrollbar { bottom: 5px; }
+html body .case-swiper :is(.swiper-button-next,.swiper-button-prev):focus-visible {
+  outline: 3px solid var(--gene-action-focus);
+  outline-offset: 2px;
+}
+html body .faq-preview-card :is(.card-content,.faq-preview-list,.faq-preview-item,.faq-preview-button) {
+  min-width: 0 !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html body .faq-preview-card .faq-preview-list { grid-template-columns: minmax(0,1fr); }
+@media (max-width:420px) {
+  html body .faq-preview-card .faq-preview-button { padding-inline: 12px; }
+}
+#gene-first-visit-flow .gene-phrase,
+body.symptom-page .gene-phrase {
+  display: inline-block;
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* Case photos include both landscape and portrait views. Keep the full field of view. */
+html body .case-detail-wrap .case-swiper img,
+html body :is(.atopic-case1-compare__photo, .atopic-case-direct__photo) img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+html body .gene-hero-slide--case {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--gene-tint);
+}
+html body .gene-hero-case-item img { object-fit: contain; }
+html body .gene-hero-slide--case .gene-hero-caption {
+  position: static;
+  background: #21352fd9;
+}
+@media (max-width: 768px) {
+  /* Match the gallery's 24px inset on each side so one tap advances one photo. */
+  html body.voice-page .case-swiper.swiper-initialized .swiper-slide {
+    width: calc(100% - 48px) !important;
+    max-width: none !important;
+  }
+  html body.voice-page .case-swiper.swiper-initialized .swiper-slide img {
+    max-width: 100% !important;
+    max-height: 420px !important;
+  }
+}
+
+/* Keep sentence fragments together when the space between breaks is narrow. */
+html body :is(.gene-compact-life-card, .gene-check-invite, .gene-symptom-visit,
+  .dizziness-intro-card, .menu-card, .gene-medical-safety-note, .info-card, .case-detail-wrap)
+  p:has(> br):not(:has(a, img)) {
+  word-break: auto-phrase !important;
+  text-wrap: balance !important;
+}
+html body .gene-compact-life-card #gene-compact-life-title span,
+html body .gene-compact-life-card > p > span {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Symptom pages: shared card edges, with a single reading margin for titles and copy. */
+html body.symptom-page {
+  --gene-card-padding: clamp(18px, 3vw, 26px);
+}
+html body.symptom-page :is(.gene-symptom-visit, .gene-medical-safety-note, .symptoms-note-card) {
+  color: var(--gene-ink);
+  background: var(--gene-sheet);
+  border: 1px solid var(--gene-border);
+}
+html body.symptom-page :is(.atopic-hero-points li, .atopic-case1-compare__item,
+  .menu-card .dizziness-links a[href$=".html"],
+  .atopic-case-direct__card, .symptoms-case-link, .symptoms-card) {
+  background: var(--gene-control-bg, var(--gene-tint)) !important;
+  border-color: var(--gene-control-border, var(--gene-border)) !important;
+  box-shadow: none !important;
+}
+html body.symptoms-page .symptoms-card__name::after {
+  color: var(--gene-brand);
+}
+html body.symptom-page .gene-content-accordion > summary {
+  padding-left: var(--gene-card-padding);
+  border-radius: 0;
+  border-color: var(--gene-border) !important;
+}
+html body.symptom-page :is(.gene-symptom-visit, .dizziness-intro-card, .gene-check-invite,
+  .symptoms-category, .symptoms-case-band, .symptoms-note-card, .gene-medical-safety-note,
+  .gene-content-accordion__body, .atopic-case1-compare, .atopic-case-direct) {
+  padding-inline: var(--gene-card-padding) !important;
+}
+html body.symptom-page .menu-container > .menu-card:not(details) {
+  padding-block: var(--gene-card-padding);
+}
+html body.symptom-page :is(.menu-card:not(details), .gene-check-invite, .gene-symptom-visit) > h2 {
+  margin: 0 0 12px !important;
+}
+html body.symptom-page :is(.dizziness-intro-card, .gene-check-invite, .menu-card:not(:last-child),
+  .gene-content-accordion__body, .gene-medical-safety-note) > p {
+  max-width: min(100%, 48em) !important;
+  margin-inline: 0 !important;
+  text-align: left !important;
+  text-wrap: pretty !important;
+  word-break: auto-phrase !important;
+  line-break: strict !important;
+}
+html body.symptom-page .gene-check-invite > h2 { text-align: left; }
+html body.symptom-page :is(.gene-check-invite__actions, .menu-card .dizziness-links) {
+  justify-content: flex-start;
+  margin-inline: 0;
+}
+@media (min-width: 769px) {
+  html body.symptom-page:not(.symptoms-page) .gene-check-invite__actions {
+    justify-content: center;
+  }
+}
+html body.symptom-page .menu-card .dizziness-links[aria-label="関連する症状"] {
+  justify-content: center;
+  width: 100%;
+  margin-inline: auto;
+}
+html body.symptom-page .atopic-hero-points {
+  max-width: none;
+  margin-inline: 0;
+}
+html body.symptom-page .atopic-hero-points li { text-wrap: balance !important; }
+html body.symptom-page .menu-container > .menu-card:last-child > :is(h2, p) {
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+html body.symptom-page .menu-container > .menu-card:last-child > p > br {
+  display: inline;
+}
+html body.symptom-page .gene-symptom-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body.symptom-page .gene-symptom-points li {
+  padding-left: 1em;
+  text-indent: -1em;
+  line-height: 1.85 !important;
+  word-break: auto-phrase !important;
+  letter-spacing: .016em !important;
+}
+html body.symptom-page .gene-symptom-points li + li { margin-top: 4px; }
+
+/* Separate invitations and contact information from reading sections. */
+html body #index-cards > :is(.gene-check-invite, .top-access-card),
+html body :is(.gene-check-invite, .symptoms-case-band, .case-consult-card, .voice-cta, .menu-symptom-links-section) {
+  background: var(--gene-tint) !important;
+  border: 1px solid var(--gene-card-edge) !important;
+}
+html body :is(.gene-check-invite, .gene-symptom-visit, .top-access-card) > h2 {
+  margin-block-end: clamp(16px, 2vw, 24px) !important;
+}
+
+.access-photo-frame, .voice-photo-frame { overflow: clip; border-radius: 8px; }
+
+/* Keep the photo frame fixed while the image moves. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.menu-photo-wrap, .menu-split-media, .card-media) {
+    overflow: clip;
+    border-radius: 10px;
+  }
+  :is(.gene-home-room-frame, .gene-first-visit-image, .voice-photo-frame, .access-photo-frame, .menu-photo-wrap, .menu-split-media, .card-media) img {
+    transition: scale 1.6s cubic-bezier(.22,.65,.32,1);
+  }
+  :is(.gene-home-room-frame, .gene-first-visit-image, .voice-photo-frame, .access-photo-frame, .menu-photo-wrap, .menu-split-media, .card-media):hover img {
+    scale: 1.03;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html body :is(a[href^="https://lin.ee/"], a[href^="https://line.me/"],
+    .gene-home-choice-links a, .gene-journey-action, .gene-check-btn, .gene-check-options button,
+    .gene-check-nav button, .gene-check-related a, .dizziness-links a, .case-detail-links a,
+    .case-navigation a, .top-symptom-links a, .symptoms-card, .symptoms-case-link,
+    .voice-case-detail-link a, .top-case-link, .top-symptom-all-link, .top-access-link,
+    .menu-symptom-card, .top-atopic-focus__btn, .symptom-list > a, .map-open-btn, .faq-preview-button) {
+    transition: background-color .32s ease, border-color .32s ease, color .32s ease, box-shadow .32s ease;
+  }
+  .symptom-list > a::after {
+    transition: translate .32s ease;
+  }
+  .symptom-list > a:is(:hover, :focus-visible)::after {
+    translate: 4px 0;
+  }
+}
+
+/* Shared outlines for information panels and nested cards. */
+:where(.info-card, .menu-card, .gene-check-card, .symptoms-category, .symptoms-card,
+  .symptoms-case-link, .gene-symptom-visit, .gene-compact-life-card, .gene-lifestyle-figure,
+  .access-station-item, .access-hours-item, .access-guide-item, .voice-intro-card,
+  .case, .case-analysis, .case-cta, .gene-check-invite, .dizziness-intro-card) {
+  --gene-border: var(--gene-card-edge);
+}
+
+/* Home health diagram, including when nested in the scroll stage. */
+#index-cards .gene-check-invite[aria-labelledby="gene-lifestyle-title"] {
+  --gene-diagram-connector: #9b814f;
+  background-color: var(--gene-sheet) !important;
+}
+#index-cards .gene-check-invite[aria-labelledby="gene-lifestyle-title"] .gene-habit-card::after {
+  background-color: var(--gene-diagram-connector);
+}
+
+/* Home access panel */
+html body #index-cards .top-access-card :is(.gene-cvr-station-card, .top-access-item) {
+  background: var(--gene-sheet) !important;
+  border: 1px solid var(--gene-card-edge) !important;
+}
+html body #index-cards .top-access-card :is(.gene-cvr-station-card .gene-cvr-station-text strong, .top-access-item dt) {
+  color: #184e46 !important;
+  font-weight: 700 !important;
+  opacity: 1;
+}
+html body #index-cards .top-access-card :is(.gene-cvr-station-card .gene-cvr-station-text span, .top-access-item dd) {
+  color: var(--gene-ink) !important;
+  opacity: 1;
+}
+html body #index-cards .top-access-card .gene-cvr-station-icon {
+  background: #e4efe9 !important;
+  border-color: #a5bcb1 !important;
+  color: #184e46 !important;
+}
+
+/* Allow prose to use desktop card widths. Keep sentence and list breaks. */
+@media (min-width: 1024px) {
+  html body .gene-check-page-wrap > .gene-check-lead {
+    max-width: 100% !important;
+    text-align: center !important;
+  }
+  html body .gene-check-lead br,
+  html body p br.gene-soft-break { display: none !important; }
+  html body .gene-check-question h2 {
+    font-size: 1.5rem !important;
+    word-break: auto-phrase !important;
+  }
+  html body .gene-check-page-wrap .gene-check-result-text > p {
+    max-width: 100% !important;
+  }
+  html body :is(#index-cards, .menu-container, .gene-check-invite, .gene-symptom-visit,
+    .dizziness-intro-card, .case-detail-wrap, .voice-wrap, .gene-check-page-wrap,
+    .gene-content-accordion__body, .secret-page, .menu-hero-card, .faq-container) p {
+    line-break: strict !important;
+    word-break: auto-phrase !important;
+    text-wrap: pretty !important;
+  }
+  html body :is(#index-cards, .menu-container, .gene-check-invite, .gene-symptom-visit,
+    .dizziness-intro-card, .case-intro-text, .gene-check-result-text)
+    p:not(.gene-first-visit-price, .gene-check-invite__eyebrow) {
+    max-width: min(100%, 52em) !important;
+  }
+  html body .gene-check-invite:has(> .gene-check-invite__actions) > p:not(.gene-check-invite__eyebrow) {
+    width: min(100%, 48em) !important;
+    margin-inline: auto !important;
+  }
+}
+
+/* Narrow screens: let Japanese phrases flow within each card. */
+@media (max-width: 1023px) {
+  html body :is(#index-cards, .menu-container, .gene-check-invite, .gene-symptom-visit,
+    .dizziness-intro-card, .case-detail-wrap, .voice-wrap, .gene-check-page-wrap,
+    .secret-page, .secret-hero-copy, .menu-hero-card, .symptoms-overview, .symptoms-case-band,
+    .gene-home-hero, .symptoms-note-card) :is(p, h2, h3, h4, li, figcaption, dd, .symptoms-card__text),
+  html body :is(h1, .page-title, .dizziness-lead, .access-station-lead, .access-guide-lead) {
+    line-break: strict !important;
+    word-break: auto-phrase !important;
+    text-wrap: balance !important;
+  }
+  .gene-keep { white-space: nowrap; }
+  html body p > .gene-sentence {
+    display: block;
+    text-wrap: balance;
+  }
+  html body p > .gene-sentence + br,
+  html body :is(p, li) br.gene-soft-break,
+  html body .gene-content-accordion summary br.atopic-mobile-break {
+    display: none !important;
+  }
+}
+
+
+/* Keep the hours, reception deadlines and reservation notes on one axis. */
+html body #hours :is(h2, h3, p, dt, dd, .access-hours-primary) {
+  text-align: center !important;
+}
+html body #hours :is(.access-hours-note, .access-line-booking p) {
+  margin-inline: auto !important;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+#hours .access-hours-summary { justify-content: center; }
+#hours .access-hours-primary { align-items: center; }
+#hours .access-hours-days { margin-top: 8px; font-size: 1rem; }
+#hours .access-hours-time { white-space: nowrap; }
+#hours .access-hours-item {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+}
+#hours .access-hours-item :is(dt, dd) { margin: 0; }
+@media (max-width: 640px) {
+  #hours .access-hours-summary { flex-direction: column; gap: 8px; padding-inline: 8px; }
+  #hours .access-hours-time { font-size: clamp(1.35rem, 6.7vw, 2rem); }
+}
+.access-photo-frame img { display: block; box-sizing: border-box; }
+
+.gene-result-sentence, .gene-tie-category {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+html body .gene-check-result :is(.gene-check-ties, .gene-check-action-details p) {
+  text-wrap: balance !important;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+@media (min-width: 768px) {
+  .gene-check-result-actions { max-width: 52rem; }
+  .gene-check-result-actions > :is(a,button) { max-width: 22rem; }
+  .gene-check-result-actions .gene-check-action-details { max-width: 100%; }
+}
+.gene-check-result .gene-check-action-details summary { text-wrap: balance; line-break: strict; word-break: auto-phrase; }
+@media (min-width: 641px) {
+  #hours .access-hours-summary {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    justify-items: center;
+  }
+  #hours .access-hours-icon { justify-self: end; }
+}
+@media (max-width: 420px) {
+  html body .gene-check-card.gene-check-result { padding-inline: 14px !important; }
+  html body .gene-check-result .gene-check-result-text { padding-inline: 10px !important; }
+}
+
+/* Match the home FAQ preview only for questions and paired explanations. */
+html body .gene-content-accordion:is([data-accordion-group="faq"], [data-accordion-group="symptom_faq"]),
+html body .gene-content-accordion:is([data-accordion-group="faq"], [data-accordion-group="symptom_faq"]) > summary,
+html body .gene-check-result .gene-check-result-text {
+  background: var(--gene-tint) !important;
+}
+html body .gene-content-accordion:is([data-accordion-group="faq"], [data-accordion-group="symptom_faq"]) > summary:is(:hover, :focus-visible) {
+  background: var(--gene-sheet) !important;
+}
+html body .gene-content-accordion:is([data-accordion-group="faq"], [data-accordion-group="symptom_faq"]) > summary h2,
+html body #index-cards .gene-cvr-problem-section .gene-cvr-problem-points > li > strong,
+html body #index-cards :is(.gene-cvr-reason-card, .gene-cvr-safety-card, .gene-cvr-env-item, .gene-cvr-flow-card) > strong,
+html body .gene-check-result .gene-check-result-text > p > strong {
+  color: var(--gene-brand) !important;
+  font-family: var(--gene-sans) !important;
+  font-weight: 700 !important;
+}
+html body .gene-content-accordion:is([data-accordion-group="faq"], [data-accordion-group="symptom_faq"]) > summary h2 {
+  font-size: clamp(1rem, 1.25vw, 1.125rem) !important;
+  line-height: 1.65 !important;
+  letter-spacing: .016em !important;
+}
+html body .gene-content-accordion:is([data-accordion-group="faq"], [data-accordion-group="symptom_faq"]) .gene-content-accordion__body p,
+html body #index-cards :is(.gene-cvr-safety-card, .gene-cvr-env-item) > span,
+html body #index-cards .gene-cvr-problem-section .gene-cvr-problem-points > li span,
+html body #index-cards :is(.gene-cvr-reason-card, .gene-cvr-flow-card) > p,
+html body .gene-check-result-text > p > .gene-result-sentence {
+  color: var(--gene-ink) !important;
+  font-family: var(--gene-sans) !important;
+  font-weight: 400 !important;
+}
+
+/* Symptom directory and the matching links on the treatment page. */
+html body :is(.symptoms-card-grid .symptoms-card, .menu-symptom-grid .menu-symptom-card)
+  :is(.symptoms-card__name, .menu-symptom-title) {
+  font-family: var(--gene-sans) !important;
+  color: var(--gene-brand) !important;
+  font-weight: 700 !important;
+}
+html body :is(.symptoms-card-grid .symptoms-card, .menu-symptom-grid .menu-symptom-card)
+  :is(.symptoms-card__text, .menu-symptom-text) {
+  font-family: var(--gene-sans) !important;
+  color: var(--gene-ink) !important;
+  font-weight: 400 !important;
+  opacity: 1;
+}
+
+#index-cards .top-copy .top-badges {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+#index-cards .top-copy .top-badges > span {
+  box-sizing: border-box;
+  display: block;
+  text-align: center;
+  padding: 9px 10px;
+  min-height: 0;
+  text-wrap: balance;
+  line-break: strict;
+}
+.top-badges .experience-part { display: inline-block; }
+
+/* Align introductory copy with its heading, leaving Q&A and lists aligned to the start. */
+html body #index-cards .gene-cvr-problem-section .gene-cvr-readable-copy > p,
+html body .gene-check-invite[aria-labelledby] > :is(h2, p:not(.gene-check-invite__eyebrow)),
+html body .gene-lifestyle-figure > .gene-lifestyle-lead,
+html body.symptom-page .dizziness-intro-card.dizziness-fade > p,
+html body.symptom-page .gene-medical-safety-note[role="note"] > p,
+html body.symptom-page .menu-container > .menu-card:has(> p):not(:has(> ul)) > :is(h2, p),
+html body .menu-price-wrap :is(.menu-price-sub, .menu-support-note p),
+html body .gene-quick-info--access > p,
+html body #index-cards :is(.top-case-card, .top-access-card) .card-content > :is(h3, p) {
+  margin-inline: auto !important;
+  text-align: center !important;
+  line-break: strict !important;
+  word-break: auto-phrase !important;
+  text-wrap: balance !important;
+}
+html body #index-cards .gene-cvr-problem-section .gene-cvr-readable-copy > p {
+  max-width: 100% !important;
+}
+html body #index-cards .gene-cvr-problem-section .gene-copy-unit {
+  display: inline-block !important;
+  max-width: 100%;
+  vertical-align: top;
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+html body #index-cards .gene-cvr-problem-points li > span,
+html body :is(.gene-cvr-reason-card p, .gene-cvr-safety-card > span, .gene-cvr-env-item > span,
+  .menu-symptom-text, .symptoms-card__text, .gene-compact-life-box > span, .gene-habit-card > span,
+  .access-guide-item figcaption, .case-intro-text p) {
+  line-break: strict !important;
+  word-break: auto-phrase !important;
+  text-wrap: balance !important;
+}
+html body :is(#index-cards, .menu-container) .gene-content-accordion .gene-content-accordion__body > p:not(.gene-first-visit-price) {
+  max-width: 100% !important;
+  line-break: strict !important;
+  word-break: auto-phrase !important;
+  text-wrap: balance !important;
+}
+html body #index-cards .gene-cvr-problem-section :is(.gene-cvr-title, .gene-cvr-problem-points li, .gene-cvr-problem-points li > *) {
+  text-align: center !important;
+  word-break: auto-phrase !important;
+  text-wrap: balance !important;
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .menu-photo-wrap, .menu-split-media, .card-media {
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  img.gene-photo-zoomed {
+    animation: gene-phone-zoom 3s ease-out both;
+  }
+  .gene-check-bar-fill { transform-origin: left center; }
+  html body a:is([href^="https://lin.ee/"], [href^="https://line.me/"], .gene-mobile-line) {
+    transition: scale .15s ease, background-color .32s ease !important;
+  }
+  html body a:is([href^="https://lin.ee/"], [href^="https://line.me/"], .gene-mobile-line):active {
+    scale: .97;
+  }
+  details.gene-panel-moving {
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    transition: none !important;
+  }
+  html body #index-cards details.gene-index-accordion[open] > .card-split,
+  html body details.gene-content-accordion[open] > .gene-content-accordion__body {
+    animation: none !important;
+  }
+}
+@keyframes gene-phone-zoom {
+  from { scale: 1; }
+  to { scale: 1.03; }
+}
+
+.gene-theme-toggle,
+.gene-night-notice {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .gene-global-header:has(> .gene-theme-toggle) .gene-global-header__brand {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+
+  .gene-global-header:has(> .gene-theme-toggle) .gene-global-header__toggle {
+    flex: none;
+  }
+
+  .gene-theme-toggle,
+  .gene-night-notice__actions button {
+    padding: 4px 10px;
+    border: 1px solid var(--gene-secondary-border);
+    border-radius: 8px;
+    background: var(--gene-secondary-bg);
+    color: var(--gene-secondary-ink);
+    font: 600 .75rem/1.35 var(--gene-sans);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .gene-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-block-size: 44px;
+    margin-inline: auto 4px;
+  }
+
+  .gene-night-notice:not([hidden]) {
+    display: block;
+    margin: 0 var(--gene-gutter) 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--gene-secondary-border);
+    border-radius: 8px;
+    background: var(--gene-sheet);
+    color: var(--gene-ink);
+    font-size: .875rem;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .gene-night-notice p {
+    margin: 3px 0 8px;
+  }
+
+  .gene-night-notice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .gene-night-notice__actions button {
+    min-block-size: 36px;
+  }
+}
+

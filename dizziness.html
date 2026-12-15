@@ -408,7 +408,7 @@ body.symptom-page .dizziness-links{
       "name": "何回くらい通えばいいですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "症状の出方や生活習慣によって異なります。初回時に状態を確認し、現実的な見通しをお伝えします。"
+        "text": "症状の出方や生活習慣によって異なります。初回に状態を確認し、今後の見通しをお伝えします。"
       }
     }
   ]
@@ -419,9 +419,12 @@ body.symptom-page .dizziness-links{
 <script src="assets/js/gene-content-accordion.js" defer></script>
 <link rel="stylesheet" href="assets/css/gene-global-header.css?v=20260722-4">
   <link rel="stylesheet" href="assets/css/gene-mobile-journey-nav.css?v=20260722-2">
+<link rel="stylesheet" href="assets/css/gene-renewal.css?v=20261215-theme">
+<link id="gene-mobile-dark-styles" rel="stylesheet" href="assets/css/gene-mobile-dark.css" media="(max-width: 768px) and (prefers-color-scheme: dark)" blocking="render">
+<script src="assets/js/gene-display-theme.js" blocking="render"></script>
+<link rel="stylesheet" href="assets/css/gene-wide.css?v=20261213-2" media="(min-width: 1440px)">
 </head>
 <body class="subpage symptom-page dizziness-page">
-<div id="global-logo-bg"><img src="assets/img/logo.svg" alt=""></div>
 <nav class="breadcrumb-fixed hidden"><a href="/">ホーム</a> ＞ <span>めまいでお悩みの方へ</span></nav>
 <a href="https://lin.ee/6bBKc67" class="reserve-btn-sub hidden" target="_blank" rel="noopener">空き状況<br>を見る</a>
 <button id="hamburger-btn" class="hamburger-btn">≡</button>
@@ -444,87 +447,97 @@ body.symptom-page .dizziness-links{
   <a href="voice.html">院内・改善写真</a>
 </nav>
 
-<h1 class="page-title dizziness-fade">めまいで<span class="symptom-sp-br"><br></span>お悩みの方へ</h1>
-<p class="dizziness-lead dizziness-fade">検査で異常がないめまいやふらつき、不安感を伴う不調についてご案内しています。</p>
-<div class="dizziness-intro-card dizziness-fade"><p>めまいは、耳だけの問題とは限らず、首まわりの緊張、呼吸の浅さ、自律神経の乱れ、疲労の蓄積などが重なって出ていることがあります。<br>
-    <br>
-    病院で異常がないと言われてもつらさが続く場合、身体全体のバランスを見直すことで変化していくケースがあります。</p></div>
+<h1 class="page-title dizziness-fade">めまいでお悩みの方へ</h1>
+<p class="dizziness-lead dizziness-fade">検査で異常がないと言われても、<br class="gene-soft-break">めまいやふらつきが続くと、どうしたらいいか迷うことがあります。</p>
+<div class="dizziness-intro-card dizziness-fade">
+  <p><span class="gene-wide-clause">めまいには、耳の働きのほかに、首まわりの緊張や呼吸の浅さ、</span><span class="gene-wide-clause">自律神経の働き、疲れなどが重なっていることがあります。</span></p>
+  <p>geneでは、どんなときにふらつくか、不安を感じる場面はあるかを伺い、<br class="gene-soft-break">呼吸や姿勢、体の緊張などを確認します。<br>体全体の状態を見直す中で、変化がみられることもあります。</p>
+</div>
+<section class="gene-symptom-visit" aria-labelledby="gene-symptom-visit-title">
+  <h2 id="gene-symptom-visit-title">初回のご案内</h2>
+  <p><span class="gene-phrase">いつ頃から不調が続いているか、</span><span class="gene-phrase">どんなときに気になるかを伺い、</span><span class="gene-phrase">体の状態を確認します。</span></p>
+  <p class="gene-first-visit-price">初回 <strong>3,300円（税込）</strong>・約60分</p>
+  <div class="gene-symptom-visit__actions">
+    <a href="https://lin.ee/6bBKc67" class="gene-journey-action gene-journey-action--primary" target="_blank" rel="noopener">LINEで相談する</a>
+    <a href="./#gene-first-visit-flow" class="gene-journey-action">初回の流れを見る</a>
+  </div>
+</section>
 <div class="dizziness-links dizziness-fade">
   <a href="menu.html">施術内容・料金を見る</a>
   <a href="voice.html">院内・改善写真を見る</a>
-  <a href="https://lin.ee/6bBKc67" target="_blank" rel="noopener">まずは相談してみる</a>
 </div>
 
 <section class="gene-check-invite dizziness-fade" aria-labelledby="gene-check-invite-title">
-  <h2 id="gene-check-invite-title">現在の状態を確認したい方へ</h2>
-  <p>現在の不調が、<br>
-睡眠・ストレス・胃腸・呼吸など、<br>
-どの負担と重なりやすいかを<br>
-無料・登録なしで簡易的に確認できます。<br><br>
-
-来院時には82項目(3分程度)の詳細チェックを行い、<br>
-現在の状態をより詳しく確認できます。</p>
+  <h2 id="gene-check-invite-title"><span class="gene-check-title-phrase">15問で</span><span class="gene-check-title-phrase">今の状態を振り返る</span></h2>
+  <p><span class="gene-phrase">睡眠やストレス、</span><span class="gene-phrase">胃腸の調子、呼吸など、</span><br class="gene-soft-break"><span class="gene-phrase">今の不調と一緒に</span><span class="gene-phrase">気になっていることを</span><span class="gene-phrase">15問で振り返れます。</span><br>無料で、登録もいりません。</p>
+  <p><span class="gene-phrase">来院時には、</span><span class="gene-phrase">82項目（約3分）のチェックで</span><span class="gene-phrase">今の状態をより詳しく確認します。</span></p>
   <div class="gene-check-invite__actions">
-    <a href="check.html?from=dizziness.html" class="gene-check-btn" onclick="if(typeof gtag==='function'){gtag('event','quick_check_entry_click',{event_category:'gene_quick_check',source_page:location.pathname.split('/').pop()||'index.html'});}">自律神経チェックを行う</a>
+    <a href="check.html?from=dizziness.html" class="gene-check-btn">オリジナル15問チェック</a>
   </div>
 </section>
 
 <div class="menu-container">
-  <div class="menu-card dizziness-fade"><h2>来院時によくある状態</h2><p>・ふわっとする感覚が続く<br>
-      ・回転性ではないが常に不安定<br>
-      ・朝起きた時や人混みで強くなる<br>
-      ・病院では異常なしと言われたが改善しない</p></div>
+  <div class="menu-card dizziness-fade"><h2>来院時によくある状態</h2><ul class="gene-symptom-points" role="list">
+    <li>・ふわっとする感覚が続く</li>
+    <li>・回転性ではないが常に不安定</li>
+    <li>・朝起きた時や人混みで強くなる</li>
+    <li>・病院では異常なしと言われたが改善しない</li>
+  </ul></div>
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="traditional_view" data-accordion-group="symptom_explanation">
   <summary><h2>東洋医学的な見立て</h2></summary>
-  <div class="gene-content-accordion__body"><p>東洋医学では、めまいは「肝」「腎」「脾胃」、気血の巡り、水分代謝の乱れなどと関連して考えます。のぼせ型、疲労型、胃腸虚弱型など、出方によって背景を整理します。</p></div>
+  <div class="gene-content-accordion__body"><p>東洋医学では、めまいは「肝」「腎」「脾胃」、気血の巡り、水分代謝の乱れなどと関連して考えます。<br>のぼせ型、疲労型、胃腸虚弱型など、出方によって背景を整理します。</p></div>
 </details>
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="medical_background" data-accordion-group="symptom_explanation">
   <summary><h2>医学的な背景</h2></summary>
-  <div class="gene-content-accordion__body"><p>医学的にも、めまいは前庭機能だけでなく、自律神経、血圧調整、首肩の筋緊張、不安反応と重なって感じられることがあります。心拍変動を用いた研究では、身体刺激と自律神経活動の関係も検討されています。</p></div>
+  <div class="gene-content-accordion__body"><p>医学的にも、めまいは前庭機能だけでなく、<br class="gene-soft-break">自律神経、血圧調整、首肩の筋緊張、不安反応と重なって感じられることがあります。<br>心拍変動を用いた研究では、<br class="gene-soft-break">身体刺激と自律神経活動の関係も検討されています。</p></div>
 </details>
-<div class="gene-medical-safety-note dizziness-fade" role="note"><p>研究知見はあくまで身体を理解するための参考であり、診断や治癒を保証するものではありません。症状が強い場合や急な変化がある場合は医療機関での確認を優先してください。</p></div>
+<div class="gene-medical-safety-note dizziness-fade" role="note"><p>研究知見はあくまで身体を理解するための参考であり、<br class="gene-soft-break">診断や治癒を保証するものではありません。<br>症状が強い場合や急な変化がある場合は医療機関での確認を優先してください。</p></div>
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="clinic_view" data-accordion-group="symptom_explanation">
   <summary><h2>当院の見立て</h2></summary>
-  <div class="gene-content-accordion__body"><p>症状そのものだけを見るのではなく、首肩の緊張、呼吸、腹部、姿勢、睡眠、生活リズム、自律神経の反応を確認します。<br><br>一つの原因に決めつけず、現在の身体がどこで無理をしているのかを整理します。</p></div>
+  <div class="gene-content-accordion__body"><p>気になる症状に加えて、首や肩の緊張、呼吸、お腹の状態、姿勢、睡眠、生活リズム、自律神経の反応を確認します。</p>
+  <p>原因を一つに決めつけず、どこに負担がかかっているのかを整理します。</p></div>
 </details>
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="treatment_policy" data-accordion-group="symptom_explanation">
   <summary><h2>施術の考え方</h2></summary>
-  <div class="gene-content-accordion__body"><p>首だけを強く触るのではなく、背中・呼吸・腹部・足元まで含めて確認し、防御反応が起こりにくい刺激量で整えていきます。<br><br>強い刺激や無理な矯正ではなく、身体が防御反応を起こしにくい範囲で調整します。</p></div>
+  <div class="gene-content-accordion__body"><p>首だけを強く触るのではなく、<br class="gene-soft-break">背中・呼吸・腹部・足元まで含めて確認し、防御反応が起こりにくい刺激量で整えていきます。</p>
+  <p>強い刺激や無理な矯正は避け、<br class="gene-soft-break">体が防御反応を起こしにくい範囲で調整します。</p></div>
 </details>
-  <div class="menu-card dizziness-fade"><h2>このような方に</h2><p>・検査では異常がないのにめまいが続く<br>
-      ・不安感や動悸を伴うことがある<br>
-      ・外出や仕事に支障が出ている<br>
-      ・自律神経の乱れを指摘されたことがある</p></div>
-  <div class="menu-card dizziness-fade"><h2>ご案内</h2><p>症状の経過や感じ方には個人差があります。<br>現在の状態を確認した上で、無理のない範囲で進めていきます。</p></div>
-  <div class="menu-card dizziness-fade"><h2>めまいのよくある質問</h2><p>よくいただくご質問をまとめました。<br>症状の出方には個人差がありますので、現在の状態に合わせて確認していきます。</p></div>
+  <div class="menu-card dizziness-fade"><h2>このような方に</h2><ul class="gene-symptom-points" role="list">
+    <li>・検査では異常がないのにめまいが続く</li>
+    <li>・不安感や動悸を伴うことがある</li>
+    <li>・外出や仕事に支障が出ている</li>
+    <li>・自律神経の乱れを指摘されたことがある</li>
+  </ul></div>
+  <div class="menu-card dizziness-fade"><h2>ご案内</h2><p>症状の経過や感じ方には個人差があります。<br>今の状態を確認してから、無理のない範囲で進めます。</p></div>
+  <div class="menu-card dizziness-fade"><h2>めまいのよくある質問</h2><p>よくいただく質問をまとめました。<br>症状の出方には個人差があるため、今の状態に合わせて確認します。</p></div>
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_01" data-accordion-group="symptom_faq">
   <summary><h2>病院で異常なしと言われた<wbr><span class="gene-nowrap">めまい</span>でも相談できますか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>ご相談いただけます。検査で大きな異常がない場合でも、身体の緊張、自律神経、睡眠、ストレス、姿勢などが重なって不調が続くことがあります。</p></div>
+  <div class="gene-content-accordion__body"><p>ご相談いただけます。<br>検査で大きな異常がない場合でも、身体の緊張、自律神経、睡眠、ストレス、姿勢などが重なって不調が続くことがあります。</p></div>
 </details>
 
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_02" data-accordion-group="symptom_faq">
   <summary><h2>めまいと自律神経は関係ありますか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>関係することがあります。自律神経は呼吸、循環、消化、睡眠、筋緊張などに関わるため、症状の背景として確認することがあります。</p></div>
+  <div class="gene-content-accordion__body"><p>関係することがあります。<br>自律神経は呼吸、循環、消化、睡眠、筋緊張などに関わるため、<br class="gene-soft-break">症状の背景として確認することがあります。</p></div>
 </details>
 
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_03" data-accordion-group="symptom_faq">
   <summary><h2>東洋医学ではどのように考えますか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>症状名だけで判断せず、気血水、五臓、冷え・熱、緊張、胃腸の状態などを見ながら、身体全体の偏りとして整理します。</p></div>
+  <div class="gene-content-accordion__body"><p>症状名だけで判断せず、気血水、五臓、冷え・熱、緊張、胃腸の状態などを見ながら、<br class="gene-soft-break">身体全体の偏りとして整理します。</p></div>
 </details>
 
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_04" data-accordion-group="symptom_faq">
   <summary><h2>施術は強い刺激ですか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>強い刺激や無理な矯正は行いません。お身体の反応を確認しながら、負担の少ない範囲で調整します。</p></div>
+  <div class="gene-content-accordion__body"><p>強い刺激や無理な矯正は行いません。<br>お身体の反応を確認しながら、負担の少ない範囲で調整します。</p></div>
 </details>
 
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_05" data-accordion-group="symptom_faq">
   <summary><h2>薬や病院の治療と併用できますか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>併用していただけます。急な悪化や強い症状がある場合は、まず医療機関での確認を優先してください。</p></div>
+  <div class="gene-content-accordion__body"><p>併用していただけます。<br>急な悪化や強い症状がある場合は、<br class="gene-soft-break">まず医療機関での確認を優先してください。</p></div>
 </details>
 
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_06" data-accordion-group="symptom_faq">
   <summary><h2>何回くらい通えばいいですか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>症状の出方や生活習慣によって異なります。初回時に状態を確認し、現実的な見通しをお伝えします。</p></div>
+  <div class="gene-content-accordion__body"><p>症状の出方や生活習慣によって異なります。<br>初回に状態を確認し、今後の見通しをお伝えします。</p></div>
 </details>
   <div class="menu-card dizziness-fade">
     <h2>関連する症状</h2>
@@ -539,8 +552,8 @@ body.symptom-page .dizziness-links{
   </div>
 
   <section class="gene-compact-life-card dizziness-fade" aria-labelledby="gene-compact-life-title">
-    <h2 id="gene-compact-life-title">整体は<span>身体を整えるきっかけ</span>です</h2>
-    <p>症状だけを見るのではなく、生活習慣と身体全体の状態を合わせて確認し、整いやすい状態を目指します。</p>
+    <h2 id="gene-compact-life-title"><span>整体は身体を整える</span><span>きっかけです</span></h2>
+    <p>症状に加え、<span>生活習慣と体全体の状態を確認し、</span><br class="gene-soft-break"><span>体が整いやすい</span><span>状態を目指します。</span></p>
 
     <div class="gene-compact-life-flow" aria-label="生活習慣と整体の考え方">
       <div class="gene-compact-life-box">
@@ -571,8 +584,8 @@ body.symptom-page .dizziness-links{
 
 
   <div class="menu-card dizziness-fade">
-    <h2>どの症状として相談すればいいか迷う方へ</h2>
-    <p>現在の状態を整理するところからでも大丈夫です。<br>症状名がはっきりしなくてもご相談いただけます。</p>
+    <h2><span class="gene-phrase">どの症状として</span><span class="gene-phrase">相談すればいいか</span><span class="gene-phrase">迷う方へ</span></h2>
+    <p>症状名がはっきりしなくても大丈夫です。<br>今どんなことで困っているか、一緒に整理します。</p>
     <p style="text-align:center; margin-top:18px;"><a href="https://lin.ee/6bBKc67" class="map-open-btn gene-cta-two-line" target="_blank" rel="noopener"><span class="gene-cta-two-line__main">まずは相談してみる</span><span class="gene-cta-two-line__sub">LINEでご相談いただけます</span></a></p>
   </div>
 </div>
@@ -580,7 +593,8 @@ body.symptom-page .dizziness-links{
   大阪 自律神経専門整体院 gene<br>
   営業時間：11:00〜21:00（不定休）<br>
   ※営業日・営業時間の最新情報は、<a href="https://maps.app.goo.gl/irwV21CuNiJU9jrZ7" target="_blank" rel="noopener noreferrer" style="color:#d9c17e;text-decoration:underline;text-underline-offset:3px;">Googleマップの当院ページ</a>をご確認ください。<br>
-  最終受付：初診 20:00 / 二回目以降 20:30<br>
+  最終のご予約枠：初回20:00／再来20:30<br>
+  当日分のLINE予約受付は18:00まで<br>
   <span class="address"><span class="address-line1">住所：大阪市中央区南船場1-10-12</span><span class="address-line2">ラインビルド南船場703</span></span><br>
   © gene. All Rights Reserved.
 </footer>
@@ -589,7 +603,6 @@ body.symptom-page .dizziness-links{
 window.addEventListener("load", () => {
   const breadcrumb = document.querySelector(".breadcrumb, .breadcrumb-fixed");
   const rsvBtn = document.querySelector(".reserve-btn-sub");
-  const bgLogo = document.getElementById("global-logo-bg");
   const hamburgerBtn = document.getElementById("hamburger-btn");
   const pcSideNav = document.querySelector(".gene-pc-side-nav");
   const menuPanel = document.getElementById("hamburger-menu");
@@ -598,7 +611,6 @@ window.addEventListener("load", () => {
     if (breadcrumb) breadcrumb.classList.add("show");
     if (hamburgerBtn) hamburgerBtn.classList.add("show");
     if (rsvBtn) rsvBtn.classList.add("show");
-    if (bgLogo) bgLogo.classList.add("fade-in");
     if (pcSideNav) pcSideNav.classList.add("show");
     fadeItems.forEach(el=>{el.classList.add("show");});
   }, 450);
@@ -623,7 +635,7 @@ window.addEventListener("load", () => {
 
 <script src="assets/js/line-click-tracking.js"></script>
 
-<script src="assets/js/gene-global-header.js?v=20260722-4"></script>
-  <script src="assets/js/gene-mobile-journey-nav.js?v=20260722-3"></script>
+<script src="assets/js/gene-global-header.js?v=20261215-theme"></script>
+  <script src="assets/js/gene-mobile-journey-nav.js?v=journey-1"></script>
 </body>
 </html>

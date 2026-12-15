@@ -45,7 +45,7 @@ if (
   
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="大阪市中央区・南船場の自律神経専門整体院 geneへのアクセス案内。最寄り駅、道順、院内までの行き方をご確認いただけます。">
+<meta name="description" content="大阪 自律神経専門整体院 geneは、大阪市中央区南船場・長堀橋駅から徒歩約5分。営業時間は11:00〜21:00（完全予約制）。地図、ビル入口から院内までの道順、LINE予約をご案内します。">
 
 <link rel="canonical" href="https://gene-seitai.com/access.html">
 <meta property="og:title" content="アクセス・営業時間｜長堀橋駅徒歩約5分｜大阪 自律神経専門整体院 gene">
@@ -904,7 +904,7 @@ if (
 
 .access-hours-list{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
   max-width:860px;
   margin:0 auto;
@@ -1238,12 +1238,88 @@ if (
 <link rel="stylesheet" href="assets/css/gene-text-control.css">
 <link rel="stylesheet" href="assets/css/gene-global-header.css?v=20260722-4">
   <link rel="stylesheet" href="assets/css/gene-mobile-journey-nav.css?v=20260722-2">
+<link rel="stylesheet" href="assets/css/gene-renewal.css?v=20261215-theme">
+<link id="gene-mobile-dark-styles" rel="stylesheet" href="assets/css/gene-mobile-dark.css" media="(max-width: 768px) and (prefers-color-scheme: dark)" blocking="render">
+<script src="assets/js/gene-display-theme.js" blocking="render"></script>
+<link rel="stylesheet" href="assets/css/gene-wide.css?v=20261213-2" media="(min-width: 1440px)">
+<style>
+.access-location-card,
+.access-parking-card {
+  text-align: left;
+}
+
+.access-location-card h2,
+.access-parking-card h2 {
+  margin: 0 0 8px;
+  text-align: left;
+}
+
+.access-location-card .gene-quick-info,
+.access-parking-card p {
+  margin: 0;
+}
+
+.access-location-card .map-frame {
+  margin-block-start: 16px;
+}
+
+.access-location-card .map-frame iframe {
+  display: block;
+  max-inline-size: 100%;
+}
+
+@media (min-width: 1200px) {
+  .access-location-card {
+    display: grid;
+    grid-template-areas:
+      "heading heading"
+      "details map";
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: clamp(24px, 3vw, 40px);
+    align-items: start;
+  }
+
+  .access-location-card > h2 { grid-area: heading; }
+
+  .access-location-card > .gene-quick-info {
+    grid-area: details;
+    align-self: center;
+  }
+
+  .access-location-card > .map-frame {
+    grid-area: map;
+    margin-block-start: 0;
+  }
+
+  .access-location-card .map-frame iframe {
+    height: 235px;
+  }
+}
+
+@media (max-width: 768px) {
+  #hours .access-hours-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #hours .access-hours-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: stretch;
+    column-gap: 12px;
+  }
+
+  html body #hours .access-hours-item dt { text-align: start !important; }
+
+  html body #hours .access-hours-item dd {
+    text-align: end !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+</style>
 </head>
 <body class="subpage">
 
-<div id="global-logo-bg" class="fade-start">
-  <img src="assets/img/logo.svg" alt="">
-</div>
 
 <!-- パンくず -->
 <a href="https://lin.ee/6bBKc67" class="reserve-btn-sub hidden" target="_blank">空き状況<br>を見る</a>
@@ -1280,12 +1356,29 @@ if (
 
 <div class="menu-container">
 
+<section class="menu-card access-location-card" aria-labelledby="access-location-title">
+  <h2 id="access-location-title">所在地</h2>
+  <div class="gene-quick-info">
+    <p>大阪市中央区南船場1-10-12<br>ラインビルド南船場703</p>
+    <a href="https://maps.app.goo.gl/irwV21CuNiJU9jrZ7" target="_blank" rel="noopener noreferrer">Googleマップで場所を確認する</a>
+  </div>
+  <div class="map-frame">
+    <iframe
+      title="大阪 自律神経専門整体院 geneの所在地地図"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282.2342003427737!2d135.50825!3d34.67695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f15.2!3m3!1m2!1s0x6000e7257425c235%3A0xf4e07b187adda1ad!2z5pel5pys44CB5aSn6Ziq5bqc56aP5bC-5YyW5Ye65YmN5rW35L-d!5e0!3m2!1sja!2sjp!4v1763599999999!5m2!1sja!2sjp"
+      width="100%"
+      height="260"
+      style="border:0; border-radius:12px;"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
 <!-- 最寄駅 -->
 <div class="menu-card card-hidden access-station-card">
-  <h2>最寄駅</h2>
-  <p class="access-station-lead">
-    長堀橋駅・松屋町駅・心斎橋駅からご来院いただけます。
-  </p>
+  <h2 id="access-station-title">最寄駅</h2>
+  <p class="access-station-lead">長堀橋駅、松屋町駅、心斎橋駅からお越しいただけます。</p>
 
   <div class="access-station-visual" aria-label="大阪 自律神経専門整体院 geneの最寄駅">
     <div class="access-station-item">
@@ -1317,68 +1410,45 @@ if (
   </div>
 </div>
 
+<section class="menu-card access-parking-card" aria-labelledby="access-parking-title">
+  <h2 id="access-parking-title">駐車場・駐輪場</h2>
+  <p>当院専用の駐車場・駐輪場はございません。お車でお越しの方は近隣のコインパーキングを、自転車でお越しの方は近隣の駐輪場をご利用ください。</p>
+</section>
+
 <!-- 建物入口から院内まで -->
-  <div class="menu-card card-hidden access-guide-card">
+  <div id="building" class="menu-card card-hidden access-guide-card">
     <h2>建物入口から院内まで</h2>
-    <p class="access-guide-lead">
-      ビル到着後は、以下の写真を目印にお進みください。<br>
-      入口、エレベーター、703号室のインターホンまで順番にご確認いただけます。
-    </p>
+    <p class="access-guide-lead">ビルに着いたら、写真を目印にお進みください。<br>入口からエレベーター、703号室のインターホンまで、順番にご案内します。</p>
 
     <div class="access-guide-grid" aria-label="geneまでの建物内アクセス案内">
       <figure class="access-guide-item">
-        <img src="assets/img/gene-building-guide.webp" alt="geneが入るビル外観と入口の案内" width="1200" height="1600" loading="lazy">
+        <div class="access-photo-frame"><img src="assets/img/gene-building-guide-annotated.webp" alt="geneが入るビル外観と入口の案内" width="1200" height="1600" loading="lazy"></div>
         <figcaption><strong>1. ビル入口</strong><br>1階のあい歯科様の右側が入口です。</figcaption>
       </figure>
 
       <figure class="access-guide-item">
-        <img src="assets/img/gene-building-entrance-guide.webp" alt="ビル入口から奥のエレベーターへ進む案内" width="1536" height="2048" loading="lazy">
+        <div class="access-photo-frame"><img src="assets/img/gene-building-entrance-guide-annotated.webp" alt="ビル入口から奥のエレベーターへ進む案内" width="1536" height="2048" loading="lazy"></div>
         <figcaption><strong>2. 建物内通路</strong><br>扉の奥にエレベーターがあります。</figcaption>
       </figure>
 
       <figure class="access-guide-item">
-        <img src="assets/img/gene-elevator-hall-guide.webp" alt="エレベーターホールで7階へ上がる案内" width="630" height="840" loading="lazy">
+        <div class="access-photo-frame"><img src="assets/img/gene-elevator-hall-guide-annotated.webp" alt="エレベーターホールで7階へ上がる案内" width="630" height="840" loading="lazy"></div>
         <figcaption><strong>3. エレベーター</strong><br>エレベーターで7階へお上がりください。</figcaption>
       </figure>
 
       <figure class="access-guide-item">
-        <img src="assets/img/gene-door-guide.webp" alt="703号室geneの玄関とインターホン案内" width="1536" height="2048" loading="lazy">
+        <div class="access-photo-frame"><img src="assets/img/gene-703-intercom-guide-annotated.webp" alt="703号室geneの玄関とインターホン案内" width="1536" height="2048" loading="lazy"></div>
         <figcaption><strong>4. 703号室</strong><br>到着されましたらインターホンを押してください。</figcaption>
       </figure>
     </div>
   </div>
 
-  <!-- MAP -->
-  <div class="menu-card card-hidden">
-
-    <div class="map-frame">
-  <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282.2342003427737!2d135.50825!3d34.67695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f15.2!3m3!1m2!1s0x6000e7257425c235%3A0xf4e07b187adda1ad!2z5pel5pys44CB5aSn6Ziq5bqc56aP5bC-5YyW5Ye65YmN5rW35L-d!5e0!3m2!1sja!2sjp!4v1763599999999!5m2!1sja!2sjp"
-    width="100%"
-    height="260"
-    style="border:0; border-radius:12px;"
-    allowfullscreen
-    loading="lazy">
-  </iframe>
-</div>
-
-    <p style="text-align:center; margin-top:16px;">
-      <a href="https://www.google.com/maps/place/%E5%A4%A7%E9%98%AA+%E8%87%AA%E5%BE%8B%E7%A5%9E%E7%B5%8C%E5%B0%82%E9%96%80%E6%95%B4%E4%BD%93%E9%99%A2+gene/@34.6754976,135.5086321,21z/data=!4m6!3m5!1s0x6000e7257425c235:0xf4e07b187adda1ad!8m2!3d34.6754694!4d135.5085652!16s%2Fg%2F11yql9gnks?hl=ja&entry=ttu&g_ep=EgoyMDI1MTIwOC4wIKXMDSoASAFQAw%3D%3D"
-   class="map-open-btn"
-   target="_blank">
-  Google MAPで見る
-</a>
-
-    </p>
-
-  </div>
-
 <!-- 営業時間 -->
-<div class="menu-card card-hidden access-hours-card">
+<div id="hours" class="menu-card card-hidden access-hours-card">
   <h2>営業時間</h2>
 
   <div class="access-hours-content">
-    <div class="access-hours-summary" aria-label="営業時間は11時から21時まで">
+    <div class="access-hours-summary" aria-label="営業時間は11時から21時まで、不定休">
       <span class="access-hours-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
@@ -1388,23 +1458,27 @@ if (
       <span class="access-hours-primary">
         <span class="access-hours-label">OPEN</span>
         <strong class="access-hours-time">11:00〜21:00</strong>
+        <span class="access-hours-days">営業日　<strong>不定休</strong></span>
       </span>
     </div>
 
     <dl class="access-hours-list">
       <div class="access-hours-item">
-        <dt>営業日</dt>
-        <dd>不定休</dd>
-      </div>
-      <div class="access-hours-item">
-        <dt>初診 最終受付</dt>
+        <dt>初回の最終ご予約枠</dt>
         <dd>20:00</dd>
       </div>
       <div class="access-hours-item">
-        <dt>二回目以降 最終受付</dt>
+        <dt>再来の最終ご予約枠</dt>
         <dd>20:30</dd>
       </div>
     </dl>
+
+    <section class="access-line-booking" id="line-booking" aria-labelledby="access-line-booking-title">
+      <h3 id="access-line-booking-title">LINEでのご予約について</h3>
+      <p>営業時間は11:00〜21:00（完全予約制）です。<br>初めての方も、すでに通院されている方も、当日分のLINE予約受付は18:00までです。</p>
+      <p>翌日以降のご予約希望は、時間を問わずLINEでお送りいただけます。<br>21:00以降に届いたメッセージには、<br class="gene-soft-break">翌営業日の営業時間内に順次お返事します。</p>
+      <p>翌営業日の13:00より前に来院をご希望の場合は、<br class="gene-soft-break">前営業日の21:00より前にご連絡ください。<br>当院から日時確定の返信が届くと、ご予約が成立します。</p>
+    </section>
 
     <p class="access-hours-note">
       ※営業日・営業時間の最新情報は、<a href="https://maps.app.goo.gl/irwV21CuNiJU9jrZ7" target="_blank" rel="noopener noreferrer" style="color:#d9c17e;text-decoration:underline;text-underline-offset:3px;">Googleマップの当院ページ</a>をご確認ください。<br>
@@ -1418,7 +1492,8 @@ if (
   大阪 自律神経専門整体院 gene<br>
   営業時間：11:00〜21:00（不定休）<br>
   ※営業日・営業時間の最新情報は、<a href="https://maps.app.goo.gl/irwV21CuNiJU9jrZ7" target="_blank" rel="noopener noreferrer" style="color:#d9c17e;text-decoration:underline;text-underline-offset:3px;">Googleマップの当院ページ</a>をご確認ください。<br>
-  最終受付：初診 20:00 / 二回目以降 20:30<br>
+  最終のご予約枠：初回20:00／再来20:30<br>
+  当日分のLINE予約受付は18:00まで<br>
 
   <span class="address">
     <span class="address-line1">住所：大阪市中央区南船場1-10-12</span>
@@ -1435,7 +1510,6 @@ window.addEventListener("load", () => {
   const menuContainer = document.querySelector(".menu-container");
   const breadcrumb = document.querySelector(".breadcrumb, .breadcrumb-fixed");
   const rsvBtn = document.querySelector(".reserve-btn-sub");
-  const bgLogo = document.getElementById("global-logo-bg");
   const cards = document.querySelectorAll(".card-hidden, .menu-card");
   const hamburgerBtn = document.getElementById("hamburger-btn");
   const pcSideNav = document.querySelector(".gene-pc-side-nav");
@@ -1448,7 +1522,6 @@ window.addEventListener("load", () => {
     }
     if (hamburgerBtn) hamburgerBtn.classList.add("show");
     if (rsvBtn) rsvBtn.classList.add("show");
-    if (bgLogo) bgLogo.classList.add("fade-in");
     if (pcSideNav) pcSideNav.classList.add("show");
     if (pageTitle) pageTitle.classList.add("show");
     if (menuContainer) menuContainer.querySelectorAll(".menu-card").forEach(card => card.classList.add("show"));
@@ -1505,74 +1578,11 @@ window.addEventListener("load", () => {
 
 
 
-<script>
-(function () {
-  var params = new URLSearchParams(window.location.search);
 
-  if (params.get("internal") === "true") {
-    localStorage.setItem("internalUser", "true");
-  }
-
-  if (params.get("internal") === "false") {
-    localStorage.removeItem("internalUser");
-  }
-
-
-  function isLocalPreview() {
-    var host = window.location.hostname;
-
-    return (
-      window.location.protocol === "file:" ||
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host === "::1" ||
-      /^192\.168\./.test(host) ||
-      /^10\./.test(host) ||
-      /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(host)
-    );
-  }
-
-  if (isLocalPreview()) {
-    return;
-  }
-
-  var isInternal = localStorage.getItem("internalUser") === "true";
-
-  if (isInternal) {
-    return;
-  }
-
-  var page = window.location.pathname.split("/").pop() || "index.html";
-  var storageKey = page.replace(/[^a-z0-9_-]/gi, "_") + "_notify_last_sent";
-  var now = Date.now();
-  var lastSent = Number(localStorage.getItem(storageKey) || 0);
-  var oneHour = 60 * 60 * 1000;
-
-  if (now - lastSent < oneHour) {
-    return;
-  }
-
-  localStorage.setItem(storageKey, String(now));
-
-  fetch(
-    "https://script.google.com/macros/s/AKfycbyzDrbDgk6Hqkl8n-0PToOPC5oisxZscgAZupO_Gqjm3YLYhvQanuuvtp7leo2RmwLk/exec",
-    {
-      method: "POST",
-      body: JSON.stringify({
-        page: page,
-        url: window.location.href,
-        referrer: document.referrer || "直接アクセス / 不明",
-        userAgent: navigator.userAgent,
-        internal: false
-      })
-    }
-  );
-})();
-</script>
 
 <script src="assets/js/line-click-tracking.js"></script>
 
-<script src="assets/js/gene-global-header.js?v=20260722-5"></script>
-  <script src="assets/js/gene-mobile-journey-nav.js?v=20260722-4"></script>
+<script src="assets/js/gene-global-header.js?v=20261215-theme"></script>
+  <script src="assets/js/gene-mobile-journey-nav.js?v=journey-1"></script>
 </body>
 </html>

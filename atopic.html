@@ -868,7 +868,7 @@ body.symptom-page .dizziness-links{
       "name": "何回くらい通えばいいですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "症状の出方や生活習慣によって異なります。初回時に状態を確認し、現実的な見通しをお伝えします。"
+        "text": "症状の出方や生活習慣によって異なります。初回に状態を確認し、今後の見通しをお伝えします。"
       }
     }
   ]
@@ -884,7 +884,7 @@ body.symptom-page .dizziness-links{
     display:inline;
   }
 
-  body.atopic-page .menu-card,
+  body.atopic-page .menu-card:not(details),
   body.atopic-page .dizziness-intro-card,
   body.atopic-page .gene-check-invite,
   body.atopic-page .atopic-case1-compare,
@@ -949,9 +949,12 @@ body.symptom-page .dizziness-links{
 <script src="assets/js/gene-content-accordion.js" defer></script>
 <link rel="stylesheet" href="assets/css/gene-global-header.css?v=20260722-4">
   <link rel="stylesheet" href="assets/css/gene-mobile-journey-nav.css?v=20260722-2">
+<link rel="stylesheet" href="assets/css/gene-renewal.css?v=20261215-theme">
+<link id="gene-mobile-dark-styles" rel="stylesheet" href="assets/css/gene-mobile-dark.css" media="(max-width: 768px) and (prefers-color-scheme: dark)" blocking="render">
+<script src="assets/js/gene-display-theme.js" blocking="render"></script>
+<link rel="stylesheet" href="assets/css/gene-wide.css?v=20261213-2" media="(min-width: 1440px)">
 </head>
 <body class="subpage symptom-page atopic-page">
-<div id="global-logo-bg"><img src="assets/img/logo.svg" alt=""></div>
 <nav class="breadcrumb-fixed hidden"><a href="/">ホーム</a> ＞ <span>アトピー・皮膚症状でお悩みの方へ</span></nav>
 <a href="https://lin.ee/6bBKc67" class="reserve-btn-sub hidden" target="_blank" rel="noopener">空き状況<br>を見る</a>
 <button id="hamburger-btn" class="hamburger-btn">≡</button>
@@ -974,34 +977,39 @@ body.symptom-page .dizziness-links{
   <a href="voice.html">院内・改善写真</a>
 </nav>
 
-<h1 class="page-title dizziness-fade">大阪でアトピー・皮膚症状に<span class="symptom-sp-br"><br></span>お悩みの方へ</h1>
-<p class="dizziness-lead dizziness-fade">薬だけでは波が戻る、ストレスや睡眠で肌の状態が揺れやすい方へ。皮膚だけでなく、身体全体の状態から確認します。</p>
+<h1 class="page-title dizziness-fade">大阪でアトピー・皮膚症状にお悩みの方へ</h1>
+<p class="dizziness-lead dizziness-fade"><span class="gene-sentence">薬を使っていても肌の調子に波がある。</span><br><span class="gene-sentence">ストレスや睡眠で状態が変わりやすい方へ。</span><br><span class="gene-sentence">皮膚に加えて、体全体の状態を確認します。</span></p>
 <div class="dizziness-intro-card dizziness-fade">
-  <p>
-アトピーや慢性的な皮膚症状は、皮膚表面の問題だけでなく、かゆみによる睡眠低下、ストレス反応、胃腸の状態、冷えや緊張などが複雑に関わることがあります。<br>
-<br>
-当院では、病院や薬を否定するのではなく、薬だけでは不安が残る方のために、呼吸・循環・睡眠・食事・筋緊張・自律神経の偏りを確認しながら、負担の少ない範囲で身体全体を整えていきます。
-  </p>
+  <p>アトピーや慢性的な皮膚症状には、<br class="gene-soft-break"><span class="gene-wide-clause">かゆみで十分に眠れないこと、ストレスへの反応、</span><span class="gene-wide-clause">胃腸の状態、冷えや緊張などが関わることがあります。</span></p>
+  <p>病院での治療や薬についても尊重しています。<br>薬だけでは不安が残る方に、呼吸、循環、睡眠、食事、筋肉の緊張、自律神経の偏りを確認しながら、<br class="gene-soft-break">負担の少ない範囲で体全体を整えていきます。</p>
   <ul class="atopic-hero-points">
     <li>薬を続けているが、赤みやかゆみの波が戻りやすい</li>
     <li>かゆみで眠りが浅く、疲労やストレスで悪化しやすい</li>
     <li>病院の治療と併用しながら、体質面も見直したい</li>
     <li>薬だけに頼らない方向性を、身体全体から相談したい</li>
   </ul>
-  <p class="atopic-hero-note">※医療機関での治療やお薬を否定するものではありません。お薬の変更・中止は医師の指示に従ってください。</p>
+  <p class="atopic-hero-note">※医療機関での治療やお薬を否定するものではありません。<br>お薬の変更・中止は医師の指示に従ってください。</p>
 </div>
+<section class="gene-symptom-visit" aria-labelledby="gene-symptom-visit-title">
+  <h2 id="gene-symptom-visit-title">初回のご案内</h2>
+  <p><span class="gene-phrase">いつ頃から不調が続いているか、</span><span class="gene-phrase">どんなときに気になるかを伺い、</span><span class="gene-phrase">体の状態を確認します。</span></p>
+  <p class="gene-first-visit-price">初回 <strong>3,300円（税込）</strong>・約60分</p>
+  <div class="gene-symptom-visit__actions">
+    <a href="https://lin.ee/6bBKc67" class="gene-journey-action gene-journey-action--primary" target="_blank" rel="noopener">LINEで相談する</a>
+    <a href="./#gene-first-visit-flow" class="gene-journey-action">初回の流れを見る</a>
+  </div>
+</section>
 <div class="dizziness-links dizziness-fade">
   <a href="#atopic-case-links">改善例を見る</a>
   <a href="voice.html">経過写真を見る</a>
   <a href="menu.html">施術内容・料金を見る</a>
-  <a href="https://lin.ee/6bBKc67" target="_blank" rel="noopener">LINEで相談する</a>
 </div>
 
 <section class="atopic-case1-compare dizziness-fade" aria-labelledby="atopic-case1-compare-title">
     <h2 id="atopic-case1-compare-title">改善写真・経過の一例</h2>
     <p class="atopic-case1-compare__lead">
-      実際の変化は一人ひとり異なりますが、<br>
-      皮膚の状態だけでなく、睡眠・緊張・呼吸・疲労の出方も含めて経過を確認しています。
+      実際の変化は一人ひとり異なりますが、<br class="gene-soft-break">
+      皮膚の状態だけでなく、<br class="gene-soft-break">睡眠・緊張・呼吸・疲労の出方も含めて経過を確認しています。
     </p>
 
     <div class="atopic-case1-compare__grid">
@@ -1048,7 +1056,7 @@ body.symptom-page .dizziness-links{
       </div>
     </div>
 
-    <p class="atopic-case1-compare__note">※写真は経過の一例です。得られる結果には個人差があります。</p>
+    <p class="atopic-case1-compare__note">写真は経過の一例です。<br>変化には個人差があります。</p>
     <div class="atopic-case1-compare__actions">
       <a href="case1.html">全身アトピーの改善例を見る</a>
       <a href="#atopic-case-links">他の改善例も見る</a>
@@ -1057,75 +1065,76 @@ body.symptom-page .dizziness-links{
   </section>
 
 <section class="gene-check-invite dizziness-fade" aria-labelledby="gene-check-invite-title">
-  <h2 id="gene-check-invite-title">現在の状態を確認したい方へ</h2>
-  <p>現在の不調が、<br>
-睡眠・ストレス・胃腸・呼吸など、<br>
-どの負担と重なりやすいかを<br>
-無料・登録なしで簡易的に確認できます。<br><br>
-
-来院時には82項目(3分程度)の詳細チェックを行い、<br>
-現在の状態をより詳しく確認できます。</p>
+  <h2 id="gene-check-invite-title"><span class="gene-check-title-phrase">15問で</span><span class="gene-check-title-phrase">今の状態を振り返る</span></h2>
+  <p><span class="gene-phrase">睡眠やストレス、</span><span class="gene-phrase">胃腸の調子、呼吸など、</span><br class="gene-soft-break"><span class="gene-phrase">今の不調と一緒に</span><span class="gene-phrase">気になっていることを</span><span class="gene-phrase">15問で振り返れます。</span><br>無料で、登録もいりません。</p>
+  <p><span class="gene-phrase">来院時には、</span><span class="gene-phrase">82項目（約3分）のチェックで</span><span class="gene-phrase">今の状態をより詳しく確認します。</span></p>
   <div class="gene-check-invite__actions">
-    <a href="check.html?from=atopic.html" class="gene-check-btn" onclick="if(typeof gtag==='function'){gtag('event','quick_check_entry_click',{event_category:'gene_quick_check',source_page:location.pathname.split('/').pop()||'index.html'});}">自律神経チェックを行う</a>
+    <a href="check.html?from=atopic.html" class="gene-check-btn">オリジナル15問チェック</a>
   </div>
 </section>
 
 <div class="menu-container">
-  <div class="menu-card dizziness-fade"><h2>来院時によくある状態</h2><p>・かゆみや赤みを繰り返す<br>
-      ・睡眠不足で皮膚症状が悪化しやすい<br>
-      ・ストレスや疲労でかゆみが強くなる<br>
-      ・胃腸の不調や冷えを伴う</p></div>
+  <div class="menu-card dizziness-fade"><h2>来院時によくある状態</h2><ul class="gene-symptom-points" role="list">
+    <li>・かゆみや赤みを繰り返す</li>
+    <li>・睡眠不足で皮膚症状が悪化しやすい</li>
+    <li>・ストレスや疲労でかゆみが強くなる</li>
+    <li>・胃腸の不調や冷えを伴う</li>
+  </ul></div>
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="traditional_view" data-accordion-group="symptom_explanation">
   <summary><h2>東洋医学的な見立て</h2></summary>
-  <div class="gene-content-accordion__body"><p>東洋医学では、皮膚は「肺」や「脾胃」、血の巡り、水分代謝と関わると考えます。熱感が強い場合、乾燥が強い場合、疲労で悪化する場合など、同じ皮膚症状でも背景は一つではありません。</p></div>
+  <div class="gene-content-accordion__body"><p>東洋医学では、皮膚は「肺」や「脾胃」、血の巡り、水分代謝と関わると考えます。<br>熱感が強い場合、乾燥が強い場合、疲労で悪化する場合など、<br class="gene-soft-break">同じ皮膚症状でも背景は一つではありません。</p></div>
 </details>
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="medical_background" data-accordion-group="symptom_explanation">
   <summary><h2>医学的な背景</h2></summary>
-  <div class="gene-content-accordion__body"><p>近年の研究では、皮膚症状とストレス反応、睡眠、炎症、腸内環境、自律神経の関係が注目されています。かゆみで眠れない状態が続くと、回復力や日中の緊張状態にも影響しやすくなります。</p></div>
+  <div class="gene-content-accordion__body"><p>近年の研究では、皮膚症状とストレス反応、睡眠、炎症、腸内環境、自律神経の関係が注目されています。<br>かゆみで眠れない状態が続くと、<br class="gene-soft-break">回復力や日中の緊張状態にも影響しやすくなります。</p></div>
 </details>
-<div class="gene-medical-safety-note dizziness-fade" role="note"><p>研究知見はあくまで身体を理解するための参考であり、診断や治癒を保証するものではありません。症状が強い場合や急な変化がある場合は医療機関での確認を優先してください。</p></div>
+<div class="gene-medical-safety-note dizziness-fade" role="note"><p>研究知見はあくまで身体を理解するための参考であり、<br class="gene-soft-break">診断や治癒を保証するものではありません。<br>症状が強い場合や急な変化がある場合は医療機関での確認を優先してください。</p></div>
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="clinic_view" data-accordion-group="symptom_explanation">
   <summary><h2>当院の見立て</h2></summary>
-  <div class="gene-content-accordion__body"><p>症状そのものだけを見るのではなく、首肩の緊張、呼吸、腹部、姿勢、睡眠、生活リズム、自律神経の反応を確認します。<br><br>一つの原因に決めつけず、現在の身体がどこで無理をしているのかを整理します。</p></div>
+  <div class="gene-content-accordion__body"><p>気になる症状に加えて、首や肩の緊張、呼吸、お腹の状態、姿勢、睡眠、生活リズム、自律神経の反応を確認します。</p>
+  <p>原因を一つに決めつけず、どこに負担がかかっているのかを整理します。</p></div>
 </details>
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="treatment_policy" data-accordion-group="symptom_explanation">
   <summary><h2>施術の考え方</h2></summary>
-  <div class="gene-content-accordion__body"><p>皮膚を直接強く刺激するのではなく、呼吸・背中・腹部・首肩・下肢の緊張を見ながら、身体が落ち着きやすい状態を目指します。<br><br>強い刺激や無理な矯正ではなく、身体が防御反応を起こしにくい範囲で調整します。</p></div>
+  <div class="gene-content-accordion__body"><p>皮膚を直接強く刺激するのではなく、呼吸・背中・腹部・首肩・下肢の緊張を見ながら、<br class="gene-soft-break">身体が落ち着きやすい状態を目指します。</p>
+  <p>強い刺激や無理な矯正は避け、<br class="gene-soft-break">体が防御反応を起こしにくい範囲で調整します。</p></div>
 </details>
-  <div class="menu-card dizziness-fade"><h2>このような方に</h2><p>・薬だけでは不安が残る<br>
-      ・疲労やストレスで皮膚症状が揺れやすい<br>
-      ・睡眠の質も整えたい<br>
-      ・体質面から見直したい</p></div>
-  <div class="menu-card dizziness-fade"><h2>ご案内</h2><p>症状の経過や感じ方には個人差があります。<br>現在の状態を確認した上で、無理のない範囲で進めていきます。</p></div>
-  <div class="menu-card dizziness-fade"><h2>アトピー・皮膚症状のよくある質問</h2><p>よくいただくご質問をまとめました。<br>症状の出方には個人差がありますので、現在の状態に合わせて確認していきます。</p></div>
+  <div class="menu-card dizziness-fade"><h2>このような方に</h2><ul class="gene-symptom-points" role="list">
+    <li>・薬だけでは不安が残る</li>
+    <li>・疲労やストレスで皮膚症状が揺れやすい</li>
+    <li>・睡眠の質も整えたい</li>
+    <li>・体質面から見直したい</li>
+  </ul></div>
+  <div class="menu-card dizziness-fade"><h2>ご案内</h2><p>症状の経過や感じ方には個人差があります。<br>今の状態を確認してから、無理のない範囲で進めます。</p></div>
+  <div class="menu-card dizziness-fade"><h2>アトピー・皮膚症状のよくある質問</h2><p>よくいただく質問をまとめました。<br>症状の出方には個人差があるため、今の状態に合わせて確認します。</p></div>
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_01" data-accordion-group="symptom_faq">
   <summary><h2>病院で異常なしと言われた<br class="atopic-mobile-break"><span class="gene-nowrap">アトピー</span>でも相談できますか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>ご相談いただけます。検査で大きな異常がない場合でも、身体の緊張、自律神経、睡眠、ストレス、姿勢などが重なって不調が続くことがあります。</p></div>
+  <div class="gene-content-accordion__body"><p>ご相談いただけます。<br>検査で大きな異常がない場合でも、身体の緊張、自律神経、睡眠、ストレス、姿勢などが重なって不調が続くことがあります。</p></div>
 </details>
 
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_02" data-accordion-group="symptom_faq">
   <summary><h2>アトピーと自律神経は<br class="atopic-mobile-break">関係ありますか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>関係することがあります。自律神経は呼吸、循環、消化、睡眠、筋緊張などに関わるため、症状の背景として確認することがあります。</p></div>
+  <div class="gene-content-accordion__body"><p>関係することがあります。<br>自律神経は呼吸、循環、消化、睡眠、筋緊張などに関わるため、<br class="gene-soft-break">症状の背景として確認することがあります。</p></div>
 </details>
 
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_03" data-accordion-group="symptom_faq">
   <summary><h2>東洋医学では<br class="atopic-mobile-break">どのように考えますか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>症状名だけで判断せず、気血水、五臓、冷え・熱、緊張、胃腸の状態などを見ながら、身体全体の偏りとして整理します。</p></div>
+  <div class="gene-content-accordion__body"><p>症状名だけで判断せず、気血水、五臓、冷え・熱、緊張、胃腸の状態などを見ながら、<br class="gene-soft-break">身体全体の偏りとして整理します。</p></div>
 </details>
 
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_04" data-accordion-group="symptom_faq">
   <summary><h2>施術は強い刺激ですか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>強い刺激や無理な矯正は行いません。お身体の反応を確認しながら、負担の少ない範囲で調整します。</p></div>
+  <div class="gene-content-accordion__body"><p>強い刺激や無理な矯正は行いません。<br>お身体の反応を確認しながら、負担の少ない範囲で調整します。</p></div>
 </details>
 
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_05" data-accordion-group="symptom_faq">
   <summary><h2>薬や病院の治療と<br class="atopic-mobile-break">併用できますか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>併用していただけます。急な悪化や強い症状がある場合は、まず医療機関での確認を優先してください。</p></div>
+  <div class="gene-content-accordion__body"><p>併用していただけます。<br>急な悪化や強い症状がある場合は、<br class="gene-soft-break">まず医療機関での確認を優先してください。</p></div>
 </details>
 
   <details class="menu-card dizziness-fade gene-content-accordion" data-gene-accordion data-accordion-id="symptom_faq_06" data-accordion-group="symptom_faq">
   <summary><h2>何回くらい通えばいいですか？</h2></summary>
-  <div class="gene-content-accordion__body"><p>症状の出方や生活習慣によって異なります。初回時に状態を確認し、現実的な見通しをお伝えします。</p></div>
+  <div class="gene-content-accordion__body"><p>症状の出方や生活習慣によって異なります。<br>初回に状態を確認し、今後の見通しをお伝えします。</p></div>
 </details>
   <div class="menu-card dizziness-fade">
     <h2>関連する症状</h2>
@@ -1142,9 +1151,7 @@ body.symptom-page .dizziness-links{
   
   <section class="atopic-case-direct dizziness-fade" id="atopic-case-links" aria-labelledby="atopic-case-direct-title">
     <h2 id="atopic-case-direct-title">アトピー・皮膚症状の<br class="atopic-mobile-break"><span>改善例</span>を見る</h2>
-    <p class="atopic-case-direct__lead">
-      写真だけで判断せず、<br class="atopic-mobile-break">どの部位がどの期間で<br class="atopic-mobile-break">どのように変化しているかを確認できるよう、<br class="atopic-mobile-break">改善例ごとの詳細ページへ進める導線を設けています。
-    </p>
+    <p class="atopic-case-direct__lead">写真を選ぶと、部位ごとに経過を見比べられます。</p>
 
     <div class="atopic-case-direct__grid" aria-label="アトピー・皮膚症状の改善例一覧">
       <a href="case1.html" class="atopic-case-direct__card">
@@ -1159,8 +1166,8 @@ body.symptom-page .dizziness-links{
           </div>
         </div>
         <h3>全身にアトピー症状が出ていた方の改善例</h3>
-        <p class="atopic-case-direct__meta">20代後半男性<br>顔・首・体正面・足首<br>初回〜3か月〜6か月</p>
-        <p class="atopic-case-direct__text">来院前はステロイドを使用。食事指導と整体を併用しながら、複数部位の経過を掲載しています。</p>
+        <p class="atopic-case-direct__meta">顔・首・体正面・足首<br>初回〜3か月〜6か月</p>
+        <p class="atopic-case-direct__text">来院前はステロイドを使用。<br>食事指導と整体を併用しながら、複数部位の経過を掲載しています。</p>
         <span class="atopic-case-direct__more">この改善例を詳しく見る</span>
       </a>
 
@@ -1176,7 +1183,7 @@ body.symptom-page .dizziness-links{
           </div>
         </div>
         <h3>前腕・体幹・脚まわりにアトピー症状が出ていた方の改善例</h3>
-        <p class="atopic-case-direct__meta">20代後半男性<br>前腕・体正面・体背面・脚・足首<br>初回〜3か月〜6か月</p>
+        <p class="atopic-case-direct__meta">前腕・体正面・体背面・脚・足首<br>初回〜3か月〜6か月</p>
         <p class="atopic-case-direct__text">前腕だけでなく、体幹部や下肢も含めた広い範囲の皮膚状態の経過を確認できます。</p>
         <span class="atopic-case-direct__more">この改善例を詳しく見る</span>
       </a>
@@ -1193,19 +1200,19 @@ body.symptom-page .dizziness-links{
           </div>
         </div>
         <h3>腕・足首まわりのアトピー症状の改善例</h3>
-        <p class="atopic-case-direct__meta">30代後半男性<br>前腕前面・前腕背面・右足首・左足首<br>来院初期〜3か月目</p>
-        <p class="atopic-case-direct__text">前腕と足首を中心に、左右の部位ごとの状態変化を比較しやすい形で掲載しています。</p>
+        <p class="atopic-case-direct__meta">前腕前面・前腕背面・右足首・左足首<br>初回〜3か月目</p>
+        <p class="atopic-case-direct__text">前腕の前面・背面と左右の足首を、<br class="gene-soft-break">初回と3か月目の写真で見比べられます。</p>
         <span class="atopic-case-direct__more">この改善例を詳しく見る</span>
       </a>
     </div>
 
-    <p class="atopic-case-direct__note">※写真は経過の一例です。得られる結果には個人差があります。</p>
+    <p class="atopic-case-direct__note">※写真は経過の一例です。<br>得られる結果には個人差があります。</p>
   </section>
 
 
 <section class="gene-compact-life-card dizziness-fade" aria-labelledby="gene-compact-life-title">
-    <h2 id="gene-compact-life-title">整体は<span>身体を整えるきっかけ</span>です</h2>
-    <p>症状だけを見るのではなく、生活習慣と身体全体の状態を合わせて確認し、整いやすい状態を目指します。</p>
+    <h2 id="gene-compact-life-title"><span>整体は身体を整える</span><span>きっかけです</span></h2>
+    <p>症状に加え、<span>生活習慣と体全体の状態を確認し、</span><br class="gene-soft-break"><span>体が整いやすい</span><span>状態を目指します。</span></p>
 
     <div class="gene-compact-life-flow" aria-label="生活習慣と整体の考え方">
       <div class="gene-compact-life-box">
@@ -1237,7 +1244,7 @@ body.symptom-page .dizziness-links{
 
   <div class="menu-card dizziness-fade">
     <h2 style="text-align:center !important;">まずは現在の状態を整理しましょう</h2>
-    <p style="text-align:center !important;">かゆみ・赤み・睡眠・ストレスなど、気になることをそのままお送りください。</p>
+    <p style="text-align:center !important;">かゆみ・赤み・睡眠・ストレスなど、<br class="gene-soft-break">気になることをそのままお送りください。</p>
     <p style="text-align:center !important; margin-top:18px;"><a href="https://lin.ee/6bBKc67" class="map-open-btn gene-cta-two-line" target="_blank" rel="noopener"><span class="gene-cta-two-line__main">まずは相談してみる</span><span class="gene-cta-two-line__sub">LINEでご相談いただけます</span></a></p>
   </div>
 </div>
@@ -1245,7 +1252,8 @@ body.symptom-page .dizziness-links{
   大阪 自律神経専門整体院 gene<br>
   営業時間：11:00〜21:00（不定休）<br>
   ※営業日・営業時間の最新情報は、<a href="https://maps.app.goo.gl/irwV21CuNiJU9jrZ7" target="_blank" rel="noopener noreferrer" style="color:#d9c17e;text-decoration:underline;text-underline-offset:3px;">Googleマップの当院ページ</a>をご確認ください。<br>
-  最終受付：初診 20:00 / 二回目以降 20:30<br>
+  最終のご予約枠：初回20:00／再来20:30<br>
+  当日分のLINE予約受付は18:00まで<br>
   <span class="address"><span class="address-line1">住所：大阪市中央区南船場1-10-12</span><span class="address-line2">ラインビルド南船場703</span></span><br>
   © gene. All Rights Reserved.
 </footer>
@@ -1254,7 +1262,6 @@ body.symptom-page .dizziness-links{
 window.addEventListener("load", () => {
   const breadcrumb = document.querySelector(".breadcrumb, .breadcrumb-fixed");
   const rsvBtn = document.querySelector(".reserve-btn-sub");
-  const bgLogo = document.getElementById("global-logo-bg");
   const hamburgerBtn = document.getElementById("hamburger-btn");
   const menuPanel = document.getElementById("hamburger-menu");
   const pcSideNav = document.querySelector(".gene-pc-side-nav");
@@ -1263,7 +1270,6 @@ window.addEventListener("load", () => {
     if (breadcrumb) breadcrumb.classList.add("show");
     if (hamburgerBtn) hamburgerBtn.classList.add("show");
     if (rsvBtn) rsvBtn.classList.add("show");
-    if (bgLogo) bgLogo.classList.add("fade-in");
     if (pcSideNav) pcSideNav.classList.add("show");
     fadeItems.forEach(el=>{el.classList.add("show");});
   }, 450);
@@ -1287,74 +1293,11 @@ window.addEventListener("load", () => {
 
 
 
-<script>
-(function () {
-  var params = new URLSearchParams(window.location.search);
 
-  if (params.get("internal") === "true") {
-    localStorage.setItem("internalUser", "true");
-  }
-
-  if (params.get("internal") === "false") {
-    localStorage.removeItem("internalUser");
-  }
-
-
-  function isLocalPreview() {
-    var host = window.location.hostname;
-
-    return (
-      window.location.protocol === "file:" ||
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host === "::1" ||
-      /^192\.168\./.test(host) ||
-      /^10\./.test(host) ||
-      /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(host)
-    );
-  }
-
-  if (isLocalPreview()) {
-    return;
-  }
-
-  var isInternal = localStorage.getItem("internalUser") === "true";
-
-  if (isInternal) {
-    return;
-  }
-
-  var page = window.location.pathname.split("/").pop() || "index.html";
-  var storageKey = page.replace(/[^a-z0-9_-]/gi, "_") + "_notify_last_sent";
-  var now = Date.now();
-  var lastSent = Number(localStorage.getItem(storageKey) || 0);
-  var oneHour = 60 * 60 * 1000;
-
-  if (now - lastSent < oneHour) {
-    return;
-  }
-
-  localStorage.setItem(storageKey, String(now));
-
-  fetch(
-    "https://script.google.com/macros/s/AKfycbyzDrbDgk6Hqkl8n-0PToOPC5oisxZscgAZupO_Gqjm3YLYhvQanuuvtp7leo2RmwLk/exec",
-    {
-      method: "POST",
-      body: JSON.stringify({
-        page: page,
-        url: window.location.href,
-        referrer: document.referrer || "直接アクセス / 不明",
-        userAgent: navigator.userAgent,
-        internal: false
-      })
-    }
-  );
-})();
-</script>
 
 <script src="assets/js/line-click-tracking.js"></script>
 
-<script src="assets/js/gene-global-header.js?v=20260722-4"></script>
-  <script src="assets/js/gene-mobile-journey-nav.js?v=20260722-3"></script>
+<script src="assets/js/gene-global-header.js?v=20261215-theme"></script>
+  <script src="assets/js/gene-mobile-journey-nav.js?v=journey-1"></script>
 </body>
 </html>

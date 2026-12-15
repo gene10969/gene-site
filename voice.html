@@ -41,7 +41,7 @@ gtag('config','G-8KPJ55NQMT');
 <meta property="og:url" content="https://gene-seitai.com/voice.html">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/voice-fix.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+<link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css">
 <link rel="stylesheet" href="assets/css/gene-first-view.css">
 <link rel="stylesheet" href="assets/css/gene-quick-check.css">
 
@@ -936,7 +936,7 @@ gtag('config','G-8KPJ55NQMT');
   letter-spacing:.04em;
 }
 
-.voice-intro-head .voice-page-title-sub + h2{
+.voice-intro-head h1 + h2{
   margin:0 0 16px !important;
   color:#f4ead0 !important;
   font-size:clamp(1.35rem,2.6vw,1.85rem) !important;
@@ -956,7 +956,7 @@ gtag('config','G-8KPJ55NQMT');
     margin-bottom:34px !important;
   }
 
-  .voice-intro-head .voice-page-title-sub + h2{
+  .voice-intro-head h1 + h2{
     font-size:1.42rem !important;
     margin-bottom:14px !important;
   }
@@ -1018,13 +1018,162 @@ gtag('config','G-8KPJ55NQMT');
 <link rel="stylesheet" href="assets/css/gene-text-control.css">
 <link rel="stylesheet" href="assets/css/gene-global-header.css?v=20260722-4">
   <link rel="stylesheet" href="assets/css/gene-mobile-journey-nav.css?v=20260722-2">
+<link rel="stylesheet" href="assets/css/gene-renewal.css?v=20261215-theme">
+<link id="gene-mobile-dark-styles" rel="stylesheet" href="assets/css/gene-mobile-dark.css" media="(max-width: 768px) and (prefers-color-scheme: dark)" blocking="render">
+<script src="assets/js/gene-display-theme.js" blocking="render"></script>
+<link rel="stylesheet" href="assets/css/gene-wide.css?v=20261213-2" media="(min-width: 1440px)">
+<style>
+/* 部位ごとの経過写真 */
+html body.voice-page .voice-wrap > .case {
+  box-sizing: border-box;
+  padding: clamp(14px, 2.6vw, 32px) !important;
+  scroll-margin-top: 90px;
+}
+.voice-case-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 4px;
+  margin-bottom: 24px;
+}
+.voice-case-index {
+  display: inline-block;
+  font: 700 .86rem/1.5 var(--gene-sans);
+  letter-spacing: .1em;
+  color: var(--gene-brand);
+  border-bottom: 2px solid var(--gene-brand);
+  padding-bottom: 3px;
+  margin-bottom: 10px;
+}
+html body.voice-page .case .voice-case-heading h2 {
+  margin: 0 !important;
+  font-size: clamp(1.25rem, 2.1vw, 1.7rem) !important;
+  line-height: 1.55;
+  text-align: left;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+html body.voice-page .voice-case-heading .voice-case-detail-link {
+  margin: 0 !important;
+  flex: none;
+}
+html body.voice-page .voice-case-heading .voice-case-detail-link a {
+  padding: 10px 15px !important;
+  text-decoration: none !important;
+  font: 600 .9rem/1.6 var(--gene-sans);
+}
+.voice-case-detail-link a::after { content: "›"; margin-left: .7em; }
+.voice-comparison {
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 1px solid #d6cebd;
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--gene-tint);
+  min-width: 0;
+}
+.voice-comparison + .voice-comparison { margin-top: 20px; }
+html body.voice-page .case .voice-comparison h3 {
+  margin: 0 0 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--gene-brand) !important;
+  font: 700 clamp(1.1rem, 1.6vw, 1.35rem)/1.5 var(--gene-sans) !important;
+}
+.voice-comparison h3::before, .voice-comparison h3::after {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: #a2ac99;
+}
+html body.voice-page .case .voice-comparison .case-swiper {
+  width: 100% !important;
+  margin: 0 auto !important;
+  box-sizing: border-box;
+}
+html body.voice-page .voice-comparison .case-swiper .swiper-slide {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--gene-sheet);
+  height: auto;
+}
+html body.voice-page .voice-comparison .case-swiper .swiper-slide img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+}
+html body.voice-page .voice-comparison .case-swiper .swiper-slide > span {
+  display: block !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 8px 0;
+  color: #fff !important;
+  background: #293c35;
+  font: 600 .91rem/1.5 var(--gene-sans);
+  letter-spacing: .05em;
+  text-align: center;
+}
+html body.voice-page .case > .case-note { margin: 18px auto 0 !important; text-align: center; }
+@media (min-width: 769px) {
+  html body.voice-page .case .voice-comparison .case-swiper {
+    max-width: 900px !important;
+    padding: 0 !important;
+  }
+  html body.voice-page .case .voice-comparison .case-swiper .swiper-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100% !important;
+    max-width: none !important;
+    gap: clamp(10px, 1.3vw, 18px) !important;
+  }
+  html body.voice-page .case .voice-comparison .case-swiper .swiper-wrapper:has(> .swiper-slide:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 610px !important;
+  }
+  html body.voice-page .case .voice-comparison .case-swiper .swiper-slide {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+.voice-comparison .case-swiper:not(.swiper-initialized) .swiper-pagination { display: none; }
+@media (max-width: 768px) {
+  .voice-case-heading { flex-direction: column; gap: 12px; text-align: center; margin-bottom: 16px; }
+  html body.voice-page .case .voice-case-heading h2 { text-align: center; }
+  .voice-comparison { padding: 14px 0 10px; }
+  .voice-comparison + .voice-comparison { margin-top: 14px; }
+  html body.voice-page .case .voice-comparison .case-swiper { max-width: 400px !important; }
+  .voice-case-heading .voice-case-detail-link { max-width: 100%; }
+  html body.voice-page .voice-case-heading .voice-case-detail-link a {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding-inline: 8px !important;
+    text-wrap: balance;
+  }
+  .voice-comparison .swiper-pagination-fraction {
+    bottom: 16px;
+    height: 42px;
+    line-height: 42px;
+    font-size: .9rem;
+    color: var(--gene-brand);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  html body.voice-page .voice-comparison .swiper-button-prev { left: calc(50% - 80px); }
+  html body.voice-page .voice-comparison .swiper-button-next { right: calc(50% - 80px); }
+  html body.voice-page .voice-comparison .case-swiper .swiper-wrapper { height: auto; }
+}
+</style>
 </head>
 
 <body class="subpage voice-page">
 
-<div id="global-logo-bg" class="fade-start">
-  <img src="assets/img/logo.svg" alt="">
-</div>
 <a href="https://lin.ee/6bBKc67" class="reserve-btn-sub hidden" target="_blank">空き状況<br>を見る</a>
 
 <button id="hamburger-btn" class="hamburger-btn">≡</button>
@@ -1054,20 +1203,19 @@ gtag('config','G-8KPJ55NQMT');
 <section class="voice-intro-section voice-fade">
   <div class="voice-intro-head">
     <h1 class="voice-page-title">院内・改善写真</h1>
-    <p class="voice-page-title-sub">大阪 自律神経専門整体院 gene の院内空間と、アトピー・皮膚症状の経過写真を掲載しています。</p>
     <h2>院内の雰囲気</h2>
-    <p>はじめての方にも安心してお越しいただけるよう、<br>院内空間をご紹介します。</p>
+    <p>初めてお越しの方は、院内と施術室の写真をご覧ください。</p>
   </div>
 
   <div class="voice-intro-grid">
 
     <figure class="voice-intro-card">
-      <img src="assets/img/gene-room.webp" alt="大阪 自律神経専門整体院 gene 院内風景">
+      <div class="voice-photo-frame"><img src="assets/img/gene-room.webp" alt="大阪 自律神経専門整体院 gene 院内風景"></div>
       <figcaption>院内風景</figcaption>
     </figure>
 
     <figure class="voice-intro-card">
-      <img src="assets/img/gene-treatment-room.webp" alt="大阪 自律神経専門整体院 gene 施術室">
+      <div class="voice-photo-frame"><img src="assets/img/gene-treatment-room.webp" alt="大阪 自律神経専門整体院 gene 施術室"></div>
       <figcaption>施術室</figcaption>
     </figure>
 
@@ -1082,48 +1230,59 @@ gtag('config','G-8KPJ55NQMT');
    改善例1
 ============================ -->
 <section class="case voice-fade" id="case1">
-<h2>全身にアトピー症状が出ていた方の改善例</h2>
-<p class="voice-case-detail-link"><a href="case1.html">この改善例の詳細ページを見る</a></p>
+<div class="voice-case-heading">
+  <div><span class="voice-case-index">改善例 01</span>
+  <h2>全身にアトピー症状が出ていた方の改善例</h2></div>
+  <p class="voice-case-detail-link"><a href="case1.html">この改善例の詳細ページを見る</a></p>
+</div>
 
-<h3>顔</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-1">
+  <h3 id="case-photo-1">顔</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case1/month0_face.webp" alt="全身アトピーの改善例 顔 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case1/month3_face.webp" alt="全身アトピーの改善例 顔 3か月目"><span>3か月目</span></div>
-    <div class="swiper-slide"><img src="cases/case1/month6_face.webp" alt="全身アトピーの改善例 顔 6か月目"><span>6か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_face_before.webp" alt="全身アトピーの改善例 顔 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_face_3months.webp" alt="全身アトピーの改善例 顔 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_face_6months.webp" alt="全身アトピーの改善例 顔 6か月目"><span>6か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
-<h3>首</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-2">
+  <h3 id="case-photo-2">首</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case1/month0_neck.webp" alt="全身アトピーの改善例 首 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case1/month3_neck.webp" alt="全身アトピーの改善例 首 3か月目"><span>3か月目</span></div>
-    <div class="swiper-slide"><img src="cases/case1/month6_neck.webp" alt="全身アトピーの改善例 首 6か月目"><span>6か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_neck_before.webp" alt="全身アトピーの改善例 首 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_neck_3months.webp" alt="全身アトピーの改善例 首 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_neck_6months.webp" alt="全身アトピーの改善例 首 6か月目"><span>6か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
-<h3>体（正面）</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-3">
+  <h3 id="case-photo-3">体（正面）</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case1/month0_body_front.webp" alt="全身アトピーの改善例 体正面 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case1/month3_body_front.webp" alt="全身アトピーの改善例 体正面 3か月目"><span>3か月目</span></div>
-    <div class="swiper-slide"><img src="cases/case1/month6_body_front.webp" alt="全身アトピーの改善例 体正面 6か月目"><span>6か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_body_front_before.webp" alt="全身アトピーの改善例 体正面 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_body_front_3months.webp" alt="全身アトピーの改善例 体正面 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_body_front_6months.webp" alt="全身アトピーの改善例 体正面 6か月目"><span>6か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
-<h3>足首</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-4">
+  <h3 id="case-photo-4">足首</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case1/month0_ankle.webp" alt="全身アトピーの改善例 足首 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case1/month3_ankle.webp" alt="全身アトピーの改善例 足首 3か月目"><span>3か月目</span></div>
-    <div class="swiper-slide"><img src="cases/case1/month6_ankle.webp" alt="全身アトピーの改善例 足首 6か月目"><span>6か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_ankle_before.webp" alt="全身アトピーの改善例 足首 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_ankle_3months.webp" alt="全身アトピーの改善例 足首 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case1/osaka_seitai_atopy_case1_ankle_6months.webp" alt="全身アトピーの改善例 足首 6か月目"><span>6か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
 <p class="case-note">※得られる結果には個人差があります</p>
 </section>
@@ -1132,58 +1291,71 @@ gtag('config','G-8KPJ55NQMT');
    改善例2
 ============================ -->
 <section class="case voice-fade" id="case2">
-<h2>前腕・体幹・脚まわりにアトピー症状が出ていた方の改善例</h2>
-<p class="voice-case-detail-link"><a href="case2.html">この改善例の詳細ページを見る</a></p>
+<div class="voice-case-heading">
+  <div><span class="voice-case-index">改善例 02</span>
+  <h2>前腕・体幹・脚まわりにアトピー症状が出ていた方の改善例</h2></div>
+  <p class="voice-case-detail-link"><a href="case2.html">この改善例の詳細ページを見る</a></p>
+</div>
 
-<h3>前腕</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-5">
+  <h3 id="case-photo-5">前腕</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case2/month0_forearm.webp" alt="前腕・体幹・脚の改善例 前腕 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case2/month3_forearm.webp" alt="前腕・体幹・脚の改善例 前腕 3か月目"><span>3か月目</span></div>
-    <div class="swiper-slide"><img src="cases/case2/month6_forearm.webp" alt="前腕・体幹・脚の改善例 前腕 6か月目"><span>6か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_forearm_before.webp" alt="前腕・体幹・脚の改善例 前腕 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_forearm_3months.webp" alt="前腕・体幹・脚の改善例 前腕 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_forearm_6months.webp" alt="前腕・体幹・脚の改善例 前腕 6か月目"><span>6か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
-<h3>体（正面）</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-6">
+  <h3 id="case-photo-6">体（正面）</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case2/month0_body_front.webp" alt="前腕・体幹・脚の改善例 体正面 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case2/month3_body_front.webp" alt="前腕・体幹・脚の改善例 体正面 3か月目"><span>3か月目</span></div>
-    <div class="swiper-slide"><img src="cases/case2/month6_body_front.webp" alt="前腕・体幹・脚の改善例 体正面 6か月目"><span>6か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_body_front_before.webp" alt="前腕・体幹・脚の改善例 体正面 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_body_front_3months.webp" alt="前腕・体幹・脚の改善例 体正面 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_body_front_6months.webp" alt="前腕・体幹・脚の改善例 体正面 6か月目"><span>6か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
-<h3>体（背面）</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-7">
+  <h3 id="case-photo-7">体（背面）</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case2/month0_body_back.webp" alt="前腕・体幹・脚の改善例 体背面 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case2/month3_body_back.webp" alt="前腕・体幹・脚の改善例 体背面 3か月目"><span>3か月目</span></div>
-    <div class="swiper-slide"><img src="cases/case2/month6_body_back.webp" alt="前腕・体幹・脚の改善例 体背面 6か月目"><span>6か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_body_back_before.webp" alt="前腕・体幹・脚の改善例 体背面 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_body_back_3months.webp" alt="前腕・体幹・脚の改善例 体背面 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_body_back_6months.webp" alt="前腕・体幹・脚の改善例 体背面 6か月目"><span>6か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
-<h3>脚</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-8">
+  <h3 id="case-photo-8">脚</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case2/month0_leg.webp" alt="前腕・体幹・脚の改善例 脚 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case2/month3_leg.webp" alt="前腕・体幹・脚の改善例 脚 3か月目"><span>3か月目</span></div>
-    <div class="swiper-slide"><img src="cases/case2/month6_leg.webp" alt="前腕・体幹・脚の改善例 脚 6か月目"><span>6か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_leg_before.webp" alt="前腕・体幹・脚の改善例 脚 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_leg_3months.webp" alt="前腕・体幹・脚の改善例 脚 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_leg_6months.webp" alt="前腕・体幹・脚の改善例 脚 6か月目"><span>6か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
-<h3>足首</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-9">
+  <h3 id="case-photo-9">足首</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case2/month0_ankle.webp" alt="前腕・体幹・脚の改善例 足首 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case2/month3_ankle.webp" alt="前腕・体幹・脚の改善例 足首 3か月目"><span>3か月目</span></div>
-    <div class="swiper-slide"><img src="cases/case2/month6_ankle.webp" alt="前腕・体幹・脚の改善例 足首 6か月目"><span>6か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_ankle_before.webp" alt="前腕・体幹・脚の改善例 足首 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_ankle_3months.webp" alt="前腕・体幹・脚の改善例 足首 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case2/osaka_seitai_atopy_case2_ankle_6months.webp" alt="前腕・体幹・脚の改善例 足首 6か月目"><span>6か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
 <p class="case-note">※得られる結果には個人差があります</p>
 </section>
@@ -1192,66 +1364,72 @@ gtag('config','G-8KPJ55NQMT');
    改善例3
 ============================ -->
 <section class="case voice-fade" id="case3">
-<h2>腕・足首まわりのアトピー症状の改善例</h2>
-<p class="voice-case-detail-link"><a href="case3.html">この改善例の詳細ページを見る</a></p>
+<div class="voice-case-heading">
+  <div><span class="voice-case-index">改善例 03</span>
+  <h2>腕・足首まわりのアトピー症状の改善例</h2></div>
+  <p class="voice-case-detail-link"><a href="case3.html">この改善例の詳細ページを見る</a></p>
+</div>
 
-<h3>前腕（右）</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-10">
+  <h3 id="case-photo-10">前腕（前面）</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case3/month0_forearm_front.webp" alt="腕・足首まわりの改善例 前腕右 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case3/month3_forearm_front.webp" alt="腕・足首まわりの改善例 前腕右 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case3/osaka_seitai_atopy_case3_forearm_front_before.webp" alt="腕・足首まわりの改善例 前腕前面 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case3/osaka_seitai_atopy_case3_forearm_front_3months.webp" alt="腕・足首まわりの改善例 前腕前面 3か月目"><span>3か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
-<h3>前腕（左）</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-11">
+  <h3 id="case-photo-11">前腕（背面）</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case3/month0_forearm_back.webp" alt="腕・足首まわりの改善例 前腕左 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case3/month3_forearm_back.webp" alt="腕・足首まわりの改善例 前腕左 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case3/osaka_seitai_atopy_case3_forearm_back_before.webp" alt="腕・足首まわりの改善例 前腕背面 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case3/osaka_seitai_atopy_case3_forearm_back_3months.webp" alt="腕・足首まわりの改善例 前腕背面 3か月目"><span>3か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
-<h3>足首（右）</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-12">
+  <h3 id="case-photo-12">右足首</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case3/month0_ankle_right.webp" alt="腕・足首まわりの改善例 足首右 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case3/month3_ankle_right.webp" alt="腕・足首まわりの改善例 足首右 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case3/osaka_seitai_atopy_case3_ankle_right_before.webp" alt="腕・足首まわりの改善例 右足首 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case3/osaka_seitai_atopy_case3_ankle_right_3months.webp" alt="腕・足首まわりの改善例 右足首 3か月目"><span>3か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
-<h3>足首（左）</h3>
-<div class="swiper case-swiper">
+<section class="voice-comparison" aria-labelledby="case-photo-13">
+  <h3 id="case-photo-13">左足首</h3>
+  <div class="swiper case-swiper">
   <div class="swiper-wrapper">
-    <div class="swiper-slide"><img src="cases/case3/month0_ankle_left.webp" alt="腕・足首まわりの改善例 足首左 初回"><span>初回</span></div>
-    <div class="swiper-slide"><img src="cases/case3/month3_ankle_left.webp" alt="腕・足首まわりの改善例 足首左 3か月目"><span>3か月目</span></div>
+    <div class="swiper-slide"><img src="cases/case3/osaka_seitai_atopy_case3_ankle_left_before.webp" alt="腕・足首まわりの改善例 左足首 初回"><span>初回</span></div>
+    <div class="swiper-slide"><img src="cases/case3/osaka_seitai_atopy_case3_ankle_left_3months.webp" alt="腕・足首まわりの改善例 左足首 3か月目"><span>3か月目</span></div>
   </div>
   <div class="swiper-scrollbar"></div>
 </div>
+</section>
 
 <p class="case-note">※得られる結果には個人差があります</p>
 </section>
 
 <section class="voice-cta voice-fade">
-  <p class="voice-cta-text">写真で見た変化は、特別な人だけのものではありません。</p>
+  <p class="voice-cta-text">今の状態が気になる方は、LINEでご相談ください。</p>
   <p class="voice-cta-sub">現在の状態に合わせて、無理のない形で整えていきます。</p>
   <a href="https://lin.ee/6bBKc67" class="voice-cta-btn gene-cta-two-line" target="_blank"><span class="gene-cta-two-line__main">無料で相談する</span><span class="gene-cta-two-line__sub">LINEでお気軽にご相談ください</span></a>
 </section>
 
 
 <section class="gene-check-invite voice-fade gene-check-invite--weak" aria-labelledby="gene-check-voice-title">
-  <h2 id="gene-check-voice-title">ご自身の状態も確認したい方へ</h2>
-  <p>現在の不調が、<br>
-睡眠・ストレス・胃腸・呼吸など、<br>
-どの負担と重なりやすいかを<br>
-無料・登録なしで簡易的に確認できます。<br><br>
-
-来院時には82項目(3分程度)の詳細チェックを行い、<br>
-現在の状態をより詳しく確認できます。</p>
+  <h2 id="gene-check-voice-title"><span class="gene-check-title-phrase">15問で</span><span class="gene-check-title-phrase">今の状態を振り返る</span></h2>
+  <p>睡眠やストレス、胃腸の調子、呼吸など、<br class="gene-soft-break">今の不調と一緒に気になっていることを15問で振り返れます。<br>無料で、登録もいりません。</p>
+  <p>来院時には、82項目（約3分）のチェックで今の状態をより詳しく確認します。</p>
   <div class="gene-check-invite__actions">
-    <a href="check.html?from=voice.html" class="gene-check-btn" onclick="if(typeof gtag==='function'){gtag('event','quick_check_entry_click',{event_category:'gene_quick_check',source_page:location.pathname.split('/').pop()||'voice.html'});}">自律神経チェックを行う</a>
+    <a href="check.html?from=voice.html" class="gene-check-btn">オリジナル15問チェック</a>
   </div>
 </section>
 
@@ -1260,7 +1438,8 @@ gtag('config','G-8KPJ55NQMT');
   大阪 自律神経専門整体院 gene<br>
   営業時間：11:00〜21:00（不定休）<br>
   ※営業日・営業時間の最新情報は、<a href="https://maps.app.goo.gl/irwV21CuNiJU9jrZ7" target="_blank" rel="noopener noreferrer" style="color:#d9c17e;text-decoration:underline;text-underline-offset:3px;">Googleマップの当院ページ</a>をご確認ください。<br>
-  最終受付：初診 20:00 / 二回目以降 20:30<br>
+  最終のご予約枠：初回20:00／再来20:30<br>
+  当日分のLINE予約受付は18:00まで<br>
   <span class="address">
     <span class="address-line1">住所：大阪市中央区南船場1-10-12</span>
     <span class="address-line2">ラインビルド南船場703</span>
@@ -1271,7 +1450,7 @@ gtag('config','G-8KPJ55NQMT');
 <!-- ▲ 上へ戻る -->
 <div id="to-top-btn">▲</div>
 
-<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script src="assets/vendor/swiper-bundle.min.js"></script>
 
 
 <script>
@@ -1294,15 +1473,22 @@ gtag('config','G-8KPJ55NQMT');
         return;
       }
 
+      let counter = el.querySelector(".swiper-pagination");
+      if (!counter) {
+        counter = document.createElement("div");
+        counter.className = "swiper-pagination";
+        el.appendChild(counter);
+      }
       new Swiper(el, {
+        createElements: true,
+        navigation: true,
+        a11y: { prevSlideMessage: "前の写真", nextSlideMessage: "次の写真" },
+        speed: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300,
         slidesPerView: "auto",
-        spaceBetween: 14,
+        spaceBetween: 24,
         slidesOffsetBefore: 24,
         slidesOffsetAfter: 24,
-        freeMode: {
-          enabled: true,
-          momentum: true
-        },
+        pagination: { el: counter, type: "fraction" },
         watchOverflow: false,
         observer: true,
         observeParents: true,
@@ -1353,7 +1539,6 @@ const breadcrumb = document.querySelector(".breadcrumb-fixed");
   const rsvBtn = document.querySelector(".reserve-btn-sub");
   const hamburgerBtn = document.getElementById("hamburger-btn");
   const pcSideNav = document.querySelector(".gene-pc-side-nav");
-  const bgLogo = document.getElementById("global-logo-bg");
 
   const fadeItems = document.querySelectorAll(".voice-fade");
 
@@ -1361,7 +1546,6 @@ const breadcrumb = document.querySelector(".breadcrumb-fixed");
     breadcrumb?.classList.add("show");
     hamburgerBtn?.classList.add("show");
     rsvBtn?.classList.add("show");
-    bgLogo?.classList.add("fade-in");
     if (pcSideNav) pcSideNav.classList.add("show");
 
     fadeItems.forEach(el=>{
@@ -1427,74 +1611,11 @@ window.addEventListener("scroll",()=>{
 
 
 
-<script>
-(function () {
-  var params = new URLSearchParams(window.location.search);
 
-  if (params.get("internal") === "true") {
-    localStorage.setItem("internalUser", "true");
-  }
-
-  if (params.get("internal") === "false") {
-    localStorage.removeItem("internalUser");
-  }
-
-
-  function isLocalPreview() {
-    var host = window.location.hostname;
-
-    return (
-      window.location.protocol === "file:" ||
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host === "::1" ||
-      /^192\.168\./.test(host) ||
-      /^10\./.test(host) ||
-      /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(host)
-    );
-  }
-
-  if (isLocalPreview()) {
-    return;
-  }
-
-  var isInternal = localStorage.getItem("internalUser") === "true";
-
-  if (isInternal) {
-    return;
-  }
-
-  var page = window.location.pathname.split("/").pop() || "index.html";
-  var storageKey = page.replace(/[^a-z0-9_-]/gi, "_") + "_notify_last_sent";
-  var now = Date.now();
-  var lastSent = Number(localStorage.getItem(storageKey) || 0);
-  var oneHour = 60 * 60 * 1000;
-
-  if (now - lastSent < oneHour) {
-    return;
-  }
-
-  localStorage.setItem(storageKey, String(now));
-
-  fetch(
-    "https://script.google.com/macros/s/AKfycbyzDrbDgk6Hqkl8n-0PToOPC5oisxZscgAZupO_Gqjm3YLYhvQanuuvtp7leo2RmwLk/exec",
-    {
-      method: "POST",
-      body: JSON.stringify({
-        page: page,
-        url: window.location.href,
-        referrer: document.referrer || "直接アクセス / 不明",
-        userAgent: navigator.userAgent,
-        internal: false
-      })
-    }
-  );
-})();
-</script>
 
 <script src="assets/js/line-click-tracking.js"></script>
 
-<script src="assets/js/gene-global-header.js?v=20260722-4"></script>
-  <script src="assets/js/gene-mobile-journey-nav.js?v=20260722-3"></script>
+<script src="assets/js/gene-global-header.js?v=20261215-theme"></script>
+  <script src="assets/js/gene-mobile-journey-nav.js?v=journey-1"></script>
 </body>
 </html>
