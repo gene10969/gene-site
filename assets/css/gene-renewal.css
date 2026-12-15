@@ -2027,67 +2027,68 @@ html body #index-cards .gene-cvr-problem-section :is(.gene-cvr-title, .gene-cvr-
   to { scale: 1.03; }
 }
 
-.gene-theme-toggle,
 .gene-night-notice {
   display: none;
 }
 
 @media (max-width: 768px) {
-  .gene-global-header:has(> .gene-theme-toggle) .gene-global-header__brand {
-    flex: 0 1 auto;
-    min-inline-size: 0;
-  }
-
-  .gene-global-header:has(> .gene-theme-toggle) .gene-global-header__toggle {
-    flex: none;
-  }
-
-  .gene-theme-toggle,
-  .gene-night-notice__actions button {
-    padding: 4px 10px;
-    border: 1px solid var(--gene-secondary-border);
-    border-radius: 8px;
-    background: var(--gene-secondary-bg);
-    color: var(--gene-secondary-ink);
-    font: 600 .75rem/1.35 var(--gene-sans);
-    white-space: nowrap;
-    cursor: pointer;
-  }
-
-  .gene-theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    min-block-size: 44px;
-    margin-inline: auto 4px;
-  }
-
   .gene-night-notice:not([hidden]) {
     display: block;
-    margin: 0 var(--gene-gutter) 10px;
-    padding: 10px 12px;
+    margin: 0 var(--gene-gutter) 8px;
+    padding: 4px 10px;
     border: 1px solid var(--gene-secondary-border);
     border-radius: 8px;
     background: var(--gene-sheet);
     color: var(--gene-ink);
     font-size: .875rem;
-    line-height: 1.45;
+    line-height: 1.4;
     text-align: left;
   }
 
-  .gene-night-notice p {
-    margin: 3px 0 8px;
+  .gene-night-notice__title:not([hidden]) {
+    display: block;
+    margin-block: 3px 2px;
   }
 
   .gene-night-notice__actions {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px 8px;
   }
 
-  .gene-night-notice__actions button {
-    min-block-size: 36px;
+  .gene-night-notice__actions button:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-block-size: 44px;
+    padding: 3px 9px;
+    border: 1px solid var(--gene-secondary-border);
+    border-radius: 8px;
+    background: var(--gene-secondary-bg);
+    color: var(--gene-secondary-ink);
+    font: 600 .8125rem/1.35 var(--gene-sans);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .gene-night-notice__actions button[aria-pressed="true"] {
+    border-color: var(--gene-secondary-ink);
+    background: var(--gene-secondary-hover);
+  }
+
+  .gene-night-notice__actions button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+
+  .gene-night-notice__check {
+    visibility: hidden;
+  }
+
+  .gene-night-notice__actions button[aria-pressed="true"] .gene-night-notice__check {
+    visibility: visible;
   }
 }
 

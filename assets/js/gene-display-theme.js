@@ -19,8 +19,10 @@
 
   let choice=read(themeKey);
   let dismissedUntil=Number(read(dismissalKey));
-  let toggle;
   let notice;
+  let noticeTitle;
+  let lightButton;
+  let darkButton;
   let noticeTimer;
   let updateNightPhoto;
 
@@ -28,10 +30,6 @@
     const dark=choice==="dark" || (choice!=="light" && systemDark.matches);
     stylesheet.media=choice==="dark" ? mobileQuery :
       choice==="light" ? "not all" : mobileQuery+" and "+systemDark.media;
-    if(toggle){
-      toggle.textContent=dark ? "明るく戻す" : "暗めで見る";
-      toggle.style.display=mobile.matches && (dark || nextMorning()) ? "" : "none";
-    }
     if(updateNightPhoto) updateNightPhoto();
     return dark;
   }
@@ -109,7 +107,11 @@
     clearTimeout(noticeTimer);
     if(!notice) return;
     const until=nextMorning();
-    notice.hidden=dark || !mobile.matches || !until || dismissedUntil===until;
+    notice.hidden=!mobile.matches || (!until && !dark);
+    noticeTitle.hidden=!until || dismissedUntil===until;
+    darkButton.hidden=!until;
+    lightButton.setAttribute("aria-pressed",String(!dark));
+    darkButton.setAttribute("aria-pressed",String(dark));
     if(mobile.matches){
       const nextChange=until || nextNightStart();
       noticeTimer=setTimeout(refreshDisplay,Math.max(1,nextChange-Date.now()));
@@ -133,37 +135,23 @@
 
   document.addEventListener("gene:header-mounted",function(event){
     const header=event.detail;
-    toggle=document.createElement("button");
-    toggle.type="button";
-    toggle.className="gene-theme-toggle";
-    header.querySelector(".gene-global-header__toggle").before(toggle);
-
     notice=document.createElement("section");
     notice.className="gene-night-notice";
     notice.hidden=true;
-    notice.setAttribute("aria-labelledby","gene-night-notice-title");
+    notice.setAttribute("aria-labelledby","gene-display-brightness-label");
     notice.innerHTML=
-      '<strong id="gene-night-notice-title">夜、画面がまぶしく感じる方へ</strong>'+
-      '<p>端末の設定を変えずに、このサイトだけ暗めに表示できます。</p>'+
-      '<div class="gene-night-notice__actions">'+
-        '<button type="button">暗めで見る</button>'+
-        '<button type="button">閉じる</button>'+
+      '<strong class="gene-night-notice__title" hidden>画面がまぶしく感じる方へ</strong>'+
+      '<div class="gene-night-notice__actions" role="group" aria-labelledby="gene-display-brightness-label">'+
+        '<span id="gene-display-brightness-label">表示の明るさ</span>'+
+        '<button type="button" aria-pressed="false"><span class="gene-night-notice__check" aria-hidden="true">✓</span>明るめ</button>'+
+        '<button type="button" aria-pressed="false"><span class="gene-night-notice__check" aria-hidden="true">✓</span>暗め</button>'+
       '</div>';
     header.after(notice);
 
-    toggle.addEventListener("click",function(){
-      chooseTheme(applyTheme() ? "light" : "dark");
-    });
-    const [darkButton,closeButton]=notice.querySelectorAll("button");
+    noticeTitle=notice.querySelector(".gene-night-notice__title");
+    [lightButton,darkButton]=notice.querySelectorAll("button");
+    lightButton.addEventListener("click",function(){ chooseTheme("light"); });
     darkButton.addEventListener("click",function(){ chooseTheme("dark"); });
-    closeButton.addEventListener("click",function(){
-      const until=nextMorning();
-      if(until){
-        dismissedUntil=until;
-        save(dismissalKey,String(until));
-      }
-      refreshDisplay();
-    });
     function mountPhoto(){
       updateNightPhoto=setupNightPhoto();
       refreshDisplay();
