@@ -499,16 +499,12 @@
     let wheelStage = null;
     let wheelStops = [];
     let wheelTop = 84;
-    let wheelControlsHeight = 40;
     const firstStep = compact ? 2 : 3;
     const stepDistance = 110;
     const wheelRange = Math.max(0, steps.length - firstStep - 1) * stepDistance;
     let shown = 0;
     let wheelSkipped = false;
-    let previous, next, progressLabel;
-    const openWheelDemo = new URLSearchParams(location.search).get('wheel') === 'demo';
-    let wheelReady = !openWheelDemo;
-    if (openWheelDemo && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+    let wheelReady = false;
     let wheelSize = '';
     const wheelMotion = matchMedia('(min-width: 769px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)');
     const clampUnit = n => Math.min(1, Math.max(0, n));
@@ -521,16 +517,6 @@
         }
       });
       shown = count;
-      progressLabel.textContent = Math.max(1, count - firstStep) + ' / ' + (steps.length - firstStep);
-      previous.disabled = count <= firstStep + 1;
-      next.disabled = count === steps.length;
-    }
-    function moveStep(direction) {
-      if (!wheelScene) return;
-      const step = Math.max(0, Math.min(steps.length - 1 - firstStep, shown - 1 - firstStep + direction));
-      const top = wheelScene.getBoundingClientRect().top + scrollY - wheelTop;
-      window.scrollTo({top: Math.ceil(top + step * stepDistance), behavior:'instant'});
-      schedule();
     }
     function skipWheel() {
       // Restore the full, unpinned card so every line can be read at once.
@@ -563,31 +549,15 @@
         wheelScene.className = 'gene-wheel-scene';
         wheelStage = document.createElement('div');
         wheelStage.className = 'gene-wheel-stage';
-        const controls = document.createElement('div');
-        controls.className = 'gene-wheel-controls';
-        const note = document.createElement('span');
-        note.textContent = '\u30b9\u30af\u30ed\u30fc\u30eb\u3067\u9806\u306b\u8868\u793a';
+        // Keep a keyboard bypass without exposing the preview controls in production.
         const skip = document.createElement('button');
+        skip.className = 'gene-wheel-skip';
         skip.type = 'button';
-        skip.textContent = '\u3059\u3079\u3066\u8868\u793a';
+        skip.textContent = 'この項目をまとめて読む';
         skip.addEventListener('click', skipWheel);
-        const buttons = document.createElement('div');
-        buttons.className = 'gene-wheel-buttons';
-        previous = document.createElement('button');
-        next = document.createElement('button');
-        previous.type = next.type = 'button';
-        previous.textContent = '前へ';
-        next.textContent = '次へ';
-        previous.disabled = true;
-        previous.addEventListener('click', () => moveStep(-1));
-        next.addEventListener('click', () => moveStep(1));
-        progressLabel = document.createElement('span');
-        progressLabel.setAttribute('aria-live', 'polite');
-        buttons.append(previous, progressLabel, next, skip);
-        controls.append(note, buttons);
         lifestyle.before(wheelScene);
         wheelScene.append(wheelStage);
-        wheelStage.append(controls, lifestyle);
+        wheelStage.append(skip, lifestyle);
         lifestyle.classList.add('show');
 
         wheelScene.style.setProperty('--gene-wheel-range', wheelRange + 'px');
@@ -602,10 +572,7 @@
       const column = wheelScene.getBoundingClientRect();
       wheelStage.style.setProperty('--gene-wheel-left', column.left.toFixed(2) + 'px');
       wheelStage.style.setProperty('--gene-wheel-width', column.width.toFixed(2) + 'px');
-      const controls = wheelStage.firstElementChild;
-      const controlGap = parseFloat(getComputedStyle(controls).marginBottom) || 0;
-      wheelControlsHeight = Math.ceil(controls.getBoundingClientRect().height + controlGap) + 2;
-      wheelScene.style.setProperty('--gene-wheel-card-max', Math.max(280, innerHeight - wheelTop - wheelControlsHeight - 12) + 'px');
+      wheelScene.style.setProperty('--gene-wheel-card-max', Math.max(280, innerHeight - wheelTop - 12) + 'px');
       wheelScene.style.height = (wheelRange + wheelStage.offsetHeight) + 'px';
       // Center short diagrams and keep the last step reachable near the footer.
       const spare = Math.max(0, innerHeight - wheelTop - wheelStage.offsetHeight - 12);
@@ -634,7 +601,7 @@
       const finished = offset >= wheelRange;
       if (wheelStage.hasAttribute('data-gene-wheel-pinned') !== pinned) wheelStage.toggleAttribute('data-gene-wheel-pinned', pinned);
       if (wheelStage.hasAttribute('data-gene-wheel-finished') !== finished) wheelStage.toggleAttribute('data-gene-wheel-finished', finished);
-      const approach = Math.max(1, innerHeight - wheelTop - wheelControlsHeight);
+      const approach = Math.max(1, innerHeight - wheelTop);
       const progress = offset < 0 ? firstStep * clampUnit(1 + offset / approach)
         : firstStep + Math.min(offset, wheelRange) / stepDistance;
       const index = Math.floor(progress);
@@ -757,14 +724,6 @@
     const readyWheel = () => {
       wheelReady = true;
       setupWheel();
-      if (openWheelDemo && wheelScene) {
-        const entry = innerHeight - wheelControlsHeight - 34;
-        const start = wheelScene.getBoundingClientRect().top + scrollY - entry;
-        window.scrollTo({ top: start, behavior: 'instant' });
-
-      } else if (openWheelDemo && lifestyle) {
-        lifestyle.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
       schedule();
     };
     if (document.fonts) document.fonts.ready.then(readyWheel);

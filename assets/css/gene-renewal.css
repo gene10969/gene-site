@@ -1365,29 +1365,11 @@ html body :is(#index-cards, .menu-container) .gene-wheel-stage > :is(.info-card,
   overflow: hidden !important;
   transition: none !important;
 }
-.gene-wheel-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 34px;
-  margin-bottom: 6px;
-  padding-inline: 3px;
-  color: var(--gene-muted);
-  font-size: .8rem;
-}
-.gene-wheel-buttons {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.gene-wheel-buttons span {
-  min-width: 4em;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-.gene-wheel-controls button {
-  padding: 4px 10px;
+.gene-wheel-skip {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  z-index: 3;
+  padding: 6px 12px;
   border: 1px solid var(--gene-secondary-border);
   border-radius: 8px;
   background: var(--gene-sheet);
@@ -1395,8 +1377,15 @@ html body :is(#index-cards, .menu-container) .gene-wheel-stage > :is(.info-card,
   font: inherit;
   cursor: pointer;
 }
-.gene-wheel-controls button:disabled { opacity: .5; cursor: default; }
-.gene-wheel-controls button:enabled:hover { background: var(--gene-tint); }
+.gene-wheel-skip:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) {
   [data-gene-wheel-part] {
     filter: opacity(0) !important;
