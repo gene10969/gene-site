@@ -1508,7 +1508,16 @@ html body :is(.gene-first-visit-intro,.gene-home-contact,.gene-home-intro,.gene-
   overflow-wrap: anywhere;
 }
 @media (max-width:768px) {
-  html body #to-top-btn { display: none !important; }
+  html body #to-top-btn {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(var(--gene-journey-nav-height, 68px + env(safe-area-inset-bottom)) + 12px) !important;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  html body #to-top-btn:not(.show),
+  html body.gene-drawer-open #to-top-btn { visibility: hidden; pointer-events: none !important; }
   html body #gene-first-visit-flow .gene-cvr-lead { text-wrap: balance; }
 }
 html body .faq-preview-button { box-sizing: border-box; text-align: center; }
