@@ -2,19 +2,436 @@
 <html lang="ja">
 <head>
   <!-- Google tag (gtag.js) -->
-<script>
-if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://www.googletagmanager.com/gtag/js?id=G-8KPJ55NQMT";
-  document.head.appendChild(script);
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-8KPJ55NQMT');
-}
-</script>
+
+<script type="application/json" data-gene-measurement-src="assets/js/gene-ga4.js?v=access-recovery-3"></script>
 <meta charset="UTF-8">
+<!-- Generated measurement scripts. Source: assets/js; regenerate with the verification tool. -->
+<script data-gene-compiled="gene-measurement-policy" data-version="access-recovery-3">
+(function () {
+  "use strict";
+
+  if (window.geneMeasurementPolicy) return;
+
+  const origin = "https://gene-seitai.com";
+  const storageKey = "internalUser";
+  const measurementId = "G-8KPJ55NQMT";
+  const isProductionPage = location.origin === origin && location.pathname !== "/index.html";
+  // An inaccessible or unrecognized storage value cannot authorize measurement.
+  let resolvedPreference = isProductionPage;
+  if (isProductionPage) {
+    try {
+      const preference = new URLSearchParams(location.search).get("internal");
+      if (preference === "true") localStorage.setItem(storageKey, "true");
+      if (preference === "false") localStorage.removeItem(storageKey);
+    } catch {
+      resolvedPreference = false;
+    }
+  }
+
+  function allowsMeasurement() {
+    if (!resolvedPreference) return false;
+    try {
+      return localStorage.getItem(storageKey) === null;
+    } catch {
+      return false;
+    }
+  }
+
+  function referral() {
+    if (!document.referrer) return { type: "direct", origin: "" };
+    try {
+      const referrer = new URL(document.referrer);
+      if (!["https:", "http:"].includes(referrer.protocol)) return { type: "unknown", origin: "" };
+      if (referrer.origin === origin) return { type: "internal", origin };
+      // A bare IP or machine name is not a public referral domain.
+      const host = referrer.hostname;
+      if (!host.includes(".") || /^[\d.]+$/.test(host) || /\.(local|internal|localhost)$/.test(host)) {
+        return { type: "external", origin: "" };
+      }
+      return { type: "external", origin: referrer.protocol + "//" + host };
+    } catch {
+      return { type: "unknown", origin: "" };
+    }
+  }
+
+  function sendEvent(name, parameters) {
+    if (!allowsMeasurement() || typeof window.gtag !== "function") return false;
+    window.gtag("event", name, parameters);
+    return true;
+  }
+
+  window.geneMeasurementPolicy = Object.freeze({
+    origin,
+    measurementId,
+    allowsMeasurement,
+    referral,
+    sendEvent
+  });
+
+  if (isProductionPage) {
+    const updateOptOut = () => { window["ga-disable-" + measurementId] = !allowsMeasurement(); };
+    updateOptOut();
+    window.addEventListener("storage", event => {
+      if (event.key === null || event.key === storageKey) updateOptOut();
+    });
+    window.addEventListener("pageshow", updateOptOut);
+  }
+
+  window.dispatchEvent(new Event("gene:measurement-ready"));
+})();
+</script>
+<script data-gene-compiled="line-click-tracking" data-version="access-recovery-3">
+(function () {
+  "use strict";
+
+  if (window.geneMeasurementPolicy) startLineTracking();
+  else window.addEventListener("gene:measurement-ready", startLineTracking, { once: true });
+
+  function startLineTracking() {
+    // The check page has a separate, isolated event stream.
+    const policy = window.geneMeasurementPolicy;
+    if (!policy?.allowsMeasurement() || document.querySelector("[data-gene-check]")) return;
+    if (window.__geneLineClickTrackingReady) return;
+    window.__geneLineClickTrackingReady = true;
+
+    const standardLink = "https://lin.ee/6bBKc67";
+    const standardLabels = [
+      "LINEで相談する",
+      "LINEで相談・予約する",
+      "LINE相談",
+      "空き状況を見る"
+    ];
+
+    function lineDestination(link) {
+      try {
+        const url = new URL(link.href);
+        if (url.protocol !== "https:") return null;
+        if (url.hostname === "lin.ee" || url.hostname === "line.me" || url.hostname.endsWith(".line.me")) {
+          return url.origin + url.pathname === standardLink ? standardLink : url.origin;
+        }
+      } catch {
+        return null;
+      }
+      return null;
+    }
+
+    const explicitAreas = new Set(["home_hero", "home_first_visit"]);
+    const earlyEvents = [];
+    const earlyLimit = 32;
+    const earlyLifetime = 10000;
+
+    function detectLineArea(link, page) {
+      if (explicitAreas.has(link.dataset.lineArea)) return link.dataset.lineArea;
+      if (link.matches(".gene-global-header__line")) {
+        return matchMedia("(min-width: 1051px)").matches ? "global_header" : "hamburger_menu";
+      }
+      if (link.matches(".gene-mobile-line, .line-nav")) return "mobile_bottom_nav";
+      if (link.matches(".reserve-btn-sub")) return "fixed_reserve_button";
+      if (link.matches(".gene-home-line")) return "home_hero";
+      if (link.closest(".case-detail-links")) return "case_top_link";
+      if (link.closest(".case-consult-card")) return "case_consult";
+      if (link.closest(".case-cta")) return "case_cta";
+      if (link.closest(".hamburger-menu")) return "hamburger_menu";
+      if (link.closest(".footer-line, footer")) return "footer";
+      if (link.closest(".cta, .line-cta, .reserve-section")) return "page_cta";
+      if (link.matches(".top-cta-link")) return "home_page_cta";
+      if (link.matches(".voice-cta-btn")) return "voice_page_cta";
+      if (link.matches(".gene-journey-action")) {
+        return page === "symptoms" ? "symptoms_first_visit" : "symptom_first_visit";
+      }
+      if (link.closest(".dizziness-links")) return "symptoms_top_link";
+      if (link.matches(".map-open-btn.gene-cta-two-line") || link.closest(".atopic-case1-compare")) {
+        return page === "atopic" ? "atopic_page_line_link" : "symptom_page_cta";
+      }
+      if (page.startsWith("case")) return "case_page_line_link";
+      if (["menu", "access", "atopic"].includes(page)) return page + "_page_line_link";
+      return "unknown_line_link";
+    }
+
+    function safeLabel(link) {
+      const text = (link.innerText || link.textContent || "").replace(/\s/g, "");
+      return standardLabels.find(label => text.startsWith(label)) || "LINE";
+    }
+
+    document.addEventListener("click", event => {
+      if (!policy.allowsMeasurement()) return;
+      const link = event.target?.closest?.("a[href]");
+      if (!link || link.closest("[data-gene-check-result]")) return;
+      const destination = lineDestination(link);
+      if (!destination) return;
+
+      const path = location.pathname;
+      const page = path === "/" ? "index" : path.split("/").pop().replace(/\.html$/, "");
+      const area = detectLineArea(link, page);
+      const parameters = {
+        send_to: policy.measurementId,
+        event_category: "line",
+        event_label: area,
+        line_area: area,
+        page_name: page,
+        page_path: path,
+        transport_type: "beacon"
+      };
+      if (window.__geneGa4TagLoaded) {
+        parameters.link_text = safeLabel(link);
+        parameters.link_url = destination;
+      } else {
+        if (earlyEvents.length >= earlyLimit) return;
+        parameters.event_time_ms = Date.now();
+        // Keep the same sanitized payload object in the tag's existing queue.
+        // Never queue the anchor, its label, or its URL before the tag is ready.
+        earlyEvents.push(parameters);
+        window.setTimeout(() => {
+          earlyEvents.splice(earlyEvents.indexOf(parameters), 1);
+          if (window.__geneGa4TagLoaded || !Array.isArray(window.dataLayer)) return;
+          const index = window.dataLayer.findIndex(entry => entry[0] === "event" && entry[2] === parameters);
+          if (index !== -1) window.dataLayer.splice(index, 1);
+        }, earlyLifetime);
+      }
+      policy.sendEvent("line_click", parameters);
+    }, true);
+  }
+})();
+</script>
+<script data-gene-compiled="gene-access-tracking" data-version="access-recovery-3">
+(function () {
+  "use strict";
+
+  if (window.geneMeasurementPolicy) startAccessTracking();
+  else window.addEventListener("gene:measurement-ready", startAccessTracking, { once: true });
+
+  function startAccessTracking() {
+    const policy = window.geneMeasurementPolicy;
+    if (!policy?.allowsMeasurement() || window.__geneAccessTrackingStarted) return;
+
+    const pages = new Map([
+      ["/", "index.html"],
+      ["/access.html", "access.html"],
+      ["/menu.html", "menu.html"],
+      ["/symptoms.html", "symptoms.html"],
+      ["/faq.html", "faq.html"],
+      ["/voice.html", "voice.html"],
+      ["/atopic.html", "atopic.html"],
+      ["/case1.html", "case1.html"],
+      ["/case2.html", "case2.html"],
+      ["/case3.html", "case3.html"],
+      ["/nobodys-home.html", "nobodys-home.html"]
+    ]);
+    const page = pages.get(location.pathname);
+    if (!page) return;
+    window.__geneAccessTrackingStarted = true;
+
+    const endpoint = "https://script.google.com/macros/s/AKfycbyzDrbDgk6Hqkl8n-0PToOPC5oisxZscgAZupO_Gqjm3YLYhvQanuuvtp7leo2RmwLk/exec";
+    const oneHour = 60 * 60 * 1000;
+    const legacyPrefix = {
+      "index.html": "top_page",
+      "nobodys-home.html": "nobodys_home"
+    }[page] ?? page.replace(/[^a-z0-9_-]/gi, "_");
+    const lastAttemptKey = legacyPrefix + "_notify_last_sent";
+    const attemptStateKey = lastAttemptKey + "_attempt_v1";
+
+    function isRecent(then, now) {
+      return Number.isFinite(then) && then > 0 && now - then < oneHour;
+    }
+
+    function reserve(now) {
+      if (!policy.allowsMeasurement()) return null;
+      if (isRecent(Number(localStorage.getItem(lastAttemptKey)), now)) return null;
+      // The old key is also read by older deployments. It records an attempt, not success.
+      localStorage.setItem(lastAttemptKey, String(now));
+      localStorage.setItem(attemptStateKey, JSON.stringify({ at: now, state: "reserved" }));
+      return now;
+    }
+
+    function reserveWithIndexedDB() {
+      // A single read-write transaction serializes tabs when Web Locks is unavailable.
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open("gene-access-attempts", 1);
+        request.onupgradeneeded = () => request.result.createObjectStore("pages");
+        request.onerror = () => reject(request.error);
+        request.onblocked = () => reject(new Error("Access attempt storage is blocked"));
+        request.onsuccess = () => {
+          const db = request.result;
+          let claimed = null;
+          let tx;
+          try {
+            tx = db.transaction("pages", "readwrite");
+          } catch (error) {
+            db.close();
+            reject(error);
+            return;
+          }
+          const store = tx.objectStore("pages");
+          const read = store.get(page);
+          read.onsuccess = () => {
+            try {
+              const now = Date.now();
+              if (isRecent(read.result, now)) return;
+              claimed = reserve(now);
+              if (claimed !== null) store.put(claimed, page);
+            } catch {
+              tx.abort();
+            }
+          };
+          tx.onabort = () => { db.close(); reject(tx.error); };
+          tx.oncomplete = () => { db.close(); resolve(claimed); };
+        };
+      });
+    }
+
+    function updateState(at, state, httpStatus) {
+      try {
+        if (localStorage.getItem(lastAttemptKey) !== String(at)) return;
+        const record = { at, state };
+        if (httpStatus !== undefined) record.httpStatus = httpStatus;
+        localStorage.setItem(attemptStateKey, JSON.stringify(record));
+      } catch {
+        // Storage may become unavailable while the request is pending.
+      }
+    }
+
+    function describeDevice() {
+      const ua = navigator.userAgent;
+      const tablet = /iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ||
+        (/Android/.test(ua) && !/Mobile/.test(ua));
+      let os = "Other OS";
+      if (/iPad|iPhone|iPod/.test(ua) || (tablet && /Macintosh/.test(ua))) os = "iOS/iPadOS";
+      else if (/Android/.test(ua)) os = "Android";
+      else if (/Windows/.test(ua)) os = "Windows";
+      else if (/CrOS/.test(ua)) os = "ChromeOS";
+      else if (/Macintosh|Mac OS/.test(ua)) os = "macOS";
+      else if (/Linux/.test(ua)) os = "Linux";
+
+      let browser = "Other browser";
+      if (/Edg(?:e|A|iOS)?\//.test(ua)) browser = "Edge";
+      else if (/OPR\/|Opera/.test(ua)) browser = "Opera";
+      else if (/SamsungBrowser/.test(ua)) browser = "Samsung Internet";
+      else if (/Firefox|FxiOS/.test(ua)) browser = "Firefox";
+      else if (/Chrome|CriOS/.test(ua)) browser = "Chrome";
+      else if (/Safari/.test(ua)) browser = "Safari";
+
+      const deviceType = tablet ? "Tablet" : /Mobile|Android|iPhone|iPod/i.test(ua) ? "Mobile" : "Desktop";
+      return [os, browser, deviceType].join(" / ");
+    }
+
+    function describeReferrer() {
+      const referrer = policy.referral();
+      if (referrer.type === "internal") return "サイト内";
+      if (referrer.type === "external") return referrer.origin || "外部サイト";
+      return "直接アクセス / 不明";
+    }
+
+    async function sendAttempt(at) {
+      if (at === null || !policy.allowsMeasurement()) return;
+
+      updateState(at, "attempted");
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+          keepalive: true,
+          // GAS v6 reads e.postData.contents. A string body retains the legacy content type.
+          body: JSON.stringify({
+            page,
+            url: policy.origin + location.pathname,
+            referrer: describeReferrer(),
+            userAgent: describeDevice(),
+            internal: false
+          })
+        });
+        if (response.type === "opaque" || response.type === "opaqueredirect") {
+          updateState(at, "result_unknown");
+        } else {
+          // A readable 2xx is an HTTP observation, not a verified Sheet row or Discord post.
+          updateState(at, response.ok ? "http_response_unverified" : "http_error", response.status);
+        }
+      } catch {
+        // The POST may have been delivered even if CORS or a redirect hides the result.
+        updateState(at, "result_unknown");
+      }
+    }
+
+    async function trackAccess() {
+      try {
+        if (navigator.locks?.request) {
+          await navigator.locks.request("gene-access:" + page, () => {
+            // Start the keepalive request as soon as the reservation is made.
+            // The lock is released immediately, while the response is pending.
+            void sendAttempt(reserve(Date.now()));
+          });
+        } else {
+          void sendAttempt(await reserveWithIndexedDB());
+        }
+      } catch {
+        // With no reliable reservation, leave the visit unmeasured.
+      }
+    }
+
+    void trackAccess();
+  }
+})();
+</script>
+<script data-gene-compiled="gene-ga4" data-version="access-recovery-3">
+(function () {
+  "use strict";
+
+  if (window.geneMeasurementPolicy) configureAnalytics();
+  else window.addEventListener("gene:measurement-ready", configureAnalytics, { once: true });
+
+  function configureAnalytics() {
+    const policy = window.geneMeasurementPolicy;
+    if (!policy?.allowsMeasurement() || window.__geneGa4Initialized) return;
+    window.__geneGa4Initialized = true;
+
+    const tagId = policy.measurementId;
+    const secretPage = location.pathname === "/nobodys-home.html";
+    // Select the canonical path without collecting the query string or fragment.
+    const config = {
+      page_location: policy.origin + location.pathname,
+      page_referrer: policy.referral().origin
+    };
+    if (secretPage) {
+      config.page_title = "Nobody's Home｜大阪 自律神経専門整体院 gene";
+      config.page_path = location.pathname;
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    const pendingLimit = 64;
+    window.gtag = window.gtag || function () {
+      if (!window.__geneGa4TagLoaded && arguments[0] === "event" && window.dataLayer.length >= pendingLimit) return;
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", tagId, config);
+    if (secretPage) {
+      policy.sendEvent("secret_page_view", {
+        event_category: "secret_page",
+        event_label: "nobodys_home"
+      });
+    }
+
+    const source = "https://www.googletagmanager.com/gtag/js?id=" + tagId;
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "script";
+    preload.referrerPolicy = "no-referrer";
+    preload.href = source;
+    // A script appended while the network is pending would delay window.load.
+    // Fetch through a preload and execute only after its response is available.
+    preload.addEventListener("load", () => {
+      if (!policy.allowsMeasurement()) return;
+      const script = document.createElement("script");
+      script.async = true;
+      script.referrerPolicy = "no-referrer";
+      script.src = source;
+      script.addEventListener("load", () => { window.__geneGa4TagLoaded = true; }, { once: true });
+      document.head.appendChild(script);
+    }, { once: true });
+    document.head.appendChild(preload);
+  }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://gene-seitai.com/atopic.html">
 <title>アトピー・皮膚症状でお悩みの方へ | 大阪 自律神経専門整体院 gene</title>
@@ -946,7 +1363,7 @@ body.symptom-page .dizziness-links{
 }
 </style>
 <link rel="stylesheet" href="assets/css/gene-content-accordion.css">
-<script src="assets/js/gene-content-accordion.js" defer></script>
+<script src="assets/js/gene-content-accordion.js?v=access-recovery-3" defer></script>
 <link rel="stylesheet" href="assets/css/gene-global-header.css?v=20260722-4">
   <link rel="stylesheet" href="assets/css/gene-mobile-journey-nav.css?v=20260722-2">
 <link rel="stylesheet" href="assets/css/gene-renewal.css?v=20261216-brightness">
@@ -1295,9 +1712,8 @@ window.addEventListener("load", () => {
 
 
 
-<script src="assets/js/line-click-tracking.js"></script>
 
-<script src="assets/js/gene-global-header.js?v=20261215-theme"></script>
-  <script src="assets/js/gene-mobile-journey-nav.js?v=journey-1"></script>
+<script src="assets/js/gene-global-header.js?v=access-recovery-3"></script>
+  <script src="assets/js/gene-mobile-journey-nav.js?v=access-recovery-3"></script>
 </body>
 </html>

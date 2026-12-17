@@ -10,7 +10,7 @@
   const CHECK_URL="check.html?from="+encodeURIComponent(sourcePage);
 
   function track(eventName,parameters){
-    if(typeof window.gtag !== "function") return;
+    if(!window.geneMeasurementPolicy?.allowsMeasurement() || typeof window.gtag!=="function") return;
     window.gtag("event",eventName,Object.assign({
       event_category:"global_navigation",
       source_page:sourcePage

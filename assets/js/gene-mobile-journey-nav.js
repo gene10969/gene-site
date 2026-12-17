@@ -31,7 +31,7 @@
   ];
 
   function track(eventName,parameters){
-    if(typeof window.gtag!=="function") return;
+    if(!window.geneMeasurementPolicy?.allowsMeasurement() || typeof window.gtag!=="function") return;
     window.gtag("event",eventName,Object.assign({
       event_category:"index_journey",
       source_page:sourcePage

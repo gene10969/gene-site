@@ -24,7 +24,7 @@
           source_page: location.pathname.split("/").pop() || "index.html"
         };
 
-        if (typeof window.gtag === "function") {
+        if (window.geneMeasurementPolicy?.allowsMeasurement() && typeof window.gtag === "function") {
           window.gtag("event", "content_accordion_open", payload);
         }
       });
