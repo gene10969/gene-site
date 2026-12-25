@@ -27,9 +27,9 @@
   let updateNightPhoto;
 
   function applyTheme(){
-    const dark=choice==="dark" || (choice!=="light" && systemDark.matches);
-    stylesheet.media=choice==="dark" ? mobileQuery :
-      choice==="light" ? "not all" : mobileQuery+" and "+systemDark.media;
+    const dark=mobile.matches && Boolean(nextMorning()) &&
+      (choice==="dark" || (choice!=="light" && systemDark.matches));
+    stylesheet.media=dark ? mobileQuery : "not all";
     if(updateNightPhoto) updateNightPhoto();
     return dark;
   }
@@ -77,7 +77,7 @@
       }
 
       const until=nextMorning();
-      if(choice==="dark" || until){
+      if(until){
         if(!nightImage.src){
           nightImage.src=geneNightSrc;
         }else if(nightImage.complete && nightImage.naturalWidth && photo.getAttribute("src")!==geneNightSrc){
@@ -88,10 +88,8 @@
         restoreOriginal();
       }
 
-      if(choice!=="dark"){
-        const nextChange=until || nextNightStart();
-        photoTimer=setTimeout(updatePhoto,Math.max(1,nextChange-Date.now()));
-      }
+      const nextChange=until || nextNightStart();
+      photoTimer=setTimeout(updatePhoto,Math.max(1,nextChange-Date.now()));
     }
 
     nightImage.addEventListener("load",updatePhoto);
@@ -107,7 +105,7 @@
     clearTimeout(noticeTimer);
     if(!notice) return;
     const until=nextMorning();
-    notice.hidden=!mobile.matches || (!until && !dark);
+    notice.hidden=!mobile.matches || !until;
     noticeTitle.hidden=!until || dismissedUntil===until;
     darkButton.hidden=!until;
     lightButton.setAttribute("aria-pressed",String(!dark));
