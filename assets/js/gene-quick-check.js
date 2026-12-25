@@ -479,7 +479,7 @@
     const selected = concern && (concern === "other" ? "その他" : categoryMeta[concern].label);
     result.querySelector("#gene-check-share-text").value = [
       "gene オリジナル15問チェックの結果",
-      "総合の当てはまり度 "+stars(level)+"（"+level+"/5）",
+      "15問の当てはまり具合 "+stars(level)+"（"+level+"/5）",
       selected && "いちばん気になること："+selected,
       ...top.map(item => categoryMeta[item.key].label+"："+stars(item.level)+"（"+item.level+"/5）"),
       tieMessage
